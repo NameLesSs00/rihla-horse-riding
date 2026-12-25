@@ -19,7 +19,7 @@ export function RihlaHeader() {
             <i className="location-mark" aria-hidden="true" />
             Hurghada, Red Sea, Egypt
           </span>
-          <a href="#faq">Need help planning your ride?</a>
+          <Link href="/faq">Need help planning your ride?</Link>
         </div>
       </div>
       <header>
@@ -52,9 +52,9 @@ export function RihlaHeader() {
             <Link href="/gallery" onClick={closeMenu}>
               Gallery
             </Link>
-            <a href="#reviews" onClick={closeMenu}>
+            <Link href="/#reviews" onClick={closeMenu}>
               Reviews
-            </a>
+            </Link>
             <Link href="/faq" onClick={closeMenu}>
               FAQs
             </Link>

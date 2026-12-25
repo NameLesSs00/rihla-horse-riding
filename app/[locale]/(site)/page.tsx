@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { RihlaHomepage } from "@/src/features/rihla/components/rihla-homepage";
-import "@/app/rihla.css";
 
 export async function generateMetadata({
   params,

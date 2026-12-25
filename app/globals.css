@@ -101,6 +101,14 @@ svg {
   -o-user-drag: none;
 }
 
+.tour-card-description {
+  display: -webkit-box;
+  min-height: 72px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 /* FAQ Section - Native Details/Summary Styling */
 .faqitems summary::-webkit-details-marker {
   display: none;

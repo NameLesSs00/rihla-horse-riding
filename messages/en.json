@@ -257,13 +257,13 @@
                          },
     "TripsPage":  {
                       "metadata":  {
-                                       "title":  "Hurghada Tours & Excursions",
-                                       "description":  "Explore tours from Hurghada, including Red Sea boat trips, desert safaris, snorkeling, diving, and Egypt excursions."
+                                       "title":  "Horseback Experiences in Hurghada",
+                                       "description":  "Explore available horseback and Hurghada experiences from the live booking system."
                                    },
                       "hero":  {
-                                   "subtitle":  "Browse our curated collection of sea trips, desert safaris, scuba diving, and cultural day tours from Hurghada with clear pricing and local guides.",
-                                   "title":  "All Hurghada Tours & Egypt Excursions",
-                                   "imageAlt":  "Red Sea and Egypt excursions with Zabargad"
+                                   "subtitle":  "Explore the available trip collection from the live booking system, with current pricing and trip details.",
+                                   "title":  "Horseback Experiences in Hurghada",
+                                   "imageAlt":  "Horseback experiences in Hurghada"
                                },
                       "breadcrumb":  {
                                          "home":  "Home",
