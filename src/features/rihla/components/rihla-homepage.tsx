@@ -176,11 +176,13 @@ export function RihlaHomepage() {
     isLoading: isTripsLoading,
     error: tripsError,
     refetch: refetchTrips,
-  } = useTripsQuery({ pageSize: 6, pageNumber: 1 });
-  const visibleTrips = backendTrips.filter(
-    (trip) =>
-      filter === "all" || getTripCategory(trip) === filter,
-  );
+  } = useTripsQuery({ pageSize: 100, pageNumber: 1 });
+  const visibleTrips = backendTrips
+    .filter(
+      (trip) =>
+        filter === "all" || getTripCategory(trip) === filter,
+    )
+    .slice(0, 3);
 
   function openBooking(nextRide?: string) {
     setFormRide(nextRide || ride);
