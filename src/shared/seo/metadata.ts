@@ -1,0 +1,143 @@
+import type { Metadata } from "next";
+
+import {
+  defaultLocale,
+  isAppLocale,
+  locales,
+  type AppLocale,
+} from "@/src/i18n/locales";
+import { getImageUrl } from "@/src/shared/config/api";
+import { SITE } from "@/src/shared/config/site-config";
+
+export const DEFAULT_BRAND_NAME = "Rihla Horse Riding";
+
+export const DEFAULT_SEO_KEYWORDS = [
+  "Rihla Horse Riding",
+  "horse riding Hurghada",
+  "Hurghada horseback riding",
+  "Red Sea horse riding",
+  "desert horseback riding Hurghada",
+  "Egypt horse riding",
+  "horse riding experience Hurghada",
+];
+
+const OG_LOCALE_BY_APP_LOCALE: Record<AppLocale, string> = {
+  en: "en_US",
+};
+
+export function resolveOgImageUrl(image?: string | null) {
+  if (!image) {
+    return new URL("/rihla/hero-v3-sea.webp", SITE.url).toString();
+  }
+
+  if (/^https?:\/\//i.test(image)) {
+    return image;
+  }
+
+  if (image.startsWith("/")) {
+    return new URL(image, SITE.url).toString();
+  }
+
+  return getImageUrl(image);
+}
+
+export function getLocalizedPath(path: string, locale: string = defaultLocale) {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const validLocale = isAppLocale(locale) ? locale : defaultLocale;
+
+  return normalizedPath === "/"
+    ? `/${validLocale}`
+    : `/${validLocale}${normalizedPath}`;
+}
+
+export function getLocalizedUrl(path: string, locale: string = defaultLocale) {
+  return new URL(getLocalizedPath(path, locale), SITE.url).toString();
+}
+
+export function getLanguageAlternates(path: string) {
+  const languages: Record<string, string> = {};
+
+  for (const locale of locales) {
+    languages[locale] = getLocalizedUrl(path, locale);
+  }
+
+  languages["x-default"] = getLocalizedUrl(path, defaultLocale);
+  return languages;
+}
+
+interface PageMetadataOptions {
+  title: string;
+  description: string;
+  path: string;
+  locale?: string;
+  image?: string;
+  imageAlt?: string;
+  keywords?: string[];
+  brandName?: string;
+  noIndex?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+
+export function createPageMetadata({
+  title,
+  description,
+  path,
+  locale = defaultLocale,
+  image = "/rihla/hero-v3-sea.webp",
+  imageAlt = title,
+  keywords,
+  brandName = DEFAULT_BRAND_NAME,
+  noIndex = false,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+}: PageMetadataOptions): Metadata {
+  const validLocale = isAppLocale(locale) ? locale : defaultLocale;
+  const canonicalUrl = getLocalizedUrl(path, validLocale);
+  const ogLocale = OG_LOCALE_BY_APP_LOCALE[validLocale];
+  const alternateLocale = locales
+    .filter((item) => item !== validLocale)
+    .map((item) => OG_LOCALE_BY_APP_LOCALE[item]);
+  const resolvedImage = resolveOgImageUrl(image);
+
+  return {
+    title,
+    description,
+    keywords: keywords ?? DEFAULT_SEO_KEYWORDS,
+    authors: [{ name: brandName }],
+    creator: brandName,
+    publisher: brandName,
+    alternates: {
+      canonical: canonicalUrl,
+      ...(noIndex ? {} : { languages: getLanguageAlternates(path) }),
+    },
+    openGraph: {
+      type,
+      siteName: brandName,
+      locale: ogLocale,
+      alternateLocale,
+      url: canonicalUrl,
+      title,
+      description,
+      images: [
+        {
+          url: resolvedImage,
+          width: 1200,
+          height: 630,
+          alt: imageAlt,
+        },
+      ],
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [resolvedImage],
+    },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
+  };
+}

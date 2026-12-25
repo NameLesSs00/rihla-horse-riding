@@ -1,0 +1,94 @@
+[
+  {
+    "key": "site.brand.name",
+    "value": "Rihla Horse Riding"
+  },
+  {
+    "key": "site.brand.tagline",
+    "value": "Horse riding Hurghada"
+  },
+  {
+    "key": "site.contact.whatsappNumber",
+    "value": "201215178863"
+  },
+  {
+    "key": "site.contact.phones.primary",
+    "value": "+201215178863"
+  },
+  {
+    "key": "site.contact.phones.primaryDisplay",
+    "value": "+20 121 517 8863"
+  },
+  {
+    "key": "site.contact.phones.secondary",
+    "value": "+201111111111"
+  },
+  {
+    "key": "site.contact.phones.secondaryDisplay",
+    "value": "+20 111 111 1111"
+  },
+  {
+    "key": "site.contact.emails.primary",
+    "value": "info@zabaragedae.com"
+  },
+  {
+    "key": "site.contact.emails.secondary",
+    "value": "bookings@zabaragedae.com"
+  },
+  {
+    "key": "site.contact.address.street",
+    "value": "El Kawthar"
+  },
+  {
+    "key": "site.contact.address.city",
+    "value": "Hurghada"
+  },
+  {
+    "key": "site.contact.address.region",
+    "value": "Red Sea"
+  },
+  {
+    "key": "site.contact.address.country",
+    "value": "Egypt"
+  },
+  {
+    "key": "site.contact.address.countryCode",
+    "value": "EG"
+  },
+  {
+    "key": "site.contact.address.full",
+    "value": "Hurghada, El Kawthar, Egypt"
+  },
+  {
+    "key": "site.contact.mapsUrl",
+    "value": "https://www.google.com/maps/search/?api=1&query=Hurghada%20El%20Kawthar%2C%20Egypt"
+  },
+  {
+    "key": "site.contact.geo.latitude",
+    "value": "27.2579"
+  },
+  {
+    "key": "site.contact.geo.longitude",
+    "value": "33.8116"
+  },
+  {
+    "key": "site.social.facebookUrl",
+    "value": "https://www.facebook.com/share/1F6f2ijsEH/"
+  },
+  {
+    "key": "site.social.instagramUrl",
+    "value": "https://www.instagram.com/zabargabhurghadatours?hvrq=MXNod25sbzE3Y2l4Nw=="
+  },
+  {
+    "key": "site.social.tiktokUrl",
+    "value": "https://www.tiktok.com/@zabargabhurghadat?_r=1&_t=ZS-9CArTKTESWs"
+  },
+  {
+    "key": "site.social.snapchatUrl",
+    "value": "https://www.snapchat.com/add/zabargadtours?share_id=jpTAe1yPoo4&locale=en-EG"
+  },
+  {
+    "key": "site.social.tripAdvisorUrl",
+    "value": "https://www.tripadvisor.com"
+  }
+]
