@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, ChevronRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -26,6 +26,7 @@ export function FaqPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
   const faqT = useTranslations("FAQ");
+  const shouldReduceMotion = useReducedMotion();
   const { data: questions, isLoading } = useQuestionsQuery();
 
   const defaultQuestions: Question[] = [
@@ -63,7 +64,12 @@ export function FaqPage() {
 
   return (
     <div className="min-h-screen bg-[#fdfcf9] text-[var(--color-deep-ocean)]">
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#edf6f3] via-[#f7faf6] to-[#fdfcf9] pb-10 pt-8 sm:pb-14 sm:pt-10">
+      <motion.section
+        className="relative isolate overflow-hidden bg-gradient-to-b from-[#fff4f0] via-[#fafbfc] to-[#fff] pb-10 pt-8 sm:pb-14 sm:pt-10"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
+      >
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
@@ -81,7 +87,12 @@ export function FaqPage() {
             </span>
           </nav>
 
-          <div className="relative z-10 mx-auto max-w-[780px] text-center">
+          <motion.div
+            className="relative z-10 mx-auto max-w-[780px] text-center"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.08 }}
+          >
             <p className="mb-3 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--color-ocean)] sm:text-[13px]">
               <span className="h-0.5 w-5 rounded-full bg-[#efa153]" />
               {t("hero.eyebrow")}
@@ -118,9 +129,9 @@ export function FaqPage() {
                 </button>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       <main className="pb-16 sm:pb-20 lg:pb-24">
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
@@ -147,7 +158,13 @@ export function FaqPage() {
             >
               <path d="M33 55c-5-13 5-27 18-27 15-1 25 12 20 27-4 12-21 17-31 10-4-3-7-6-7-10zM50 13l1-8m22 15 7-8m7 28 9-3m-10 26 8 5M64 82l3 10M39 82l-3 11M17 67l-8 5M16 43l-10-3m18-19-7-8" />
             </svg>
-            <section className="relative z-10 mx-auto max-w-[820px]">
+            <motion.section
+              className="relative z-10 mx-auto max-w-[820px]"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
+            >
               <div className="mb-6 flex flex-col items-center gap-2 text-center">
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
                   Helpful answers
@@ -186,13 +203,16 @@ export function FaqPage() {
                     const isOpen = openItems.has(item.id);
 
                     return (
-                      <article
+                      <motion.article
                         key={item.id}
+                        layout
+                        whileHover={shouldReduceMotion ? undefined : { y: -3 }}
                         className={`group overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
                           isOpen
                             ? "border-[#b4d3ce] shadow-[0_8px_28px_rgba(6,62,66,0.08)]"
                             : "border-[#dfe9e6] shadow-[0_2px_8px_rgba(6,62,66,0.03)] hover:border-[#b4d3ce]"
                         }`}
+                        transition={{ duration: 0.22, ease: "easeOut" }}
                       >
                         <button
                           type="button"
@@ -210,25 +230,27 @@ export function FaqPage() {
                           >
                             {item.text}
                           </span>
-                          <ChevronDown
-                            size={20}
-                            strokeWidth={2.4}
-                            className={`shrink-0 transition-transform duration-300 ${
+                          <motion.span
+                            animate={{ rotate: isOpen ? 180 : 0 }}
+                            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" }}
+                            className={`shrink-0 ${
                               isOpen
-                                ? "rotate-180 text-[var(--color-ocean)]"
+                                ? "text-[var(--color-ocean)]"
                                 : "text-[#8ba9a5] group-hover:text-[var(--color-deep-ocean)]"
                             }`}
-                          />
+                          >
+                            <ChevronDown size={20} strokeWidth={2.4} />
+                          </motion.span>
                         </button>
 
                         <AnimatePresence initial={false}>
                           {isOpen ? (
                             <motion.div
                               id={`faq-answer-${item.id}`}
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.25, ease: "easeOut" }}
+                              initial={shouldReduceMotion ? false : { height: 0, opacity: 0, y: -8 }}
+                              animate={{ height: "auto", opacity: 1, y: 0 }}
+                              exit={{ height: 0, opacity: 0, y: -8 }}
+                              transition={{ duration: shouldReduceMotion ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
                             >
                               <div className="border-t border-[#dfe9e6] bg-[#fdfcf9] px-5 pb-5 pt-4 sm:px-6">
                                 <p className="text-sm font-normal leading-7 text-[var(--color-muted)] sm:text-[14.5px]">
@@ -238,12 +260,12 @@ export function FaqPage() {
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
-                      </article>
+                      </motion.article>
                     );
                   })}
                 </div>
               )}
-            </section>
+            </motion.section>
           </div>
 
           <div className="relative mt-16 overflow-hidden rounded-3xl border border-[#dfe9e6] bg-gradient-to-br from-[#edf6f3] via-white to-[#f7f4ee] p-6 shadow-[0_12px_35px_rgba(6,62,66,0.06)] sm:mt-20 sm:p-10 lg:p-12">

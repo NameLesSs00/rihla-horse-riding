@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { ChevronDown, MapPin, SlidersHorizontal, Tags } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -27,16 +27,22 @@ interface TripsSidebarProps {
   onClearFilters: () => void;
 }
 
+const subscribeToHydration = () => () => {};
+
+function useHydrated() {
+  return useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+}
+
 export function TripsSidebar({
   filters,
   setFilters,
   onClearFilters,
 }: TripsSidebarProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   // Fetch all destinations (not just featured)
   const { data: destinations } = useDestinationsQuery(false);
@@ -60,7 +66,7 @@ export function TripsSidebar({
     >
       <div className="flex items-center justify-between border-b border-[#e8efeb] pb-5">
         <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-[#eaf4ef] text-[#075c61]">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[#d54c36]">
             <SlidersHorizontal size={15} />
           </span>
           <h2 className="text-base font-bold text-[#123739]">{t("filterTitle")}</h2>
@@ -68,7 +74,7 @@ export function TripsSidebar({
         {hasActiveFilters && (
           <button
             onClick={onClearFilters}
-            className="text-xs font-bold text-[#075c61] transition-colors hover:text-[#064a4e] cursor-pointer"
+            className="text-xs font-bold text-[#d54c36] transition-colors hover:text-[#b73d2b] cursor-pointer"
           >
             {t("clearAll")}
           </button>
@@ -78,7 +84,7 @@ export function TripsSidebar({
       {/* Destination Select */}
       <div className="flex flex-col gap-2 border-b border-[#e8efeb] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-          <MapPin size={14} className="text-[#075c61]" />
+          <MapPin size={14} className="text-[#d54c36]" />
           <span>{t("destination")}</span>
         </label>
         <div className="relative">
@@ -93,7 +99,7 @@ export function TripsSidebar({
                   : undefined,
               }))
             }
-            className="w-full appearance-none rounded-2xl border border-[#dfe9e6] bg-[#f7fbf9] py-3 pl-4 pr-10 text-sm font-medium text-[#123739] outline-none transition-all focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10 cursor-pointer"
+            className="w-full appearance-none rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-3 pl-4 pr-10 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10 cursor-pointer"
           >
             <option value="">{t("anyDestination")}</option>
             {mounted &&
@@ -113,7 +119,7 @@ export function TripsSidebar({
       {/* Price Range */}
       <div className="flex flex-col gap-2 border-b border-[#e8efeb] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-          <Tags size={14} className="text-[#075c61]" />
+          <Tags size={14} className="text-[#d54c36]" />
           <span>{t("priceRange")}</span>
         </label>
         <div className="flex items-center gap-2.5">
@@ -131,7 +137,7 @@ export function TripsSidebar({
                   minPrice: e.target.value ? Number(e.target.value) : undefined,
                 }))
               }
-              className="w-full rounded-2xl border border-[#dfe9e6] bg-[#f7fbf9] py-2.5 pl-8 pr-3 text-sm font-medium text-[#123739] outline-none transition-all focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
+              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
             />
           </div>
           <span className="text-xs font-semibold text-slate-400">{t("to")}</span>
@@ -149,7 +155,7 @@ export function TripsSidebar({
                   maxPrice: e.target.value ? Number(e.target.value) : undefined,
                 }))
               }
-              className="w-full rounded-2xl border border-[#dfe9e6] bg-[#f7fbf9] py-2.5 pl-8 pr-3 text-sm font-medium text-[#123739] outline-none transition-all focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
+              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
             />
           </div>
         </div>
@@ -164,15 +170,16 @@ export function TripsSidebar({
           <button
             type="button"
             onClick={() => setFilters((prev) => ({ ...prev, typeId: undefined }))}
+            style={!filters.typeId ? { color: "#d54c36" } : undefined}
             className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
               !filters.typeId
-                ? "bg-[#eaf4ef] text-[#075c61] border border-[#c6ddd4]"
-                : "text-[#607476] hover:bg-[#f1f7f4] hover:text-[#123739]"
+                ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
+                : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"
             }`}
           >
             <span>{t("allTrips")}</span>
             {!filters.typeId && (
-              <span className="size-2 rounded-full bg-[#075c61]" />
+              <span className="size-2 rounded-full bg-[#d54c36]" />
             )}
           </button>
 
@@ -184,15 +191,16 @@ export function TripsSidebar({
                   key={type.id}
                   type="button"
                   onClick={() => setFilters((prev) => ({ ...prev, typeId: type.id }))}
+                  style={isSelected ? { color: "#d54c36" } : undefined}
                   className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#eaf4ef] text-[#075c61] border border-[#c6ddd4]"
-                      : "text-[#607476] hover:bg-[#f1f7f4] hover:text-[#123739]"
+                      ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
+                      : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"
                   }`}
                 >
                   <span className="truncate pr-2">{type.name.trim()}</span>
                   {isSelected && (
-                    <span className="size-2 shrink-0 rounded-full bg-[#075c61]" />
+                    <span className="size-2 shrink-0 rounded-full bg-[#d54c36]" />
                   )}
                 </button>
               );

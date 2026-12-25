@@ -24,7 +24,7 @@ export function TripsToolbar({
       <button
         type="button"
         onClick={onOpenMobileFilters}
-        className="flex items-center justify-center gap-2 rounded-2xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-xs font-bold text-[#123739] shadow-xs transition-colors hover:border-[#075c61] hover:text-[#075c61] lg:hidden cursor-pointer active:scale-95"
+        className="flex items-center justify-center gap-2 rounded-2xl border border-[#e3e6e8] bg-white px-4 py-2.5 text-xs font-bold text-[#27323b] shadow-xs transition-colors hover:border-[#d54c36] hover:text-[#d54c36] lg:hidden cursor-pointer active:scale-95"
       >
         <SlidersHorizontal size={15} className="text-[#efa153]" />
         <span>{t("filter")}</span>
@@ -42,7 +42,7 @@ export function TripsToolbar({
           placeholder={t("searchPlaceholder")}
           value={searchItem}
           onChange={(e) => setSearchItem(e.target.value)}
-          className="w-full rounded-full border border-[#dfe9e6] bg-white py-2.5 pl-11 pr-10 text-xs sm:text-sm font-medium text-[#123739] shadow-xs outline-none transition-all placeholder:text-gray-400 focus:border-[#075c61] focus:bg-white focus:ring-4 focus:ring-[#075c61]/10"
+          className="w-full rounded-full border border-[#e3e6e8] bg-white py-2.5 pl-11 pr-10 text-xs sm:text-sm font-medium text-[#27323b] shadow-xs outline-none transition-all placeholder:text-gray-400 focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
         />
         {searchItem && (
           <button

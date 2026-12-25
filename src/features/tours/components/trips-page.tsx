@@ -203,7 +203,7 @@ export function TripsPage() {
                   <div className="mt-8">
                     <button
                       onClick={() => setIsMobileFiltersOpen(false)}
-                      className="w-full rounded-full bg-[#075c61] py-3.5 text-center text-sm font-bold text-white shadow-md transition-all hover:bg-[#064a4e] active:scale-98 cursor-pointer"
+                      className="w-full rounded-full bg-[#d54c36] py-3.5 text-center text-sm font-bold text-white shadow-md transition-all hover:bg-[#b73d2b] active:scale-98 cursor-pointer"
                     >
                       {t("mobileFilters.applyButton")}
                     </button>
@@ -258,8 +258,8 @@ export function TripsPage() {
                           aria-label={t("pagination.goToPage", { page })}
                           className={`flex size-10 items-center justify-center rounded-full text-xs font-bold transition-all cursor-pointer ${
                             currentPage === page
-                              ? "bg-[#075c61] text-white shadow-md shadow-[#075c61]/20"
-                              : "border border-[#dfe9e6] bg-white text-[#123739] shadow-xs hover:border-[#075c61] hover:bg-[#f0f6f3]"
+                              ? "bg-[#d54c36] text-white shadow-md shadow-[#d54c36]/20"
+                              : "border border-[#e3e6e8] bg-white text-[#27323b] shadow-xs hover:border-[#d54c36] hover:bg-[#fff4f0]"
                           }`}
                         >
                           {page}

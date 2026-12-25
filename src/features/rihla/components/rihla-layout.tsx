@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { Link, usePathname } from "@/src/i18n/navigation";
 
 export function RihlaHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
 
   function isActive(href: string) {
     if (href === "/") {
@@ -22,7 +24,12 @@ export function RihlaHeader() {
 
   return (
     <>
-      <div className="topbar">
+      <motion.div
+        className="topbar"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
+      >
         <div className="wrap topbar-inner">
           <span>
             <i className="location-mark" aria-hidden="true" />
@@ -30,8 +37,12 @@ export function RihlaHeader() {
           </span>
           <Link href="/faq">Need help planning your ride?</Link>
         </div>
-      </div>
-      <header>
+      </motion.div>
+      <motion.header
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
+      >
         <nav className="wrap nav" aria-label="Main navigation">
           <Link className="logo" href="/" aria-label="Rihla Horse Riding home">
             <span className="logo-mark" aria-hidden="true">
@@ -42,9 +53,12 @@ export function RihlaHeader() {
             </span>
           </Link>
 
-          <div
+          <motion.div
             id="navlinks"
             className={`navlinks ${isMenuOpen ? "open" : ""}`}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.08 }}
           >
             <Link
               href="/"
@@ -92,7 +106,7 @@ export function RihlaHeader() {
             >
               FAQs
             </Link>
-          </div>
+          </motion.div>
 
           <button
             type="button"
@@ -105,20 +119,59 @@ export function RihlaHeader() {
             {isMenuOpen ? "×" : "☰"}
           </button>
 
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.16 }}
+          >
           <Link className="button book-now" href="/trips">
             Book your ride
           </Link>
+          </motion.div>
         </nav>
-      </header>
+      </motion.header>
+
+      <AnimatePresence>
+        {isMenuOpen ? (
+          <motion.div
+            className="mobile-navlinks"
+            initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeInOut" }}
+          >
+            <div className="mobile-navlinks-inner">
+              <Link href="/" onClick={closeMenu}>Home</Link>
+              <Link href="/trips" onClick={closeMenu}>Our Rides</Link>
+              <Link href="/#featured" onClick={closeMenu}>Featured Trips</Link>
+              <Link href="/about" onClick={closeMenu}>About Us</Link>
+              <Link href="/gallery" onClick={closeMenu}>Gallery</Link>
+              <Link href="/#reviews" onClick={closeMenu}>Reviews</Link>
+              <Link href="/faq" onClick={closeMenu}>FAQs</Link>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }
 
 export function RihlaFooter() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <footer>
+    <motion.footer
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
+    >
       <div className="wrap">
-        <div className="footer-content">
+        <motion.div
+          className="footer-content"
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.08 }}
+        >
           <div className="footer-brand">
             <Link className="logo" href="/" aria-label="Rihla Horse Riding home">
               <span className="logo-mark" aria-hidden="true">
@@ -158,13 +211,13 @@ export function RihlaFooter() {
               Egypt
             </p>
           </div>
-        </div>
+        </motion.div>
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Rihla Horse Riding.</span>
           <span>Horseback experiences in Hurghada</span>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
