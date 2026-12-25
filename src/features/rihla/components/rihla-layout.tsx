@@ -40,24 +40,24 @@ export function RihlaHeader() {
             <Link href="/" className="active" onClick={closeMenu}>
               Home
             </Link>
-            <a href="#experiences" onClick={closeMenu}>
+            <Link href="/trips" onClick={closeMenu}>
               Our Rides
-            </a>
-            <a href="#featured" onClick={closeMenu}>
+            </Link>
+            <Link href="/trips" onClick={closeMenu}>
               Featured Trips
-            </a>
-            <a href="#our-story" onClick={closeMenu}>
+            </Link>
+            <Link href="/about" onClick={closeMenu}>
               About Us
-            </a>
-            <a href="#gallery" onClick={closeMenu}>
+            </Link>
+            <Link href="/gallery" onClick={closeMenu}>
               Gallery
-            </a>
+            </Link>
             <a href="#reviews" onClick={closeMenu}>
               Reviews
             </a>
-            <a href="#faq" onClick={closeMenu}>
+            <Link href="/faq" onClick={closeMenu}>
               FAQs
-            </a>
+            </Link>
           </div>
 
           <button
@@ -71,9 +71,9 @@ export function RihlaHeader() {
             {isMenuOpen ? "×" : "☰"}
           </button>
 
-          <a className="button book-now" href="#ride-booking">
+          <Link className="button book-now" href="/trips">
             Book your ride
-          </a>
+          </Link>
         </nav>
       </header>
     </>
@@ -102,19 +102,18 @@ export function RihlaFooter() {
 
           <div>
             <h4>Quick links</h4>
-            <a href="#home">Home</a>
-            <a href="#our-story">About us</a>
-            <a href="#featured">Featured trips</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#faq">FAQs</a>
+            <Link href="/">Home</Link>
+            <Link href="/about">About us</Link>
+            <Link href="/trips">Featured trips</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/faq">FAQs</Link>
           </div>
 
           <div>
             <h4>Our experiences</h4>
-            <a href="#experiences">Sea horse riding</a>
-            <a href="#experiences">Desert horse riding</a>
-            <a href="#ride-booking">Ride enquiry</a>
+            <Link href="/trips">All rides</Link>
+            <Link href="/experiences">Destinations</Link>
+            <Link href="/contact-us">Contact us</Link>
           </div>
 
           <div>

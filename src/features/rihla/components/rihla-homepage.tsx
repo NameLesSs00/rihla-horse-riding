@@ -3,6 +3,13 @@
 import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 
+import { Link } from "@/src/i18n/navigation";
+import { useTripsQuery } from "@/src/features/tours/api/get-trips";
+import type { Trip } from "@/src/features/tours/types/trip";
+import { formatPrice } from "@/src/features/tours/utils/format-price";
+import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
+import { generateTripSlug } from "@/src/features/tours/utils/slugify";
+
 const slides = [
   {
     image: "hero-v3-sea.webp",
@@ -115,6 +122,27 @@ const galleryItems = [
   },
 ] as const;
 
+function getTripCategory(trip: Trip): "sea" | "desert" | null {
+  const text = `${trip.tripTypeName} ${trip.name}`.toLowerCase();
+
+  if (/sea|boat|island|snorkel|dive|cruise|marine/.test(text)) {
+    return "sea";
+  }
+
+  if (/desert|safari|quad|buggy|camel|horse/.test(text)) {
+    return "desert";
+  }
+
+  return null;
+}
+
+function stripHtml(value: string) {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function RihlaHomepage() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [filter, setFilter] = useState<"all" | "sea" | "desert">("all");
@@ -143,6 +171,16 @@ export function RihlaHomepage() {
   const slide = slides[slideIndex];
   const selectedRide =
     selectedRideIndex === null ? null : rideDetails[selectedRideIndex];
+  const {
+    data: backendTrips = [],
+    isLoading: isTripsLoading,
+    error: tripsError,
+    refetch: refetchTrips,
+  } = useTripsQuery({ pageSize: 6, pageNumber: 1 });
+  const visibleTrips = backendTrips.filter(
+    (trip) =>
+      filter === "all" || getTripCategory(trip) === filter,
+  );
 
   function openBooking(nextRide?: string) {
     setFormRide(nextRide || ride);
@@ -444,136 +482,99 @@ export function RihlaHomepage() {
               ))}
             </div>
             <span className="demo-note">
-              Sample programs — itinerary, duration and pricing to be confirmed.
+              Live trip information from our booking system.
             </span>
           </div>
 
           <div className="featured-grid">
-            <article
-              className="program-card"
-              data-category="sea"
-              hidden={filter !== "all" && filter !== "sea"}
-            >
-              <div className="program-photo">
-                <Image
-                  src="/rihla/hero-v2.webp"
-                  alt="A rider on an Arabian horse on the Red Sea coastline"
-                  loading="lazy"
-                  width={900}
-                  height={600}
-                  unoptimized
-                />
-                <span className="program-tag">Sea riding</span>
+            {isTripsLoading ? (
+              <p className="demo-note">Loading trips...</p>
+            ) : tripsError ? (
+              <div className="demo-note">
+                <p>Trips could not be loaded.</p>
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => void refetchTrips()}
+                >
+                  Try again
+                </button>
               </div>
-              <div className="program-content">
-                <div className="label">Hurghada · Red Sea</div>
-                <h3>Red Sea Coast Horse Ride</h3>
-                <p>
-                  Ride along the shoreline and discover Hurghada&apos;s beautiful
-                  turquoise waters.
-                </p>
-                <div className="program-facts">
-                  <span>1 hour (sample)</span>
-                  <span>Coastline</span>
-                </div>
-                <div className="program-bottom">
-                  <div className="program-price">
-                    Price on request<small>Per rider</small>
-                  </div>
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={() => openRideDetails(2)}
-                  >
-                    View trip
-                  </button>
-                </div>
-              </div>
-            </article>
+            ) : visibleTrips.length === 0 ? (
+              <p className="demo-note">No trips match this filter.</p>
+            ) : (
+              visibleTrips.map((trip) => {
+                const category = getTripCategory(trip);
+                const description = stripHtml(trip.description);
+                const imageUrl =
+                  trip.images.find((image) => image.isPrimary)?.imageUrl ||
+                  trip.images[0]?.imageUrl ||
+                  "/rihla/hero-v2.webp";
 
-            <article
-              className="program-card"
-              data-category="desert"
-              hidden={filter !== "all" && filter !== "desert"}
-            >
-              <div className="program-photo">
-                <Image
-                  src="/rihla/hero-v3-desert.webp"
-                  alt="Two travelers riding horses through desert scenery"
-                  loading="lazy"
-                  width={900}
-                  height={600}
-                  unoptimized
-                />
-                <span className="program-tag">Desert riding</span>
-              </div>
-              <div className="program-content">
-                <div className="label">Hurghada · Desert</div>
-                <h3>Desert Explorer Horse Ride</h3>
-                <p>
-                  Discover sandy trails, rugged mountain views and the beauty of
-                  the Egyptian desert.
-                </p>
-                <div className="program-facts">
-                  <span>2 hours (sample)</span>
-                  <span>Desert trails</span>
-                </div>
-                <div className="program-bottom">
-                  <div className="program-price">
-                    Price on request<small>Per rider</small>
-                  </div>
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={() => openRideDetails(3)}
+                return (
+                  <article
+                    className="program-card"
+                    data-category={category ?? "all"}
+                    key={trip.id}
                   >
-                    View trip
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <article
-              className="program-card"
-              data-category="desert"
-              hidden={filter !== "all" && filter !== "desert"}
-            >
-              <div className="program-photo">
-                <Image
-                  src="/rihla/desert.webp"
-                  alt="Horseback riders on a desert trail as the evening sun lights the mountains"
-                  loading="lazy"
-                  width={900}
-                  height={600}
-                  unoptimized
-                />
-                <span className="program-tag">Sunset riding</span>
-              </div>
-              <div className="program-content">
-                <div className="label">Hurghada · Desert</div>
-                <h3>Golden Hour Horse Ride</h3>
-                <p>
-                  Enjoy a peaceful ride through the desert as the sun casts
-                  golden light over the landscape.
-                </p>
-                <div className="program-facts">
-                  <span>2 hours (sample)</span>
-                  <span>Sunset experience</span>
-                </div>
-                <div className="program-bottom">
-                  <div className="program-price">
-                    Price on request<small>Per rider</small>
-                  </div>
-                  <button
-                    type="button"
-                    className="button"
-                    onClick={() => openRideDetails(4)}
-                  >
-                    View trip
-                  </button>
-                </div>
-              </div>
-            </article>
+                    <div className="program-photo">
+                      <Image
+                        src={imageUrl}
+                        alt={trip.name}
+                        loading="lazy"
+                        width={900}
+                        height={600}
+                        unoptimized
+                      />
+                      <span className="program-tag">
+                        {category === "sea"
+                          ? "Sea riding"
+                          : category === "desert"
+                            ? "Desert riding"
+                            : trip.tripTypeName || "Experience"}
+                      </span>
+                    </div>
+                    <div className="program-content">
+                      <div className="label">
+                        {trip.destinationInfo?.name ||
+                          trip.destination ||
+                          "Hurghada"}
+                      </div>
+                      <h3>{trip.name}</h3>
+                      <p>
+                        {description ||
+                          "Explore this trip and confirm the details with our team."}
+                      </p>
+                      <div className="program-facts">
+                        <span>
+                          {formatTripDuration(
+                            trip.durationValue,
+                            trip.durationTypeName,
+                            "en",
+                          )}
+                        </span>
+                        <span>{trip.tripTypeName || "Experience"}</span>
+                      </div>
+                      <div className="program-bottom">
+                        <div className="program-price">
+                          {formatPrice(
+                            trip.adultPrice,
+                            trip.currencyName || "EUR",
+                          )}
+                          <small>Per rider</small>
+                        </div>
+                        <Link
+                          href={`/trips/${generateTripSlug(trip.id, trip.name)}`}
+                          className="button"
+                        >
+                          View trip
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            )}
           </div>
         </div>
       </section>
