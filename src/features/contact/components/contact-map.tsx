@@ -3,11 +3,6 @@
 import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
-import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
-import {
-  getHttpUrl,
-  getSiteSetting,
-} from "@/src/shared/config/site-settings";
 
 const mapVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -17,16 +12,9 @@ const mapVariants: Variants = {
 export function ContactMap() {
   const t = useTranslations("ContactPage.map");
   const shouldReduceMotion = useReducedMotion();
-  const settings = useSiteSettings();
-  const address = getSiteSetting(settings, "site.contact.address.full");
-  const mapsUrl = getHttpUrl(
-    getSiteSetting(settings, "site.contact.mapsUrl"),
-  );
-  const brandName = getSiteSetting(settings, "site.brand.name");
-
-  if (!address || !mapsUrl) {
-    return null;
-  }
+  const address = "Hurghada, Red Sea, Egypt";
+  const mapsUrl =
+    "https://www.google.com/maps/search/?api=1&query=Hurghada%2C%20Red%20Sea%2C%20Egypt";
 
   return (
     <motion.div
@@ -59,7 +47,7 @@ export function ContactMap() {
           <MapPin size={12} />
         </span>
         <span className="truncate text-xs font-bold text-[#123739]">
-          {brandName ? `${brandName} · ` : ""}{address}
+          Rihla Horse Riding · {address}
         </span>
       </a>
     </motion.div>

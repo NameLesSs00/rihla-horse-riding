@@ -52,14 +52,14 @@ export function AboutPage() {
       {/* ─── 1. Full-Bleed Hero (matching Trips & Experiences heroes) ─── */}
       <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
         <Image
-          src="/AboutUs/about-hero.webp"
+          src="/rihla/hero-v3-sea.webp"
           alt={t("hero.imageAlt")}
           fill
           priority
           className="object-cover object-[right_75%]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#063438]/85 via-[#063438]/55 to-[#063438]/20 sm:from-[#063438]/80 sm:via-[#063438]/45 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15 sm:from-white/90 sm:via-white/65 sm:to-transparent" />
 
         <div className="absolute inset-0 mx-auto flex w-full max-w-[1392px] flex-col justify-center px-5 sm:px-8 lg:px-12">
           <motion.div
@@ -70,14 +70,14 @@ export function AboutPage() {
           >
             <motion.h1
               variants={heroItemVariants}
-              className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] text-white tracking-tight drop-shadow-sm"
+              className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] tracking-tight text-[#27323b]"
             >
               {t("hero.title")}
             </motion.h1>
 
             <motion.p
               variants={heroItemVariants}
-              className="mt-3.5 text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-[#e2eeeb]/95 max-w-[620px]"
+              className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-[#68737b] sm:text-base lg:text-lg"
             >
               {t("hero.description")}
             </motion.p>
@@ -105,7 +105,7 @@ export function AboutPage() {
             {/* Left Asymmetric Photo */}
             <div className="relative h-[320px] sm:h-[400px] lg:h-[530px] w-full overflow-hidden rounded-[24px_65px_24px_24px] lg:rounded-[32px_90px_32px_32px] bg-[#16656b]">
               <Image
-                src="/AboutUs/about-story.webp"
+                src="/rihla/about-v3.webp"
                 alt={t("company.imageAlt")}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -202,7 +202,7 @@ export function AboutPage() {
       {/* ─── 4. Pre-Footer Teal CTA Banner ─── */}
       <section className="py-14 sm:py-16 pb-4">
         <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
-          <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-[#075c61] px-6 py-9 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
+          <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-[#d54c36] px-6 py-9 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
             <div className="relative z-10">
               <h2 className="font-heading max-w-[650px] text-[clamp(28px,3vw,46px)] font-extrabold leading-[1.15] tracking-[-0.05em]">
                 {ctaT("title")}
@@ -214,7 +214,7 @@ export function AboutPage() {
 
             <Link
               href="/trips"
-              className="relative z-10 inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full bg-[#efa153] px-[25px] py-[14px] text-[15px] font-bold text-[#123739] transition-all hover:bg-[#ffc080] hover:-translate-y-px"
+              className="relative z-10 inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full bg-white px-[25px] py-[14px] text-[15px] font-bold text-[#27323b] transition-all hover:bg-[#fff4f0] hover:-translate-y-px"
             >
               <span>{ctaT("button")}</span>
               <span className="text-xl leading-none" aria-hidden="true">→</span>

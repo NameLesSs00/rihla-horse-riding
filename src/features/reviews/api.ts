@@ -42,32 +42,8 @@ export async function getPublicReviews(params: {
 }
 
 export async function submitReview(values: SubmitReviewFormValues) {
-  try {
-    const url = `${API_BASE_URL}api/ReviewsProject`;
-    
-    const response = await fetch(url, {
-      method: "POST",
-      headers: getJsonHeaders(),
-      body: JSON.stringify({
-        firstName: values.firstName.trim(),
-        lastName: values.lastName.trim(),
-        email: values.email.trim(),
-        phone: "01200000000", // Dummy phone number in proper format
-        comment: values.comment.trim(),
-        rate: values.rate,
-      }),
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Failed to submit review:', response.status, errorText);
-      throw new Error("Failed to submit review");
-    }
-
-    const data = await response.json();
-    return data as ApiResponse<ReviewProjectPublic>;
-  } catch (error) {
-    console.error('Error submitting review:', error);
-    throw error;
-  }
+  void values;
+  throw new Error(
+    "Review submission is unavailable in this read-only preview.",
+  );
 }

@@ -25,7 +25,7 @@ export function TripsHero() {
   return (
     <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
       <Image
-        src="/Trips/trips-hero.webp"
+        src="/rihla/hero-v3-sea.webp"
         alt={t("imageAlt")}
         fill
         priority

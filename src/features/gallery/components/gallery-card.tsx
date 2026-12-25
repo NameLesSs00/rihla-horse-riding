@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 
 import { AppImage } from "@/src/shared/components/app-image";
 import type { GalleryImage } from "@/src/features/gallery/types/gallery";
-import { useSiteSetting } from "@/src/shared/components/site-settings-provider";
 
 interface GalleryCardProps {
   image: GalleryImage;
@@ -14,7 +13,6 @@ interface GalleryCardProps {
 
 export function GalleryCard({ image, onExpand }: GalleryCardProps) {
   const t = useTranslations("GalleryPage.card");
-  const brandName = useSiteSetting("site.brand.name");
 
   return (
     <div
@@ -34,11 +32,10 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#c2d8d0]">
         <AppImage
           src={image.imageUrl}
-          alt={
-            brandName
-              ? t("imageAlt", { brand: brandName, id: image.id })
-              : t("viewPhotoMoment", { id: image.id })
-          }
+          alt={t("imageAlt", {
+            brand: "Rihla Horse Riding",
+            id: image.id,
+          })}
           fill
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

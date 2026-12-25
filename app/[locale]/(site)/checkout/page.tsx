@@ -70,7 +70,7 @@ function CheckoutContent() {
             <ChevronRight size={14} className="text-[#b4d3ce]" />
 
             <span className="font-semibold text-[var(--color-deep-ocean)]">
-              Checkout &amp; Confirmation
+              Ride Enquiry
             </span>
           </div>
 
@@ -78,7 +78,7 @@ function CheckoutContent() {
             href={`/${locale}/cart`}
             className="text-xs font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-ocean)]"
           >
-            ← Back to Cart
+            ← Back to enquiry
           </Link>
         </div>
       </nav>
@@ -87,13 +87,13 @@ function CheckoutContent() {
         {/* Title Header */}
         <RevealOnView className="mb-8 flex flex-col gap-1.5">
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ocean)]">
-            Step 2 of 2
+            Rihla Horse Riding
           </span>
           <h1 className="text-2xl font-extrabold text-[var(--color-deep-ocean)] sm:text-3xl lg:text-4xl">
-            Complete Your Reservation
+            Plan Your Horseback Ride
           </h1>
           <p className="text-sm text-[var(--color-muted)]">
-            Enter your details below to secure your excursion with free cancellation.
+            Share your details and preferred ride. No reservation or payment is submitted.
           </p>
         </RevealOnView>
 

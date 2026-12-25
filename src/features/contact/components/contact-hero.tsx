@@ -26,7 +26,7 @@ export function ContactHero() {
   return (
     <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
       <Image
-        src="/Contact/contactUs.png"
+        src="/rihla/about-v3.webp"
         alt={t("imageAlt")}
         fill
         priority
@@ -34,7 +34,7 @@ export function ContactHero() {
         style={{ objectPosition: "center 45%" }}
         sizes="100vw"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25 sm:from-black/75 sm:via-black/45 sm:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15 sm:from-white/90 sm:via-white/65 sm:to-transparent" />
 
       <div className="absolute inset-0 mx-auto flex w-full max-w-[1360px] flex-col justify-center px-5 sm:px-8 lg:px-12">
         <motion.div
@@ -45,14 +45,14 @@ export function ContactHero() {
         >
           <motion.h1
             variants={itemVariants}
-            className="text-2xl font-black leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-[50px]"
+            className="text-2xl font-black leading-[1.15] tracking-tight text-[#27323b] sm:text-4xl lg:text-[50px]"
           >
             {t("title")}
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-slate-200/90 sm:text-base lg:text-lg"
+            className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-[#68737b] sm:text-base lg:text-lg"
           >
             {t("description")}
           </motion.p>

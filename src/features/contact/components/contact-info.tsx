@@ -1,19 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
 import type { ComponentType, SVGProps } from "react";
 
-import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
-import {
-  getHttpUrl,
-  getMailtoHref,
-  getSiteSetting,
-  getTelHref,
-  getWhatsAppUrl,
-} from "@/src/shared/config/site-settings";
 
 type ContactCard = {
   id: string;
@@ -39,115 +30,15 @@ const infoCardVariants: Variants = {
 export function ContactInfo() {
   const t = useTranslations("ContactPage.info");
   const shouldReduceMotion = useReducedMotion();
-  const settings = useSiteSettings();
-  const cards: ContactCard[] = [];
-
-  const primaryPhone = getSiteSetting(
-    settings,
-    "site.contact.phones.primary",
-  );
-  const primaryPhoneDisplay = getSiteSetting(
-    settings,
-    "site.contact.phones.primaryDisplay",
-  );
-  const primaryPhoneHref = getTelHref(primaryPhone);
-
-  if (primaryPhoneHref && primaryPhoneDisplay) {
-    cards.push({
-      id: "phone",
-      icon: Phone,
-      label: t("phone.label"),
-      value: primaryPhoneDisplay,
-      href: primaryPhoneHref,
-    });
-  }
-
-  const secondaryPhone = getSiteSetting(
-    settings,
-    "site.contact.phones.secondary",
-  );
-  const secondaryPhoneDisplay = getSiteSetting(
-    settings,
-    "site.contact.phones.secondaryDisplay",
-  );
-  const secondaryPhoneHref = getTelHref(secondaryPhone);
-
-  if (secondaryPhoneHref && secondaryPhoneDisplay) {
-    cards.push({
-      id: "phone-secondary",
-      icon: Phone,
-      label: t("phone.label"),
-      value: secondaryPhoneDisplay,
-      href: secondaryPhoneHref,
-    });
-  }
-
-  const whatsappNumber = getSiteSetting(
-    settings,
-    "site.contact.whatsappNumber",
-  );
-  const whatsappHref = getWhatsAppUrl(whatsappNumber);
-
-  if (whatsappHref && whatsappNumber) {
-    cards.push({
-      id: "whatsapp",
-      icon: WhatsAppIcon,
-      label: t("whatsapp.label"),
-      value: whatsappNumber,
-      href: whatsappHref,
-    });
-  }
-
-  const primaryEmail = getSiteSetting(
-    settings,
-    "site.contact.emails.primary",
-  );
-  const primaryEmailHref = getMailtoHref(primaryEmail);
-
-  if (primaryEmail && primaryEmailHref) {
-    cards.push({
-      id: "email",
-      icon: Mail,
-      label: t("email.label"),
-      value: primaryEmail,
-      href: primaryEmailHref,
-    });
-  }
-
-  const secondaryEmail = getSiteSetting(
-    settings,
-    "site.contact.emails.secondary",
-  );
-  const secondaryEmailHref = getMailtoHref(secondaryEmail);
-
-  if (secondaryEmail && secondaryEmailHref) {
-    cards.push({
-      id: "email-secondary",
-      icon: Mail,
-      label: t("email.label"),
-      value: secondaryEmail,
-      href: secondaryEmailHref,
-    });
-  }
-
-  const address = getSiteSetting(settings, "site.contact.address.full");
-  const mapsUrl = getHttpUrl(
-    getSiteSetting(settings, "site.contact.mapsUrl"),
-  );
-
-  if (address && mapsUrl) {
-    cards.push({
+  const cards: ContactCard[] = [
+    {
       id: "location",
       icon: MapPin,
       label: t("location.label"),
-      value: address,
-      href: mapsUrl,
-    });
-  }
-
-  if (cards.length === 0) {
-    return null;
-  }
+      value: "Hurghada, Red Sea, Egypt",
+      href: "https://www.google.com/maps/search/?api=1&query=Hurghada%2C%20Red%20Sea%2C%20Egypt",
+    },
+  ];
 
   return (
     <motion.div

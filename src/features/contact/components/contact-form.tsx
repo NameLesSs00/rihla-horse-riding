@@ -5,11 +5,6 @@ import { useTranslations } from "next-intl";
 import { motion, type Variants, useReducedMotion } from "framer-motion";
 import { MessageSquare, Phone, Send, User } from "lucide-react";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
-import {
-  getSiteSetting,
-  getWhatsAppUrl,
-} from "@/src/shared/config/site-settings";
 
 const formVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -18,16 +13,10 @@ const formVariants: Variants = {
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", whatsapp: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
   const t = useTranslations("ContactPage.form");
   const heroT = useTranslations("ContactPage.hero");
   const shouldReduceMotion = useReducedMotion();
-  const settings = useSiteSettings();
-  const brandName = getSiteSetting(settings, "site.brand.name");
-  const whatsappNumber = getSiteSetting(
-    settings,
-    "site.contact.whatsappNumber",
-  );
-  const whatsappHref = getWhatsAppUrl(whatsappNumber);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -37,22 +26,8 @@ export function ContactForm() {
     e.preventDefault();
     if (!form.name.trim() || !form.whatsapp.trim() || !form.message.trim()) return;
 
-    const message = t("whatsappMessage", {
-      brand: brandName ?? "",
-      name: form.name.trim(),
-      whatsapp: form.whatsapp.trim(),
-      message: form.message.trim(),
-    });
-    const href = getWhatsAppUrl(whatsappNumber, message);
-
-    if (href) {
-      window.open(href, "_blank", "noopener,noreferrer");
-    }
+    setSubmitted(true);
   };
-
-  if (!whatsappHref) {
-    return null;
-  }
 
   return (
     <motion.div
@@ -163,6 +138,14 @@ export function ContactForm() {
           <span>{t("submit")}</span>
           <Send size={16} className="transition-transform group-hover:translate-x-1" />
         </button>
+        {submitted ? (
+          <p
+            role="status"
+            className="rounded-2xl bg-[#fff4f0] px-4 py-3 text-center text-sm font-semibold text-[#d54c36]"
+          >
+            Your ride enquiry is ready. This preview does not send or save data.
+          </p>
+        ) : null}
       </form>
     </motion.div>
   );

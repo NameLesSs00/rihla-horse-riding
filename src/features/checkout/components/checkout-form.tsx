@@ -1,15 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { User, Mail, Phone, Globe, Building, KeyRound, Ticket, CreditCard, ShieldCheck, Check } from "lucide-react";
-import { useApplyPromoMutation } from "../api/apply-promo";
-import { useCreateBookingMutation, type TripBookingInput } from "../api/create-booking";
 
-import { formatPrice } from "@/src/features/tours/utils/format-price";
-import type { AppLocale } from "@/src/i18n/locales";
 import { useCartStore } from "@/src/store/use-cart-store";
 
 interface CheckoutFormProps {
@@ -19,9 +13,6 @@ interface CheckoutFormProps {
 export function CheckoutForm({
   onDiscountChange,
 }: CheckoutFormProps) {
-  const router = useRouter();
-  const { items, clearCart, setLastBooking } = useCartStore();
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("CheckoutPage.form");
   
   // Billing Details State
@@ -35,14 +26,10 @@ export function CheckoutForm({
 
   // Coupon State
   const [coupon, setCoupon] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [couponError, setCouponError] = useState("");
   const [couponSuccess, setCouponSuccess] = useState("");
   const [bookingError, setBookingError] = useState("");
-
-  const applyPromoMutation = useApplyPromoMutation();
-  const createBookingMutation = useCreateBookingMutation();
-  const currencyName = items[0]?.trip.currencyName || "EUR";
+  const [bookingSuccess, setBookingSuccess] = useState("");
 
   const handleApplyCoupon = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -50,63 +37,22 @@ export function CheckoutForm({
     setCouponSuccess("");
     if (!coupon.trim()) return;
 
-    applyPromoMutation.mutate(coupon, {
-      onSuccess: (data) => {
-        setAppliedCoupon(coupon);
-        setCouponSuccess(
-          t("coupon.success", {
-            amount: formatPrice(data.discountEuro, currencyName),
-          }),
-        );
-        onDiscountChange(data.discountEuro);
-      },
-      onError: () => {
-        setCouponError(t("coupon.invalid"));
-        setAppliedCoupon(null);
-        onDiscountChange(0);
-      },
-    });
+    setCouponError(
+      "Promo code verification is unavailable in this preview.",
+    );
+    onDiscountChange(0);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setBookingError("");
+    setBookingSuccess("");
 
     const cartItems = useCartStore.getState().items;
     if (cartItems.length === 0) return;
 
-    const tripsBookings: TripBookingInput[] = cartItems.map((item) => ({
-      tripId: item.trip.id,
-      noAdult: item.adultCount,
-      noChild: item.childCount,
-      leaveDate: item.date,
-    }));
-
-    createBookingMutation.mutate(
-      {
-        firstName,
-        lastName,
-        email,
-        phone,
-        nationality: nationality || t("nationalityFallback"),
-        code: appliedCoupon,
-        hotelName,
-        roomNo,
-        tripsBookings,
-      },
-      {
-        onSuccess: (data) => {
-          setLastBooking(data);
-          clearCart(); // Clear cart after successful booking
-          router.push("/checkout/success");
-        },
-        onError: (error) => {
-          const message =
-            error instanceof Error ? error.message : t("submit.error");
-          setBookingError(message);
-          toast.error(message);
-        },
-      }
+    setBookingSuccess(
+      "Your ride enquiry is ready. No data was sent or saved.",
     );
   };
 
@@ -124,7 +70,7 @@ export function CheckoutForm({
               <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)] sm:text-xl">
                 {t("billing.title")}
               </h2>
-              <p className="mt-0.5 text-xs text-[var(--color-muted)]">Please enter the lead traveler details</p>
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">Please enter the lead rider details</p>
             </div>
           </div>
 
@@ -193,7 +139,7 @@ export function CheckoutForm({
                 />
                 <Mail size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8ba9a5]" />
               </div>
-              <p className="text-[11px] text-[var(--color-muted)]">Your reservation voucher will be sent to this email.</p>
+              <p className="text-[11px] text-[var(--color-muted)]">Your ride enquiry details will be sent to this email.</p>
             </div>
 
             {/* Phone / WhatsApp */}
@@ -212,7 +158,7 @@ export function CheckoutForm({
                 />
                 <Phone size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8ba9a5]" />
               </div>
-              <p className="text-[11px] text-[var(--color-muted)]">Used for driver pickup updates and tour coordination.</p>
+              <p className="text-[11px] text-[var(--color-muted)]">Used for pickup updates and ride coordination.</p>
             </div>
 
             {/* Hotel Name */}
@@ -261,7 +207,7 @@ export function CheckoutForm({
               <h2 className="text-lg font-bold text-[var(--color-deep-ocean)]">
                 {t("coupon.title")}
               </h2>
-              <p className="text-xs text-[var(--color-muted)]">Have a promotional discount voucher?</p>
+              <p className="text-xs text-[var(--color-muted)]">Have a ride enquiry discount voucher?</p>
             </div>
           </div>
 
@@ -276,15 +222,20 @@ export function CheckoutForm({
             <button
               type="button"
               onClick={handleApplyCoupon}
-              disabled={applyPromoMutation.isPending || !coupon.trim()}
+              disabled={!coupon.trim()}
               className="w-full shrink-0 cursor-pointer rounded-xl bg-[var(--color-deep-ocean)] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[var(--color-ocean)] active:scale-98 disabled:opacity-40 sm:w-auto"
             >
-              {applyPromoMutation.isPending ? t("coupon.applying") : t("coupon.apply")}
+              {t("coupon.apply")}
             </button>
           </div>
 
           {couponError && (
             <p className="mt-2 text-xs font-semibold text-rose-500">{couponError}</p>
+          )}
+          {bookingSuccess && (
+            <div className="mb-4 rounded-xl border border-[#d54c36]/30 bg-[#fff4f0] p-3 text-xs font-semibold text-[#d54c36]">
+              {bookingSuccess}
+            </div>
           )}
           {couponSuccess && (
             <div className="mt-2 flex items-center gap-1.5 text-xs font-bold text-emerald-600">
@@ -304,7 +255,7 @@ export function CheckoutForm({
               <h2 className="text-lg font-bold text-[var(--color-deep-ocean)]">
                 {t("payment.title")}
               </h2>
-              <p className="text-xs text-[var(--color-muted)]">Select how you want to pay</p>
+              <p className="text-xs text-[var(--color-muted)]">Payment is arranged with the riding team</p>
             </div>
           </div>
 
@@ -320,7 +271,7 @@ export function CheckoutForm({
                     {t("payment.bookNowPayLater")}
                   </span>
                   <span className="text-xs text-[var(--color-muted)]">
-                    Pay in cash or card directly to your driver or guide upon pickup
+                    Confirm payment details with the riding team before your ride
                   </span>
                 </div>
               </div>
@@ -358,18 +309,16 @@ export function CheckoutForm({
 
           <button
             type="submit"
-            disabled={createBookingMutation.isPending}
+            disabled={false}
             className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[var(--color-ocean)] py-4 text-center text-base font-bold text-white shadow-lg shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ShieldCheck size={20} />
             <span>
-              {createBookingMutation.isPending
-                ? t("submit.confirming")
-                : t("submit.confirm")}
+              {t("submit.confirm")}
             </span>
           </button>
           <p className="mt-2 text-center text-xs text-[var(--color-muted)]">
-            By completing this booking, you agree to our Terms of Service and Cancellation Policy.
+            Preparing this enquiry does not create a reservation or payment.
           </p>
         </div>
 

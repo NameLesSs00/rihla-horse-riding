@@ -21,7 +21,7 @@ export function BlogDetailHero({
   const locale = useLocale() as AppLocale;
   const t = useTranslations("BlogDetail");
 
-  const heroImageSrc = imageUrl || "/Blogs/Blogs.png";
+  const heroImageSrc = imageUrl || "/rihla/hero-v3-desert.webp";
 
   return (
     <header className="w-full pt-6 sm:pt-8 lg:pt-10">

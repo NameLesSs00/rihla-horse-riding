@@ -3,16 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useQuestionsQuery, type Question } from "@/src/features/faq/api/get-questions";
-import { WhatsAppIcon } from "@/src/shared/components/icons";
-import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
-import {
-  getSiteSetting,
-  getWhatsAppUrl,
-} from "@/src/shared/config/site-settings";
 
 function FaqSkeleton() {
   return (
@@ -32,11 +26,6 @@ export function FaqPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
   const faqT = useTranslations("FAQ");
-  const settings = useSiteSettings();
-  const whatsappHref = getWhatsAppUrl(
-    getSiteSetting(settings, "site.contact.whatsappNumber"),
-    "Hello! I have a question about your tours and activities.",
-  );
   const { data: questions, isLoading } = useQuestionsQuery();
 
   const defaultQuestions: Question[] = [
@@ -257,7 +246,6 @@ export function FaqPage() {
             </section>
           </div>
 
-          {whatsappHref ? (
           <div className="relative mt-16 overflow-hidden rounded-3xl border border-[#dfe9e6] bg-gradient-to-br from-[#edf6f3] via-white to-[#f7f4ee] p-6 shadow-[0_12px_35px_rgba(6,62,66,0.06)] sm:mt-20 sm:p-10 lg:p-12">
             <svg
               aria-hidden="true"
@@ -278,7 +266,7 @@ export function FaqPage() {
             <div className="relative flex flex-col items-center justify-between gap-6 sm:gap-8 lg:flex-row">
               <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-md shadow-emerald-500/25">
-                  <WhatsAppIcon className="size-7" />
+                  <ArrowRight className="size-7" />
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-black uppercase tracking-wider text-[var(--color-ocean)]">
@@ -293,18 +281,15 @@ export function FaqPage() {
                 </div>
               </div>
 
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/trips"
                 className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#1ebe5d] hover:shadow-lg hover:scale-105 active:scale-95"
               >
-                <WhatsAppIcon className="size-5" />
+                <ArrowRight className="size-5" />
                 <span>{t("support.button")}</span>
-              </a>
+              </Link>
             </div>
           </div>
-          ) : null}
         </div>
       </main>
     </div>

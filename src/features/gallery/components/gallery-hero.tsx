@@ -26,15 +26,14 @@ export function GalleryHero() {
   return (
     <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
       <Image
-        src="/Gallary/gallery-hero.png"
+        src="/rihla/hero-v2.webp"
         alt={t("imageAlt")}
         fill
         priority
         className="object-cover object-top"
         sizes="100vw"
       />
-      {/* Directional deep-teal gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#063438]/85 via-[#063438]/55 to-[#063438]/20 sm:from-[#063438]/80 sm:via-[#063438]/45 sm:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15 sm:from-white/90 sm:via-white/65 sm:to-transparent" />
 
       <div className="absolute inset-0 mx-auto flex w-full max-w-[1392px] flex-col justify-center px-5 sm:px-8 lg:px-12">
         <motion.div
@@ -45,14 +44,14 @@ export function GalleryHero() {
         >
           <motion.h1
             variants={itemVariants}
-            className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] text-white tracking-tight drop-shadow-sm"
+            className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] tracking-tight text-[#27323b]"
           >
             {t("title")}
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mt-3.5 text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-[#e2eeeb]/95 max-w-[620px]"
+            className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-[#68737b] sm:text-base lg:text-lg"
           >
             {t("subtitle")}
           </motion.p>
