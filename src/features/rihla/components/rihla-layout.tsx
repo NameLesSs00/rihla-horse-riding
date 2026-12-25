@@ -2,10 +2,19 @@
 
 import { useState } from "react";
 
-import { Link } from "@/src/i18n/navigation";
+import { Link, usePathname } from "@/src/i18n/navigation";
 
 export function RihlaHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  function isActive(href: string) {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -37,25 +46,50 @@ export function RihlaHeader() {
             id="navlinks"
             className={`navlinks ${isMenuOpen ? "open" : ""}`}
           >
-            <Link href="/" className="active" onClick={closeMenu}>
+            <Link
+              href="/"
+              className={isActive("/") ? "active" : ""}
+              aria-current={isActive("/") ? "page" : undefined}
+              onClick={closeMenu}
+            >
               Home
             </Link>
-            <Link href="/trips" onClick={closeMenu}>
+            <Link
+              href="/trips"
+              className={isActive("/trips") ? "active" : ""}
+              aria-current={isActive("/trips") ? "page" : undefined}
+              onClick={closeMenu}
+            >
               Our Rides
             </Link>
-            <Link href="/trips" onClick={closeMenu}>
+            <Link href="/#featured" onClick={closeMenu}>
               Featured Trips
             </Link>
-            <Link href="/about" onClick={closeMenu}>
+            <Link
+              href="/about"
+              className={isActive("/about") ? "active" : ""}
+              aria-current={isActive("/about") ? "page" : undefined}
+              onClick={closeMenu}
+            >
               About Us
             </Link>
-            <Link href="/gallery" onClick={closeMenu}>
+            <Link
+              href="/gallery"
+              className={isActive("/gallery") ? "active" : ""}
+              aria-current={isActive("/gallery") ? "page" : undefined}
+              onClick={closeMenu}
+            >
               Gallery
             </Link>
             <Link href="/#reviews" onClick={closeMenu}>
               Reviews
             </Link>
-            <Link href="/faq" onClick={closeMenu}>
+            <Link
+              href="/faq"
+              className={isActive("/faq") ? "active" : ""}
+              aria-current={isActive("/faq") ? "page" : undefined}
+              onClick={closeMenu}
+            >
               FAQs
             </Link>
           </div>

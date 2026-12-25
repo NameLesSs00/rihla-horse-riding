@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { Link } from "@/src/i18n/navigation";
 import { useTripsQuery } from "@/src/features/tours/api/get-trips";
@@ -121,6 +122,28 @@ const galleryItems = [
     alt: "A close-up view of an Arabian horse",
   },
 ] as const;
+
+function RihlaReveal({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16, margin: "-70px" }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function getTripCategory(trip: Trip): "sea" | "desert" | null {
   const text = `${trip.tripTypeName} ${trip.name}`.toLowerCase();
@@ -345,6 +368,7 @@ export function RihlaHomepage() {
         </div>
       </div>
 
+      <RihlaReveal>
       <section id="experiences" className="trips wrap">
         <div className="section-title">
           <div>
@@ -445,7 +469,9 @@ export function RihlaHomepage() {
           </article>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section className="featured" id="featured">
         <div className="wrap">
           <div className="section-title">
@@ -580,7 +606,9 @@ export function RihlaHomepage() {
           </div>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section className="about" id="our-story">
         <div className="wrap about-layout">
           <div className="about-pictures">
@@ -665,7 +693,9 @@ export function RihlaHomepage() {
           </div>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section className="process">
         <div className="wrap">
           <div className="center-top">
@@ -704,7 +734,9 @@ export function RihlaHomepage() {
           </div>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section id="gallery" className="gallery-sec">
         <div className="wrap">
           <div className="section-title">
@@ -742,7 +774,9 @@ export function RihlaHomepage() {
           </div>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section className="reviews" id="reviews">
         <div className="wrap">
           <div className="center-top">
@@ -801,7 +835,9 @@ export function RihlaHomepage() {
           </p>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section id="faq" className="faq">
         <div className="wrap faq-layout">
           <div className="faq-text">
@@ -891,7 +927,9 @@ export function RihlaHomepage() {
           </div>
         </div>
       </section>
+      </RihlaReveal>
 
+      <RihlaReveal>
       <section className="cta-section">
         <div className="wrap cta-panel">
           <div>
@@ -911,6 +949,7 @@ export function RihlaHomepage() {
           </button>
         </div>
       </section>
+      </RihlaReveal>
 
       <button
         type="button"
