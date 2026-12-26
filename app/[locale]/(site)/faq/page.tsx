@@ -12,13 +12,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "FaqPage.hero" });
 
   return createPageMetadata({
-    title: t("title"),
-    description: t("subtitle"),
+    title: "Frequently Asked Questions",
+    description:
+      "Answers to common questions about horse riding in Hurghada, riding levels, what to wear, hotel pickup, and booking with Rihla Horse Riding.",
     path: "/faq",
     locale,
+    image: "/rihla/hero-v3-sea.webp",
+    imageAlt: "Frequently asked questions about Rihla Horse Riding in Hurghada",
   });
 }
 

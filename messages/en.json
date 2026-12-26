@@ -1,873 +1,873 @@
 {
-    "NotFound":  {
-                     "title":  "404",
-                     "subtitle":  "Page Not Found",
-                     "description":  "Oops! The page you are looking for doesn\u0027t exist, has been removed, or is temporarily unavailable.",
-                     "backToHome":  "Back to Home"
-                 },
-    "Header":  {
-                   "logoHome":  "Rihla Horse Riding home",
-                   "openCart":  "Open cart",
-                   "openSavedTrips":  "Saved trips",
-                   "openMenu":  "Open menu",
-                   "closeMenu":  "Close menu",
-                   "bookNow":  "Book Now",
-                   "planMyTrip":  "Book a tour",
-                   "takeAction":  "Take Action",
-                   "menu":  "MENU",
-                   "location":  "Hurghada, Red Sea, Egypt",
-                   "topTagline":  "Explore with a local team",
-                   "primaryNavigation":  "Primary navigation",
-                   "mobileNavigation":  "Mobile navigation"
-               },
-    "LocaleSwitcher":  {
-                           "label":  "Change language",
-                           "english":  "English",
-                           "french":  "French",
-                           "german":  "German",
-                           "polish":  "Polish"
-                       },
-    "Navigation":  {
-                       "home":  "Home",
-                       "trips":  "All tours",
-                       "categories":  "Categories",
-                       "destinations":  "Experiences",
-                       "blogs":  "Travel guide",
-                       "faq":  "FAQs",
-                       "contact":  "Contact",
-                       "gallery":  "Gallery",
-                       "about":  "About",
-                       "allDestinations":  "All Experiences",
-                       "allCategories":  "All Categories"
-                   },
-    "Hero":  {
-                 "ariaLabel":  "Featured Hurghada and Red Sea travel experiences",
-                 "eyebrow":  "Your adventure starts here · Egypt",
-                 "titlePart1":  "Beyond the beach.",
-                 "titlePart2":  "Into the",
-                 "titleHighlight":  "extraordinary.",
-                 "description":  "Swim in the Red Sea, chase sunsets in the desert and discover the wonders of ancient Egypt. Find your next unforgettable day in Hurghada.",
-                 "ctaExplore":  "Explore our tours",
-                 "ctaSecondary":  "Find your adventure",
-                 "imageAlt":  "Horseback experience in Hurghada",
-                 "locationBadge":  "Orange Bay · Red Sea",
-                 "finder":  {
-                                "activityLabel":  "What would you like to do?",
-                                "allExperiences":  "All experiences",
-                                "destinationLabel":  "Where would you like to go?",
-                                "anyDestination":  "Any destination",
-                                "dateLabel":  "When are you travelling?",
-                                "minPriceLabel":  "Minimum price",
-                                "submit":  "Find tours",
-                                "fallbackActivities":  {
-                                    "seaTrips":  "Sea trips",
-                                    "desertSafari":  "Desert safari",
-                                    "diving":  "Diving",
-                                    "culturalTours":  "Cultural tours",
-                                    "familyFun":  "Family & fun"
-                                }
-                            }
-             },
-    "Categories":  {
-                       "subtitle":  "Make every day count",
-                       "title":  "Adventure looks different on everyone.",
-                       "description":  "Choose the kind of day you want to remember. The sea, the desert and Egypt\u0027s history are all within reach.",
-                       "loading":  "Loading experiences...",
-                       "error":  "Failed to load experiences",
-                       "goTo":  "Go to {destination}",
-                       "exploreTrips":  "Explore trips",
-                       "titlePrefix":  "Adventure looks different on",
-                       "titleHighlight":  "everyone.",
-                       "scrollLeft":  "Scroll left",
-                       "scrollRight":  "Scroll right"
-                   },
-    "Tours":  {
-                  "eyebrow":  "Best tours around the Red Sea",
-                  "titlePrefix":  "Find your next",
-                  "titleHighlight":  "favourite memory.",
-                  "subtitle":  "Browse our collection of Hurghada excursions, from short family activities to full-day adventures.",
-                  "title":  "Find your next favourite memory.",
-                  "featuredTrip":  "Featured Trip",
-                  "from":  "From",
-                  "perPerson":  "per person",
-                  "viewMore":  "View More",
-                  "loadingFilters":  "Loading filters...",
-                  "loadingTours":  "Loading tours...",
-                  "noTours":  "No tours available at the moment.",
-                  "bookNow":  "Book Now",
-                  "addToCart":  "Add to Cart",
-                  "checkAvailability":  "Check availability and select a date",
-                  "saveTrip":  "Save trip",
-                  "unsaveTrip":  "Remove from saved trips",
-                  "contactForPrice":  "Contact for price",
-                  "defaultDescription":  "Experience an unforgettable adventure with guided excursions in Hurghada."
-              },
-    "PopularDestinations":  {
-                                "eyebrow":  "TOP DESTINATIONS",
-                                "titlePrefix":  "Discover Amazing",
-                                "titleHighlight":  "Places",
-                                "subtitle":  "Explore the must-visit destinations in and around Hurghada.",
-                                "title":  "Discover Amazing Places",
-                                "viewMore":  "View More",
-                                "loading":  "Loading popular destinations...",
-                                "exploreTrips":  "Explore Trips"
-                            },
-    "Gallery":  {
-                    "eyebrow":  "Postcards from Egypt",
-                    "titlePrefix":  "See what adventure",
-                    "titleHighlight":  "feels like.",
-                    "subtitle":  "From the turquoise shallows to the golden desert, explore Egypt through a collection of moments worth travelling for.",
-                    "title":  "See what adventure feels like.",
-                    "viewMore":  "View All Photos",
-                    "loading":  "Loading gallery...",
-                    "chapter":  "THE RED SEA",
-                    "journalTitle":  "Snippets of our tours",
-                    "journalText":  "Real moments captured across our Hurghada and Egypt excursions.",
-                    "emptyTitle":  "There are no current images",
-                    "emptyDescription":  "New photos from our Hurghada and Red Sea excursions will appear here soon.",
-                    "exploreTours":  "Explore our tours",
-                    "journalAriaLabel":  "Travel photo journal",
-                    "viewFullImage":  "View full image",
-                    "previousPhotograph":  "Previous photograph",
-                    "nextPhotograph":  "Next photograph",
-                    "featuredMoment":  "Featured moment",
-                    "previous":  "Previous",
-                    "next":  "Next",
-                    "viewAllPhotos":  "All photos",
-                    "photoAlt":  "Egypt travel photo {id}",
-                    "tourInformation":  "Photo information",
-                    "closeDialog":  "Close dialog"
-                },
-    "Blogs":  {
-                  "eyebrow":  "The local travel journal",
-                  "title":  "A little inspiration before you go.",
-                  "subtitle":  "Ideas, helpful tips and destination guides for making the most of your time in Egypt.",
-                  "viewMore":  "View More",
-                  "readMore":  "Read article",
-                  "error":  "Failed to load blogs. Please try again later.",
-                  "empty":  "No blogs available at the moment.",
-                  "defaultDescription":  "Discover insider travel ideas and tips for your next adventure in Hurghada.",
-                  "defaultCategory":  "Travel guide"
-              },
-    "FAQ":  {
-                "eyebrow":  "Good to know",
-                "title":  "Before you set off.",
-                "subtitle":  "Answers to the questions travellers often ask when planning their Hurghada holiday.",
-                "empty":  "There are no FAQs available at the moment.",
-                "error":  "Questions could not be loaded. Please try again later.",
-                "ctaButton":  "Need more help?",
-                "viewAll":  "View All FAQs →",
-                "defaults":  {
-                                 "q1":  "Can I ride if I have never ridden a horse before?",
-                                 "a1":  "Yes. Tell us that you are a first-time rider when planning your ride so the appropriate horse, route, and support can be discussed.",
-                                 "q2":  "What should I wear for a horseback ride?",
-                                 "a2":  "Wear comfortable long trousers, closed shoes, and sun protection. Confirm helmet and equipment provisions with the riding team before your ride.",
-                                 "q3":  "Will we ride into the Red Sea?",
-                                 "a3":  "Sea riding is planned around the coast and shallows. Actual water access depends on weather, local conditions, and horse wellbeing.",
-                                 "q4":  "Can I arrange a private ride or hotel pickup?",
-                                 "a4":  "Yes. Include your hotel, preferred date, riding level, and private-ride request when preparing your enquiry.",
-                                 "q5":  "How can I check availability and prices?",
-                                 "a5":  "Select your preferred experience, date, and number of riders to prepare an enquiry. Confirm availability, price, and arrangements directly with the team.",
-                                 "q6":  "What if weather or sea conditions change?",
-                                 "a6":  "Comfort and safety for horses and riders come first. Confirm suitable arrangements or rescheduling options with the team if conditions change."
-                             }
-            },
-    "FaqPage":  {
-                    "breadcrumb":  {
-                                       "home":  "Home",
-                                       "faq":  "FAQs"
-                                   },
-                    "hero":  {
-                                 "eyebrow":  "HELP \u0026 ADVICE",
-                                 "title":  "Frequently Asked Questions",
-                                 "subtitle":  "Everything you need to know about sea and desert horseback riding, riding levels, preferred dates, and enquiries."
-                             },
-                    "search":  {
-                                   "placeholder":  "Search riding questions...",
-                                   "noResults":  "No questions found matching",
-                                   "clearSearch":  "Clear search"
-                               },
-                    "support":  {
-                                    "eyebrow":  "STILL HAVE QUESTIONS?",
-                                    "title":  "Can\u0027t find the answer you\u0027re looking for?",
-                                    "subtitle":  "Our local Hurghada riding team can help with riding levels, hotel pickup, preferred dates, and ride enquiries.",
-                                    "button":  "Plan your ride"
-                                }
-                },
-    "Cta":  {
-                "title":  "Your Hurghada holiday deserves a little adventure.",
-                "description":  "Choose a sea ride or desert ride and create an unforgettable memory between the coast and the desert.",
-                "button":  "Plan your ride"
-            },
-    "Footer":  {
-                   "eyebrow":  "The Red Sea is calling",
-                   "headline":  "Let’s make your holiday memorable.",
-                   "description":  "Discover an adventure that feels like you, from a relaxing island day to a thrilling desert escape.",
-                   "exploreTours":  "Explore all tours",
-                   "explore":  "Explore",
-                   "helpfulLinks":  "Helpful links",
-                   "getInTouch":  "Get in touch",
-                   "allTours":  "All tours",
-                   "experiences":  "Experiences",
-                   "destinations":  "Destinations",
-                   "travelJournal":  "Travel journal",
-                   "about":  "About us",
-                   "gallery":  "Photo gallery",
-                   "faq":  "Frequently asked questions",
-                   "socialAria":  "Visit us on {name}",
-                   "madeForTravelers":  "Made for curious travellers · Hurghada, Egypt",
-                   "companyDescription":  "Your trusted travel partner in Hurghada for desert safaris, sea trips, snorkeling, diving and unforgettable excursions across Egypt.",
-                   "quickLinks":  "Quick Links",
-                   "tripCategories":  "Trip Categories",
-                   "contactUs":  "Contact Us",
-                   "socialMedia":  "Social media",
-                   "address":  "Hurghada, El Kawthar, Egypt",
-                   "chatOnWhatsApp":  "Chat on WhatsApp",
-                   "termsConditions":  "Terms \u0026 Conditions",
-                   "poweredBy":  "Powered By",
-                   "allRightsReserved":  "All rights reserved.",
-                   "categories":  {
-                                      "desertSafari":  "Desert Safari",
-                                      "seaTrips":  "Sea Trips",
-                                      "snorkeling":  "Snorkeling",
-                                      "scubaDiving":  "Scuba Diving",
-                                      "waterSports":  "Water Sports",
-                                      "historicalTours":  "Historical Tours"
-                                  }
-               },
-    "DestinationsPage":  {
-                             "hero":  {
-                                          "subtitle":  "Explore horseback experiences across Hurghada's Red Sea coast and Egyptian desert.",
-                                          "title":  "Sea & Desert Horse Riding",
-                                          "imageAlt":  "Horseback experience in Hurghada"
-                                      },
-                             "breadcrumb":  {
-                                                "home":  "Home",
-                                                "ariaLabel":  "Breadcrumb",
-                                                "destinations":  "Experiences"
-                                            },
-                             "empty":  "There are no destinations available right now.",
-                             "error":  "Destinations could not be loaded. Please try again later.",
-                             "card":  {
-                                          "trips":  "{count} Trips",
-                                          "tripsSingular":  "{count} Trip",
-                                          "destinationAlt":  "{name} experience",
-                                          "exploreTours":  "Explore Tours"
-                                      }
-                         },
-    "TripsPage":  {
-                      "metadata":  {
-                                       "title":  "Horseback Experiences in Hurghada",
-                                       "description":  "Explore available horseback and Hurghada experiences from the live booking system."
-                                   },
-                      "hero":  {
-                                   "subtitle":  "Explore the available trip collection from the live booking system, with current pricing and trip details.",
-                                   "title":  "Horseback Experiences in Hurghada",
-                                   "imageAlt":  "Horseback experiences in Hurghada"
-                               },
-                      "breadcrumb":  {
-                                         "home":  "Home",
-                                         "ariaLabel":  "Breadcrumb",
-                                         "explore":  "All tours"
-                                     },
-                      "toolbar":  {
-                                      "tripsFound":  "{count} trips found",
-                                      "tripFound":  "{count} trip found",
-                                      "filter":  "Filter",
-                                      "searchPlaceholder":  "Search",
-                                      "searchLabel":  "Search tours",
-                                      "clearSearch":  "Clear search"
-                                  },
-                      "sidebar":  {
-                                      "filterTitle":  "Filter",
-                                      "clearAll":  "Clear all filters",
-                                      "destination":  "Destination",
-                                      "anyDestination":  "Any Destination",
-                                      "priceRange":  "Price Range",
-                                      "min":  "Min",
-                                      "max":  "Max",
-                                      "to":  "To",
-                                      "tripsTypes":  "Trip types",
-                                      "allTrips":  "All Trips"
-                                  },
-                      "grid":  {
-                                   "error":  "Failed to load trips. Please try again later.",
-                                   "noTripsTitle":  "No trips found",
-                                   "noTripsDescription":  "Try adjusting your filters to see more results.",
-                                   "resetFilters":  "Reset filters"
-                               },
-                      "mobileFilters":  {
-                                            "title":  "Filters",
-                                            "closeButton":  "Close filters",
-                                            "applyButton":  "Apply Filters"
-                                        },
-                      "pagination":  {
-                                         "previous":  "Previous page",
-                                         "next":  "Next page",
-                                         "goToPage":  "Go to page {page}"
-                                     },
-                      "showMore":  {
-                                       "loading":  "Loading...",
-                                       "button":  "Show More"
-                                   },
-                      "bookingModal":  {
-                                           "close":  "Close availability window",
-                                           "fromPerPerson":  "From {price} / person",
-                                           "contactUs":  "Contact us",
-                                           "selectDepartureDate":  "Select departure date",
-                                           "selectTravelers":  "Select travelers",
-                                           "maxGuests":  "Max {count} guests",
-                                           "adults":  "Adults",
-                                           "adultAge":  "Age 12+",
-                                           "children":  "Children",
-                                           "childAge":  "Age 3–11",
-                                           "proceedToCheckout":  "Proceed to checkout",
-                                           "addedToCart":  "Added to cart!",
-                                           "addToCart":  "Add to cart",
-                                           "quantity":  {
-                                                            "decrease":  "Decrease quantity",
-                                                            "increase":  "Increase quantity"
-                                                        },
-                                           "datePicker":  {
-                                                              "previousMonth":  "Previous month",
-                                                              "nextMonth":  "Next month",
-                                                              "dailyDepartures":  "Daily departures available",
-                                                              "departsOn":  "Departs on {days}",
-                                                              "selected":  "Selected",
-                                                              "unavailable":  "Unavailable"
-                                                          },
-                                           "summary":  {
-                                                           "title":  "Booking summary",
-                                                           "selectDate":  "Please select a date on the calendar",
-                                                           "adultLine":  "Adults: {count} × {price}",
-                                                           "childLine":  "Children: {count} × {price}",
-                                                           "freeCustom":  "Free / custom",
-                                                           "totalDue":  "Total due",
-                                                           "priceWithContact":  "{price} + Contact us",
-                                                           "taxesFees":  "All taxes and fees included",
-                                                           "instantConfirmation":  "Instant reservation confirmation",
-                                                           "freeCancellation":  "Free cancellation up to 24 hours before"
-                                                       }
-                                   },
-                     "single":  {
-                                    "metadata":  {
-                                                     "fallbackTitle":  "Hurghada Excursion",
-                                                     "fallbackDescription":  "Explore horseback experiences in Hurghada with Rihla Horse Riding.",
-                                                     "notFoundTitle":  "Trip Not Found",
-                                                     "notFoundDescription":  "This tour could not be found."
-                                                 },
-                                    "states":  {
-                                                   "invalidUrl":  "Invalid trip URL",
-                                                   "loading":  "Loading tour details...",
-                                                   "loadErrorTitle":  "Unable to load tour details",
-                                                   "loadErrorDescription":  "Please check your internet connection or try again.",
-                                                   "retry":  "Try Again",
-                                                   "defaultDestination":  "Hurghada"
-                                               },
-                                    "header":  {
-                                                   "ariaLabel":  "Breadcrumb",
-                                                   "home":  "Home",
-                                                   "tours":  "Tours",
-                                                   "backToTours":  "Back to Tours"
-                                               },
-                                    "title":  {
-                                                  "defaultDestination":  "Hurghada",
-                                                  "country":  "Egypt",
-                                                  "instantConfirmation":  "Instant Confirmation",
-                                                  "removeSaved":  "Remove from saved trips",
-                                                  "save":  "Save trip",
-                                                  "saved":  "Saved",
-                                                  "reviewCount":  "{count, plural, one {# review} other {# reviews}}",
-                                                  "noReviews":  "No reviews yet",
-                                                  "freeCancellation":  "Free Cancellation"
-                                              },
-                                    "quickInfo":  {
-                                                      "defaultDestination":  "Hurghada",
-                                                      "country":  "Egypt",
-                                                      "daily":  "Every Day (Daily)",
-                                                      "destination":  "Destination",
-                                                      "duration":  "Duration",
-                                                      "tourType":  "Tour Type",
-                                                      "defaultTourType":  "Sightseeing & Adventure",
-                                                      "availability":  "Availability",
-                                                      "title":  "Tour Details & Key Specs"
-                                                  },
-                                    "bookingCard":  {
-                                                        "whatsappMessage":  "Hello {brand}! I am interested in booking \"{trip}\". Could you please check availability and pricing for me?",
-                                                        "startingFrom":  "Starting from",
-                                                        "contactUs":  "Contact Us",
-                                                        "perPerson":  "/ person",
-                                                        "bestPrice":  "Best Price",
-                                                        "duration":  "Duration",
-                                                        "adultTicket":  "Adult Ticket",
-                                                        "childTicket":  "Child (3–11 yrs)",
-                                                        "availability":  "Availability",
-                                                        "daily":  "Daily",
-                                                        "daysPerWeek":  "{count, plural, one {# day/week} other {# days/week}}",
-                                                        "checkDatesAndBook":  "Check Dates & Book",
-                                                        "inquireOnWhatsApp":  "Inquire on WhatsApp",
-                                                        "instantConfirmation":  "Instant booking confirmation",
-                                                        "freeCancellation":  "Free cancellation up to 24h prior",
-                                                        "bestPriceGuarantee":  "Best price guarantee with no hidden fees"
-                                                    },
-                                    "descriptionTitle":  "About This Experience",
-                                    "highlightsTitle":  "Tour Highlights",
-                                    "inclusions":  {
-                                                       "title":  "What’s Included & Excluded",
-                                                       "included":  "Included in Experience",
-                                                       "notIncluded":  "Not Included"
-                                                   },
-                                    "gallery":  {
-                                                    "tripPhotoAlt":  "Trip photo",
-                                                    "viewFullscreen":  "View Fullscreen",
-                                                    "clickToView":  "Click to view full image in lightbox",
-                                                    "featuredPhotoAlt":  "Featured trip experience",
-                                                    "verifiedExperience":  "Verified Experience",
-                                                    "clickToZoom":  "Click to Zoom",
-                                                    "photoCount":  "{count, plural, one {# Photo} other {# Photos}}",
-                                                    "viewPhoto":  "View photo {number}",
-                                                    "thumbnailAlt":  "Trip thumbnail {number}",
-                                                    "more":  "more"
-                                                },
-                                    "reviews":  {
-                                                    "title":  "Customer Reviews",
-                                                    "basedOn":  "Based on {count, plural, one {# review} other {# reviews}}",
-                                                    "emptyTitle":  "No reviews yet for this tour.",
-                                                    "emptyDescription":  "Be the first to share your experience!"
-                                                },
-                                    "reviewForm":  {
-                                                       "title":  "Share Your Experience",
-                                                       "description":  "Your feedback helps fellow travelers find the best excursions. Required fields are marked",
-                                                       "ratingLabel":  "Your Overall Rating",
-                                                       "ratingOption":  "Rate {rating} out of 5 stars",
-                                                       "ratingExcellent":  "Excellent ({rating}/5)",
-                                                       "ratingVeryGood":  "Very Good ({rating}/5)",
-                                                       "ratingValue":  "{rating}/5",
-                                                       "firstName":  "First Name",
-                                                       "firstNamePlaceholder":  "e.g. Alex",
-                                                       "lastName":  "Last Name",
-                                                       "lastNamePlaceholder":  "e.g. Smith",
-                                                       "email":  "Email Address",
-                                                       "emailPlaceholder":  "e.g. alex@example.com",
-                                                       "review":  "Your Review",
-                                                       "reviewPlaceholder":  "Write about what you enjoyed most: the guide, boat trip, or transfer experience...",
-                                                       "selectRatingError":  "Please select a star rating before submitting.",
-                                                       "success":  "Thank you! Your review has been submitted successfully.",
-                                                       "submitError":  "Failed to submit your review. Please check your information",
-                                                       "submitting":  "Submitting Review...",
-                                                       "submit":  "Submit Review"
-                                                   }
-                                }
-                  },
-    "GalleryPage":  {
-                        "metadata":  {
-                                         "title":  "Rihla Horse Riding Gallery",
-                                         "description":  "Browse horse-riding moments from the Red Sea coast and Egyptian desert."
-                                     },
-                        "hero":  {
-                                     "title":  "Beautiful Moments in Hurghada",
-                                     "subtitle":  "Explore peaceful desert trails, sea riding, and special moments between horse and rider.",
-                                     "imageAlt":  "Horseback moments in Hurghada"
-                                 },
-                        "breadcrumb":  {
-                                           "home":  "Home",
-                                           "ariaLabel":  "Breadcrumb",
-                                           "gallery":  "Gallery"
-                                       },
-                        "states":  {
-                                       "loading":  "Loading gallery...",
-                                       "error":  "Failed to load gallery images.",
-                                       "empty":  "The gallery is currently empty.",
-                                       "emptyDescription":  "New photos from our Hurghada and Red Sea excursions will appear here soon.",
-                                       "exploreTours":  "Explore our tours",
-                                       "loadingMore":  "Loading more photos..."
-                                   },
-                        "card":  {
-                                     "viewPhotoMoment":  "View photo moment #{id}",
-                                     "imageAlt":  "{brand} Egypt travel photo #{id}",
-                                     "viewFullPhoto":  "View full photo"
-                                 },
-                        "lightbox":  {
-                                         "dialogLabel":  "Photo viewer",
-                                         "close":  "Close",
-                                         "previousImage":  "Previous image",
-                                         "nextImage":  "Next image",
-                                         "imageAlt":  "Gallery image {id}",
-                                         "zoomHint":  "Click to zoom in",
-                                         "imageCounter":  "Image {current} of {total}"
-                                     }
-                    },
-    "BlogsPage":  {
-                      "metadata":  {
-                                       "title":  "Horse Riding Guides & Tips",
-                                       "description":  "Read practical guides for horse riding in Hurghada, the Red Sea, and the Egyptian desert."
-                                   },
-                      "hero":  {
-                                   "eyebrow":  "The Rihla riding journal",
-                                   "subtitle":  "Riding tips, Hurghada guides, and ideas for a memorable horseback adventure.",
-                                   "title":  "Horse Riding Stories & Guides",
-                                   "imageAlt":  "Horse riding stories from Hurghada"
-                               },
-                      "breadcrumb":  {
-                                         "home":  "Home",
-                                         "ariaLabel":  "Breadcrumb",
-                                         "blogs":  "Travel guide"
-                                     },
-                      "search":  {
-                                     "placeholder":  "Search"
-                                 },
-                      "tags":  {
-                                   "label":  "Popular tags:",
-                                   "all":  "All",
-                                   "sea":  "Sea",
-                                   "safari":  "Safari",
-                                   "history":  "History"
-                               },
-                      "grid":  {
-                                   "error":  "Failed to load blogs. Please try again later.",
-                                   "empty":  "No articles available at the moment.",
-                                   "seeMore":  "See More",
-                                   "viewMore":  "View More Articles"
-                               }
-                  },
-    "AboutPage":  {
-                      "metadata":  {
-                                       "title":  "About Rihla Horse Riding",
-                                       "description":  "Learn about Rihla Horse Riding and horseback experiences in Hurghada."
-                                   },
-                      "hero":  {
-                                   "subtitle":  "Our Story · Rihla Horse Riding",
-                                   "title":  "Discover Hurghada on horseback.",
-                                   "description":  "Experience the Red Sea coast and golden desert trails with a local horseback riding team.",
-                                   "imageAlt":  "Horseback experience in Hurghada"
-                               },
-                      "breadcrumb":  {
-                                         "home":  "Home",
-                                         "ariaLabel":  "Breadcrumb",
-                                         "about":  "About us"
-                                     },
-                      "intro":  {
-                                    "title":  "More than a ride. It\u0027s a memory.",
-                                    "description":  "From your first question to choosing the right route, our aim is to make horseback riding in Hurghada simple, safe, and unforgettable."
-                                },
-                      "company":  {
-                                      "title":  "Your local horseback riding partner",
-                                      "imageAlt":  "Horseback riders in Hurghada",
-                                      "imageCaption":  "Enjoy Hurghada at your own riding level.",
-                                      "description":  {
-                                                          "part1":  "Horseback riding is about more than a route — it is the connection between rider, horse, sea, and desert.",
-                                                          "part2":  "Our local team knows the coastal and desert routes, so every ride can be discussed around your experience and comfort."
-                                                      },
-                                      "features":  {
-                                                       "localKnowledge":  {
-                                                                              "title":  "Local knowledge",
-                                                                              "description":  "Ride with people who know the coast and desert."
-                                                                          },
-                                                       "clearPrices":  {
-                                                                           "title":  "Clear information",
-                                                                           "description":  "Compare routes and details before your ride."
-                                                                       },
-                                                       "easyPlanning":  {
-                                                                            "title":  "Easy planning",
-                                                                            "description":  "Choose a ride that suits your comfort level."
-                                                                        },
-                                                       "personalSupport":  {
-                                                                               "title":  "Personal support",
-                                                                               "description":  "Ask about dates, pickup, and riding experience."
-                                                                           }
-                                                   }
-                                  },
-                      "mission":  {
-                                      "eyebrow":  "Purpose",
-                                      "title":  "Our Mission",
-                                      "description":  "To offer thoughtful, safe horseback experiences with genuine local care and clear arrangements."
-                                  },
-                      "vision":  {
-                                     "eyebrow":  "Direction",
-                                     "title":  "Our Vision",
-                                     "description":  "To make Rihla a trusted local horseback riding partner for unforgettable sea and desert journeys."
-                                 },
-                      "offers":  {
-                                     "title":  "What we offer",
-                                     "items":  {
-                                                   "seaTrips":  {
-                                                                    "title":  "Sea Trips & Islands",
-                                                                    "description":  "Snorkeling, island escapes, crystal-clear waters, and full-day boat relaxation."
-                                                                },
-                                                   "desertSafari":  {
-                                                                        "title":  "Desert Safaris",
-                                                                        "description":  "Quad biking, dune buggies, Bedouin villages, and sunset desert views."
-                                                                    },
-                                                   "historicalTours":  {
-                                                                           "title":  "Historical Tours",
-                                                                           "description":  "Explore Luxor, Cairo, and Egypt\u0027s ancient wonders with licensed Egyptologists."
-                                                                       }
-                                               }
-                                 }
-                  },
-    "ContactPage":  {
-                        "metadata":  {
-                                         "title":  "Plan Your Horse Ride",
-                                         "description":  "Contact Rihla Horse Riding to plan a sea or desert horseback experience in Hurghada."
-                                     },
-                        "hero":  {
-                                     "subtitle":  "Get in Touch",
-                                     "title":  "Plan Your Horseback Ride",
-                                     "description":  "Tell us about your preferred date, riding level, and hotel pickup so we can discuss the right experience.",
-                                     "imageAlt":  "Horseback riding in Hurghada"
-                                 },
-                        "breadcrumb":  {
-                                           "home":  "Home",
-                                           "ariaLabel":  "Breadcrumb",
-                                           "contact":  "Contact Us"
-                                       },
-                        "form":  {
-                                     "title":  "Ask about your ride",
-                                     "description":  "Share your preferred ride, date, riding level, and any hotel pickup request.",
-                                     "fields":  {
-                                                    "name":  {
-                                                                 "label":  "Your name",
-                                                                 "placeholder":  "Enter Name"
-                                                             },
-                                                    "whatsapp":  {
-                                                                     "label":  "Phone / WhatsApp",
-                                                                     "placeholder":  "Enter your phone or WhatsApp number"
-                                                                 },
-                                                    "message":  {
-                                                                    "label":  "Message",
-                                                                    "placeholder":  "Preferred date, riding level, hotel pickup..."
-                                                                }
-                                                },
-                                     "submit":  "Prepare Ride Enquiry",
-                                     "whatsappMessage":  "Hello {brand}!\n\nNew inquiry from the website:\n• Name: {name}\n• WhatsApp: {whatsapp}\n• Message: {message}"
-                                 },
-                        "info":  {
-                                     "location":  {
-                                                      "label":  "Location",
-                                                      "value":  "Hurghada, El Kawthar, Egypt"
-                                                  },
-                                     "phone":  {
-                                                   "label":  "Call Us"
-                                               },
-                                     "whatsapp":  {
-                                                      "label":  "WhatsApp"
-                                                  },
-                                     "email":  {
-                                                   "label":  "Email"
-                                               }
-                                 },
-                        "map":  {
-                                    "title":  "Map of Hurghada, El Kawthar, Egypt",
-                                    "location":  "Hurghada, El Kawthar, Egypt"
-                                },
-                        "social":  {
-                                       "title":  "Follow Us",
-                                       "links":  {
-                                                     "facebook":  "Facebook",
-                                                     "instagram":  "Instagram",
-                                                     "tiktok":  "TikTok",
-                                                     "snapchat":  "Snapchat",
-                                                     "x":  "X",
-                                                     "tripadvisor":  "Tripadvisor",
-                                                     "whatsapp":  "WhatsApp"
-                                                 }
-                                   }
-                    },
-    "CartPage":  {
-                     "metadata":  {
-                                      "title":  "Ride Enquiry Cart",
-                                      "description":  "Review your selected horseback experiences and preferred dates."
-                                  },
-                     "breadcrumb":  {
-                                        "ariaLabel":  "Breadcrumb",
-                                        "home":  "Home",
-                                        "tours":  "Tours",
-                                        "cart":  "Shopping Cart ({count})",
-                                        "addMore":  "← Add More Tours"
-                                    },
-                     "header":  {
-                                    "eyebrow":  "Review & Checkout",
-                                    "title":  "Your Ride Enquiry",
-                                    "description":  "Review your selected horseback experiences before sending an enquiry."
-                                },
-                     "loading":  {
-                                     "label":  "Loading cart"
-                                 },
-                     "item":  {
-                                  "remove":  "Remove",
-                                  "removeAria":  "Remove {name} from cart",
-                                  "travelers":  "{count, plural, one {# Traveler} other {# Travelers}}",
-                                  "adultCount":  "{count, plural, one {# Adult} other {# Adults}}",
-                                  "childCount":  "{count, plural, one {# Child} other {# Children}}",
-                                  "perPerson":  "per person",
-                                  "defaultDestination":  "Hurghada",
-                                  "customPricing":  "Custom pricing",
-                                  "custom":  "Custom",
-                                  "priceWithCustom":  "{price} + {custom}",
-                                  "contactUs":  "Contact us"
-                              },
-                     "summary":  {
-                                     "title":  "Booking summary",
-                                     "empty":  "Your cart is empty.",
-                                     "package":  "Package",
-                                     "adult":  "Adult",
-                                     "child":  "Child",
-                                     "total":  "Total",
-                                     "removeAria":  "Remove {name} from booking summary",
-                                     "checkout":  "Proceed to check out →",
-                                     "itemCount":  "{count, plural, one {# tour} other {# tours}}",
-                                     "custom":  "Custom",
-                                     "priceWithCustom":  "{price} + {custom}",
-                                     "contactUs":  "Contact us",
-                                     "taxesIncluded":  "All local taxes included",
-                                     "continueExploring":  "← Continue exploring tours",
-                                     "trust":  {
-                                                   "instantConfirmation":  "Instant reservation confirmation",
-                                                   "freeCancellation":  "Free cancellation up to 24h prior",
-                                                   "secureCheckout":  "Safe & encrypted checkout"
-                                               }
-                                 },
-                     "empty":  {
-                                   "title":  "Your ride enquiry is empty",
-                                   "description":  "Choose a sea or desert horseback experience to start planning your ride.",
-                                   "button":  "Explore rides"
-                               }
-                 },
-    "CheckoutPage":  {
-                         "empty":  {
-                                       "title":  "Your ride enquiry is empty",
-                                       "description":  "Choose a sea or desert horseback experience to begin.",
-                                       "cta":  "Explore rides"
-                                   },
-                         "form":  {
-                                      "billing":  {
-                                                      "title":  "Lead Rider Details",
-                                                      "fields":  {
-                                                                     "firstName":  {
-                                                                                       "label":  "First Name *",
-                                                                                       "placeholder":  "First Name"
-                                                                                   },
-                                                                     "lastName":  {
-                                                                                      "label":  "Last Name *",
-                                                                                      "placeholder":  "Last Name"
-                                                                                  },
-                                                                     "nationality":  {
-                                                                                         "label":  "Nationality *",
-                                                                                         "placeholder":  "Select Nationality (e.g. EG, US, GB)"
-                                                                                     },
-                                                                     "email":  {
-                                                                                   "label":  "Email address *",
-                                                                                   "placeholder":  "Email Address"
-                                                                               },
-                                                                     "phone":  {
-                                                                                   "label":  "Phone Number *",
-                                                                                   "placeholder":  "Phone Number"
-                                                                               },
-                                                                     "hotelName":  {
-                                                                                       "label":  "Hotel Name (Optional)",
-                                                                                       "placeholder":  "Hotel Name"
-                                                                                   },
-                                                                     "roomNo":  {
-                                                                                    "label":  "Room Number (Optional)",
-                                                                                    "placeholder":  "Room Number"
-                                                                                }
-                                                                 }
-                                                  },
-                                      "coupon":  {
-                                                     "title":  "Ride Enquiry Discount",
-                                                     "placeholder":  "Enter coupon Number",
-                                                     "apply":  "Apply",
-                                                     "applying":  "Applying...",
-                                                     "success":  "Coupon applied! You saved {amount}",
-                                                     "invalid":  "Invalid coupon code"
-                                                 },
-                                      "payment":  {
-                                                      "title":  "Payment Arrangement",
-                                                      "bookNowPayLater":  "Confirm payment with the riding team"
-                                                  },
-                                      "submit":  {
-                                                     "confirm":  "Prepare Ride Enquiry",
-                                                     "confirming":  "Preparing...",
-                                                     "error":  "The enquiry could not be prepared. Please try again."
-                                                 },
-                                      "nationalityFallback":  "Not specified"
-                                  },
-                         "summary":  {
-                                         "empty":  "Your cart is empty.",
-                                         "title":  "Ride Details",
-                                         "travelerCount":  "No. of Travellers:",
-                                         "package":  "Package",
-                                         "travelers":  "Traveller(s):",
-                                         "adult":  "Adult",
-                                         "child":  "Child",
-                                         "subtotal":  "Subtotal:",
-                                         "discount":  "Discount:",
-                                         "total":  "Total:"
-                                     }
-                     },
-    "CheckoutSuccessPage":  {
-                                "imageAlt":  "Booking successful",
-                                "title":  "Your Ride Enquiry Is Ready!",
-                                "description":  "Your preferred horseback experience has been prepared locally. No reservation or payment has been submitted.",
-                                "backHome":  "Back to Home"
-                            },
-    "BlogDetail":  {
-                       "breadcrumb":  {
-                                          "home":  "Home",
-                                          "blogs":  "Blogs"
-                                      },
-                       "meta":  {
-                                    "minRead":  "min read"
-                                },
-                       "toc":  {
-                                   "title":  "In this article",
-                                   "intro":  "Introduction"
-                               },
-                       "share":  {
-                                     "title":  "Share this article",
-                                     "copyLink":  "Copy link",
-                                     "copied":  "Copied!",
-                                     "backToBlogs":  "Back to all articles"
-                                 },
-                       "cta":  {
-                                   "title":  "Planning a horseback ride?",
-                                   "subtitle":  "Ask our local team for advice about riding levels, dates, and pickup.",
-                                   "button":  "Chat on WhatsApp"
-                               },
-                       "related":  {
-                                       "title":  "You might also like",
-                                       "viewAll":  "View all articles"
-                                   },
-                       "error":  {
-                                     "title":  "Article could not be loaded",
-                                     "back":  "Back to all articles"
-                                 }
-                   },
-    "SavedTripsPage":  {
-                           "breadcrumb":  {
-                                              "home":  "Home",
-                                              "savedTrips":  "Saved Trips"
-                                          },
-                           "hero":  {
-                                        "eyebrow":  "Your Personal Rides",
-                                        "title":  "Saved Horseback Experiences",
-                                        "subtitle":  "Keep track of sea and desert rides you want to compare before planning your Hurghada adventure."
-                                    },
-                           "actions":  {
-                                           "savedCount":  "{count, plural, =1 {1 Saved Trip} other {# Saved Trips}}",
-                                           "clearAll":  "Clear All",
-                                           "exploreMore":  "Explore More Rides"
-                                       },
-                           "empty":  {
-                                         "title":  "No Saved Rides Yet",
-                                         "description":  "Save a horseback experience to compare it with other sea and desert rides.",
-                                         "button":  "Explore All Rides"
-                                     }
-                       },
-    "Reviews":  {
-                    "eyebrow":  "Guest experiences",
-                    "title":  "Stories from our travellers.",
-                    "shareButton":  "Share your story",
-                    "subtitle":  "Real feedback from verified customers who experienced Red Sea Trails adventures."
-                }
+  "NotFound": {
+    "title": "404",
+    "subtitle": "Page Not Found",
+    "description": "Oops! The page you are looking for doesn't exist, has been removed, or is temporarily unavailable.",
+    "backToHome": "Back to Home"
+  },
+  "Header": {
+    "logoHome": "Rihla Horse Riding home",
+    "openCart": "Open cart",
+    "openSavedTrips": "Saved trips",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "bookNow": "Book Now",
+    "planMyTrip": "Book a tour",
+    "takeAction": "Take Action",
+    "menu": "MENU",
+    "location": "Hurghada, Red Sea, Egypt",
+    "topTagline": "Explore with a local team",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "english": "English",
+    "french": "French",
+    "german": "German",
+    "polish": "Polish"
+  },
+  "Navigation": {
+    "home": "Home",
+    "trips": "All tours",
+    "categories": "Categories",
+    "destinations": "Experiences",
+    "blogs": "Travel guide",
+    "faq": "FAQs",
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "about": "About",
+    "allDestinations": "All Experiences",
+    "allCategories": "All Categories"
+  },
+  "Hero": {
+    "ariaLabel": "Featured Hurghada and Red Sea travel experiences",
+    "eyebrow": "Your adventure starts here · Egypt",
+    "titlePart1": "Beyond the beach.",
+    "titlePart2": "Into the",
+    "titleHighlight": "extraordinary.",
+    "description": "Swim in the Red Sea, chase sunsets in the desert and discover the wonders of ancient Egypt. Find your next unforgettable day in Hurghada.",
+    "ctaExplore": "Explore our tours",
+    "ctaSecondary": "Find your adventure",
+    "imageAlt": "Horseback experience in Hurghada",
+    "locationBadge": "Orange Bay · Red Sea",
+    "finder": {
+      "activityLabel": "What would you like to do?",
+      "allExperiences": "All experiences",
+      "destinationLabel": "Where would you like to go?",
+      "anyDestination": "Any destination",
+      "dateLabel": "When are you travelling?",
+      "minPriceLabel": "Minimum price",
+      "submit": "Find tours",
+      "fallbackActivities": {
+        "seaTrips": "Sea trips",
+        "desertSafari": "Desert safari",
+        "diving": "Diving",
+        "culturalTours": "Cultural tours",
+        "familyFun": "Family & fun"
+      }
+    }
+  },
+  "Categories": {
+    "subtitle": "Make every day count",
+    "title": "Adventure looks different on everyone.",
+    "description": "Choose the kind of day you want to remember. The sea, the desert and Egypt's history are all within reach.",
+    "loading": "Loading experiences...",
+    "error": "Failed to load experiences",
+    "goTo": "Go to {destination}",
+    "exploreTrips": "Explore trips",
+    "titlePrefix": "Adventure looks different on",
+    "titleHighlight": "everyone.",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right"
+  },
+  "Tours": {
+    "eyebrow": "Best tours around the Red Sea",
+    "titlePrefix": "Find your next",
+    "titleHighlight": "favourite memory.",
+    "subtitle": "Browse our collection of Hurghada excursions, from short family activities to full-day adventures.",
+    "title": "Find your next favourite memory.",
+    "featuredTrip": "Featured Trip",
+    "from": "From",
+    "perPerson": "per person",
+    "viewMore": "View More",
+    "loadingFilters": "Loading filters...",
+    "loadingTours": "Loading tours...",
+    "noTours": "No tours available at the moment.",
+    "bookNow": "Book Now",
+    "addToCart": "Add to Cart",
+    "checkAvailability": "Check availability and select a date",
+    "saveTrip": "Save trip",
+    "unsaveTrip": "Remove from saved trips",
+    "contactForPrice": "Contact for price",
+    "defaultDescription": "Experience an unforgettable adventure with guided excursions in Hurghada."
+  },
+  "PopularDestinations": {
+    "eyebrow": "TOP DESTINATIONS",
+    "titlePrefix": "Discover Amazing",
+    "titleHighlight": "Places",
+    "subtitle": "Explore the must-visit destinations in and around Hurghada.",
+    "title": "Discover Amazing Places",
+    "viewMore": "View More",
+    "loading": "Loading popular destinations...",
+    "exploreTrips": "Explore Trips"
+  },
+  "Gallery": {
+    "eyebrow": "Postcards from Egypt",
+    "titlePrefix": "See what adventure",
+    "titleHighlight": "feels like.",
+    "subtitle": "From the turquoise shallows to the golden desert, explore Egypt through a collection of moments worth travelling for.",
+    "title": "See what adventure feels like.",
+    "viewMore": "View All Photos",
+    "loading": "Loading gallery...",
+    "chapter": "THE RED SEA",
+    "journalTitle": "Snippets of our tours",
+    "journalText": "Real moments captured across our Hurghada and Egypt excursions.",
+    "emptyTitle": "There are no current images",
+    "emptyDescription": "New photos from our Hurghada and Red Sea excursions will appear here soon.",
+    "exploreTours": "Explore our tours",
+    "journalAriaLabel": "Travel photo journal",
+    "viewFullImage": "View full image",
+    "previousPhotograph": "Previous photograph",
+    "nextPhotograph": "Next photograph",
+    "featuredMoment": "Featured moment",
+    "previous": "Previous",
+    "next": "Next",
+    "viewAllPhotos": "All photos",
+    "photoAlt": "Egypt travel photo {id}",
+    "tourInformation": "Photo information",
+    "closeDialog": "Close dialog"
+  },
+  "Blogs": {
+    "eyebrow": "The local travel journal",
+    "title": "A little inspiration before you go.",
+    "subtitle": "Ideas, helpful tips and destination guides for making the most of your time in Egypt.",
+    "viewMore": "View More",
+    "readMore": "Read article",
+    "error": "Failed to load blogs. Please try again later.",
+    "empty": "No blogs available at the moment.",
+    "defaultDescription": "Discover insider travel ideas and tips for your next adventure in Hurghada.",
+    "defaultCategory": "Travel guide"
+  },
+  "FAQ": {
+    "eyebrow": "Good to know",
+    "title": "Before you set off.",
+    "subtitle": "Answers to the questions travellers often ask when planning their Hurghada holiday.",
+    "empty": "There are no FAQs available at the moment.",
+    "error": "Questions could not be loaded. Please try again later.",
+    "ctaButton": "Need more help?",
+    "viewAll": "View All FAQs →",
+    "defaults": {
+      "q1": "Can I ride if I have never ridden a horse before?",
+      "a1": "Yes. Tell us that you are a first-time rider when planning your ride so the appropriate horse, route, and support can be discussed.",
+      "q2": "What should I wear for a horseback ride?",
+      "a2": "Wear comfortable long trousers, closed shoes, and sun protection. Confirm helmet and equipment provisions with the riding team before your ride.",
+      "q3": "Will we ride into the Red Sea?",
+      "a3": "Sea riding is planned around the coast and shallows. Actual water access depends on weather, local conditions, and horse wellbeing.",
+      "q4": "Can I arrange a private ride or hotel pickup?",
+      "a4": "Yes. Include your hotel, preferred date, riding level, and private-ride request when preparing your enquiry.",
+      "q5": "How can I check availability and prices?",
+      "a5": "Select your preferred experience, date, and number of riders to prepare an enquiry. Confirm availability, price, and arrangements directly with the team.",
+      "q6": "What if weather or sea conditions change?",
+      "a6": "Comfort and safety for horses and riders come first. Confirm suitable arrangements or rescheduling options with the team if conditions change."
+    }
+  },
+  "FaqPage": {
+    "breadcrumb": {
+      "home": "Home",
+      "faq": "FAQs"
+    },
+    "hero": {
+      "eyebrow": "HELP & ADVICE",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about sea and desert horseback riding, riding levels, preferred dates, and enquiries."
+    },
+    "search": {
+      "placeholder": "Search riding questions...",
+      "noResults": "No questions found matching",
+      "clearSearch": "Clear search"
+    },
+    "support": {
+      "eyebrow": "STILL HAVE QUESTIONS?",
+      "title": "Can't find the answer you're looking for?",
+      "subtitle": "Our local Hurghada riding team can help with riding levels, hotel pickup, preferred dates, and ride enquiries.",
+      "button": "Plan your ride"
+    }
+  },
+  "Cta": {
+    "title": "Your Hurghada holiday deserves a little adventure.",
+    "description": "Choose a sea ride or desert ride and create an unforgettable memory between the coast and the desert.",
+    "button": "Plan your ride"
+  },
+  "Footer": {
+    "eyebrow": "The Red Sea is calling",
+    "headline": "Let’s make your holiday memorable.",
+    "description": "Discover an adventure that feels like you, from a relaxing island day to a thrilling desert escape.",
+    "exploreTours": "Explore all tours",
+    "explore": "Explore",
+    "helpfulLinks": "Helpful links",
+    "getInTouch": "Get in touch",
+    "allTours": "All tours",
+    "experiences": "Experiences",
+    "destinations": "Destinations",
+    "travelJournal": "Travel journal",
+    "about": "About us",
+    "gallery": "Photo gallery",
+    "faq": "Frequently asked questions",
+    "socialAria": "Visit us on {name}",
+    "madeForTravelers": "Made for curious travellers · Hurghada, Egypt",
+    "companyDescription": "Your trusted travel partner in Hurghada for desert safaris, sea trips, snorkeling, diving and unforgettable excursions across Egypt.",
+    "quickLinks": "Quick Links",
+    "tripCategories": "Trip Categories",
+    "contactUs": "Contact Us",
+    "socialMedia": "Social media",
+    "address": "Hurghada, El Kawthar, Egypt",
+    "chatOnWhatsApp": "Chat on WhatsApp",
+    "termsConditions": "Terms & Conditions",
+    "poweredBy": "Powered By",
+    "allRightsReserved": "All rights reserved.",
+    "categories": {
+      "desertSafari": "Desert Safari",
+      "seaTrips": "Sea Trips",
+      "snorkeling": "Snorkeling",
+      "scubaDiving": "Scuba Diving",
+      "waterSports": "Water Sports",
+      "historicalTours": "Historical Tours"
+    }
+  },
+  "DestinationsPage": {
+    "hero": {
+      "subtitle": "Explore horseback experiences across Hurghada's Red Sea coast and Egyptian desert.",
+      "title": "Sea & Desert Horse Riding",
+      "imageAlt": "Horseback experience in Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "destinations": "Experiences"
+    },
+    "empty": "There are no destinations available right now.",
+    "error": "Destinations could not be loaded. Please try again later.",
+    "card": {
+      "trips": "{count} Trips",
+      "tripsSingular": "{count} Trip",
+      "destinationAlt": "{name} experience",
+      "exploreTours": "Explore Tours"
+    }
+  },
+  "TripsPage": {
+    "metadata": {
+      "title": "Our Rides & Excursions in Hurghada",
+      "description": "Browse all Rihla Horse Riding sea rides, desert trails, and Hurghada excursions. Filter by destination, experience type, or price."
+    },
+    "hero": {
+      "subtitle": "Explore the available trip collection from the live booking system, with current pricing and trip details.",
+      "title": "Horseback Experiences in Hurghada",
+      "imageAlt": "Horseback experiences in Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "explore": "All tours"
+    },
+    "toolbar": {
+      "tripsFound": "{count} trips found",
+      "tripFound": "{count} trip found",
+      "filter": "Filter",
+      "searchPlaceholder": "Search",
+      "searchLabel": "Search tours",
+      "clearSearch": "Clear search"
+    },
+    "sidebar": {
+      "filterTitle": "Filter",
+      "clearAll": "Clear all filters",
+      "destination": "Destination",
+      "anyDestination": "Any Destination",
+      "priceRange": "Price Range",
+      "min": "Min",
+      "max": "Max",
+      "to": "To",
+      "tripsTypes": "Trip types",
+      "allTrips": "All Trips"
+    },
+    "grid": {
+      "error": "Failed to load trips. Please try again later.",
+      "noTripsTitle": "No trips found",
+      "noTripsDescription": "Try adjusting your filters to see more results.",
+      "resetFilters": "Reset filters"
+    },
+    "mobileFilters": {
+      "title": "Filters",
+      "closeButton": "Close filters",
+      "applyButton": "Apply Filters"
+    },
+    "pagination": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "goToPage": "Go to page {page}"
+    },
+    "showMore": {
+      "loading": "Loading...",
+      "button": "Show More"
+    },
+    "bookingModal": {
+      "close": "Close availability window",
+      "fromPerPerson": "From {price} / person",
+      "contactUs": "Contact us",
+      "selectDepartureDate": "Select departure date",
+      "selectTravelers": "Select travelers",
+      "maxGuests": "Max {count} guests",
+      "adults": "Adults",
+      "adultAge": "Age 12+",
+      "children": "Children",
+      "childAge": "Age 3–11",
+      "proceedToCheckout": "Proceed to checkout",
+      "addedToCart": "Added to cart!",
+      "addToCart": "Add to cart",
+      "quantity": {
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity"
+      },
+      "datePicker": {
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "dailyDepartures": "Daily departures available",
+        "departsOn": "Departs on {days}",
+        "selected": "Selected",
+        "unavailable": "Unavailable"
+      },
+      "summary": {
+        "title": "Booking summary",
+        "selectDate": "Please select a date on the calendar",
+        "adultLine": "Adults: {count} × {price}",
+        "childLine": "Children: {count} × {price}",
+        "freeCustom": "Free / custom",
+        "totalDue": "Total due",
+        "priceWithContact": "{price} + Contact us",
+        "taxesFees": "All taxes and fees included",
+        "instantConfirmation": "Instant reservation confirmation",
+        "freeCancellation": "Free cancellation up to 24 hours before"
+      }
+    },
+    "single": {
+      "metadata": {
+        "fallbackTitle": "Hurghada Excursion",
+        "fallbackDescription": "Explore horseback experiences in Hurghada with Rihla Horse Riding.",
+        "notFoundTitle": "Trip Not Found",
+        "notFoundDescription": "This tour could not be found."
+      },
+      "states": {
+        "invalidUrl": "Invalid trip URL",
+        "loading": "Loading tour details...",
+        "loadErrorTitle": "Unable to load tour details",
+        "loadErrorDescription": "Please check your internet connection or try again.",
+        "retry": "Try Again",
+        "defaultDestination": "Hurghada"
+      },
+      "header": {
+        "ariaLabel": "Breadcrumb",
+        "home": "Home",
+        "tours": "Tours",
+        "backToTours": "Back to Tours"
+      },
+      "title": {
+        "defaultDestination": "Hurghada",
+        "country": "Egypt",
+        "instantConfirmation": "Instant Confirmation",
+        "removeSaved": "Remove from saved trips",
+        "save": "Save trip",
+        "saved": "Saved",
+        "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+        "noReviews": "No reviews yet",
+        "freeCancellation": "Free Cancellation"
+      },
+      "quickInfo": {
+        "defaultDestination": "Hurghada",
+        "country": "Egypt",
+        "daily": "Every Day (Daily)",
+        "destination": "Destination",
+        "duration": "Duration",
+        "tourType": "Tour Type",
+        "defaultTourType": "Sightseeing & Adventure",
+        "availability": "Availability",
+        "title": "Tour Details & Key Specs"
+      },
+      "bookingCard": {
+        "whatsappMessage": "Hello {brand}! I am interested in booking \"{trip}\". Could you please check availability and pricing for me?",
+        "startingFrom": "Starting from",
+        "contactUs": "Contact Us",
+        "perPerson": "/ person",
+        "bestPrice": "Best Price",
+        "duration": "Duration",
+        "adultTicket": "Adult Ticket",
+        "childTicket": "Child (3–11 yrs)",
+        "availability": "Availability",
+        "daily": "Daily",
+        "daysPerWeek": "{count, plural, one {# day/week} other {# days/week}}",
+        "checkDatesAndBook": "Check Dates & Book",
+        "inquireOnWhatsApp": "Inquire on WhatsApp",
+        "instantConfirmation": "Instant booking confirmation",
+        "freeCancellation": "Free cancellation up to 24h prior",
+        "bestPriceGuarantee": "Best price guarantee with no hidden fees"
+      },
+      "descriptionTitle": "About This Experience",
+      "highlightsTitle": "Tour Highlights",
+      "inclusions": {
+        "title": "What’s Included & Excluded",
+        "included": "Included in Experience",
+        "notIncluded": "Not Included"
+      },
+      "gallery": {
+        "tripPhotoAlt": "Trip photo",
+        "viewFullscreen": "View Fullscreen",
+        "clickToView": "Click to view full image in lightbox",
+        "featuredPhotoAlt": "Featured trip experience",
+        "verifiedExperience": "Verified Experience",
+        "clickToZoom": "Click to Zoom",
+        "photoCount": "{count, plural, one {# Photo} other {# Photos}}",
+        "viewPhoto": "View photo {number}",
+        "thumbnailAlt": "Trip thumbnail {number}",
+        "more": "more"
+      },
+      "reviews": {
+        "title": "Customer Reviews",
+        "basedOn": "Based on {count, plural, one {# review} other {# reviews}}",
+        "emptyTitle": "No reviews yet for this tour.",
+        "emptyDescription": "Be the first to share your experience!"
+      },
+      "reviewForm": {
+        "title": "Share Your Experience",
+        "description": "Your feedback helps fellow travelers find the best excursions. Required fields are marked",
+        "ratingLabel": "Your Overall Rating",
+        "ratingOption": "Rate {rating} out of 5 stars",
+        "ratingExcellent": "Excellent ({rating}/5)",
+        "ratingVeryGood": "Very Good ({rating}/5)",
+        "ratingValue": "{rating}/5",
+        "firstName": "First Name",
+        "firstNamePlaceholder": "e.g. Alex",
+        "lastName": "Last Name",
+        "lastNamePlaceholder": "e.g. Smith",
+        "email": "Email Address",
+        "emailPlaceholder": "e.g. alex@example.com",
+        "review": "Your Review",
+        "reviewPlaceholder": "Write about what you enjoyed most: the guide, boat trip, or transfer experience...",
+        "selectRatingError": "Please select a star rating before submitting.",
+        "success": "Thank you! Your review has been submitted successfully.",
+        "submitError": "Failed to submit your review. Please check your information",
+        "submitting": "Submitting Review...",
+        "submit": "Submit Review"
+      }
+    }
+  },
+  "GalleryPage": {
+    "metadata": {
+      "title": "Photo Gallery — Sea & Desert Rides",
+      "description": "Explore real moments from Rihla Horse Riding in Hurghada — turquoise Red Sea shallows, golden desert trails, and Arabian horses."
+    },
+    "hero": {
+      "title": "Beautiful Moments in Hurghada",
+      "subtitle": "Explore peaceful desert trails, sea riding, and special moments between horse and rider.",
+      "imageAlt": "Horseback moments in Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "gallery": "Gallery"
+    },
+    "states": {
+      "loading": "Loading gallery...",
+      "error": "Failed to load gallery images.",
+      "empty": "The gallery is currently empty.",
+      "emptyDescription": "New photos from our Hurghada and Red Sea excursions will appear here soon.",
+      "exploreTours": "Explore our tours",
+      "loadingMore": "Loading more photos..."
+    },
+    "card": {
+      "viewPhotoMoment": "View photo moment #{id}",
+      "imageAlt": "{brand} Egypt travel photo #{id}",
+      "viewFullPhoto": "View full photo"
+    },
+    "lightbox": {
+      "dialogLabel": "Photo viewer",
+      "close": "Close",
+      "previousImage": "Previous image",
+      "nextImage": "Next image",
+      "imageAlt": "Gallery image {id}",
+      "zoomHint": "Click to zoom in",
+      "imageCounter": "Image {current} of {total}"
+    }
+  },
+  "BlogsPage": {
+    "metadata": {
+      "title": "Riding Journal & Hurghada Guides",
+      "description": "Read practical tips, packing guides, and travel stories for horseback riding along the Red Sea coast and across the Egyptian desert."
+    },
+    "hero": {
+      "eyebrow": "The Rihla riding journal",
+      "subtitle": "Riding tips, Hurghada guides, and ideas for a memorable horseback adventure.",
+      "title": "Horse Riding Stories & Guides",
+      "imageAlt": "Horse riding stories from Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "blogs": "Travel guide"
+    },
+    "search": {
+      "placeholder": "Search"
+    },
+    "tags": {
+      "label": "Popular tags:",
+      "all": "All",
+      "sea": "Sea",
+      "safari": "Safari",
+      "history": "History"
+    },
+    "grid": {
+      "error": "Failed to load blogs. Please try again later.",
+      "empty": "No articles available at the moment.",
+      "seeMore": "See More",
+      "viewMore": "View More Articles"
+    }
+  },
+  "AboutPage": {
+    "metadata": {
+      "title": "About Us — Our Story & Horses",
+      "description": "Meet the local team behind Rihla Horse Riding in Hurghada. Learn about our care for Arabian horses, rider safety, and Red Sea & desert trails."
+    },
+    "hero": {
+      "subtitle": "Our Story · Rihla Horse Riding",
+      "title": "Discover Hurghada on horseback.",
+      "description": "Experience the Red Sea coast and golden desert trails with a local horseback riding team.",
+      "imageAlt": "Horseback experience in Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "about": "About us"
+    },
+    "intro": {
+      "title": "More than a ride. It's a memory.",
+      "description": "From your first question to choosing the right route, our aim is to make horseback riding in Hurghada simple, safe, and unforgettable."
+    },
+    "company": {
+      "title": "Your local horseback riding partner",
+      "imageAlt": "Horseback riders in Hurghada",
+      "imageCaption": "Enjoy Hurghada at your own riding level.",
+      "description": {
+        "part1": "Horseback riding is about more than a route — it is the connection between rider, horse, sea, and desert.",
+        "part2": "Our local team knows the coastal and desert routes, so every ride can be discussed around your experience and comfort."
+      },
+      "features": {
+        "localKnowledge": {
+          "title": "Local knowledge",
+          "description": "Ride with people who know the coast and desert."
+        },
+        "clearPrices": {
+          "title": "Clear information",
+          "description": "Compare routes and details before your ride."
+        },
+        "easyPlanning": {
+          "title": "Easy planning",
+          "description": "Choose a ride that suits your comfort level."
+        },
+        "personalSupport": {
+          "title": "Personal support",
+          "description": "Ask about dates, pickup, and riding experience."
+        }
+      }
+    },
+    "mission": {
+      "eyebrow": "Purpose",
+      "title": "Our Mission",
+      "description": "To offer thoughtful, safe horseback experiences with genuine local care and clear arrangements."
+    },
+    "vision": {
+      "eyebrow": "Direction",
+      "title": "Our Vision",
+      "description": "To make Rihla a trusted local horseback riding partner for unforgettable sea and desert journeys."
+    },
+    "offers": {
+      "title": "What we offer",
+      "items": {
+        "seaTrips": {
+          "title": "Sea Trips & Islands",
+          "description": "Snorkeling, island escapes, crystal-clear waters, and full-day boat relaxation."
+        },
+        "desertSafari": {
+          "title": "Desert Safaris",
+          "description": "Quad biking, dune buggies, Bedouin villages, and sunset desert views."
+        },
+        "historicalTours": {
+          "title": "Historical Tours",
+          "description": "Explore Luxor, Cairo, and Egypt's ancient wonders with licensed Egyptologists."
+        }
+      }
+    }
+  },
+  "ContactPage": {
+    "metadata": {
+      "title": "Contact Us — Plan Your Ride",
+      "description": "Reach Rihla Horse Riding on WhatsApp, phone, or email to arrange a sea or desert horseback ride, private tour, or hotel pickup in Hurghada."
+    },
+    "hero": {
+      "subtitle": "Get in Touch",
+      "title": "Plan Your Horseback Ride",
+      "description": "Tell us about your preferred date, riding level, and hotel pickup so we can discuss the right experience.",
+      "imageAlt": "Horseback riding in Hurghada"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "ariaLabel": "Breadcrumb",
+      "contact": "Contact Us"
+    },
+    "form": {
+      "title": "Ask about your ride",
+      "description": "Share your preferred ride, date, riding level, and any hotel pickup request.",
+      "fields": {
+        "name": {
+          "label": "Your name",
+          "placeholder": "Enter Name"
+        },
+        "whatsapp": {
+          "label": "Phone / WhatsApp",
+          "placeholder": "Enter your phone or WhatsApp number"
+        },
+        "message": {
+          "label": "Message",
+          "placeholder": "Preferred date, riding level, hotel pickup..."
+        }
+      },
+      "submit": "Prepare Ride Enquiry",
+      "whatsappMessage": "Hello {brand}!\n\nNew inquiry from the website:\n• Name: {name}\n• WhatsApp: {whatsapp}\n• Message: {message}"
+    },
+    "info": {
+      "location": {
+        "label": "Location",
+        "value": "Hurghada, El Kawthar, Egypt"
+      },
+      "phone": {
+        "label": "Call Us"
+      },
+      "whatsapp": {
+        "label": "WhatsApp"
+      },
+      "email": {
+        "label": "Email"
+      }
+    },
+    "map": {
+      "title": "Map of Hurghada, El Kawthar, Egypt",
+      "location": "Hurghada, El Kawthar, Egypt"
+    },
+    "social": {
+      "title": "Follow Us",
+      "links": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "snapchat": "Snapchat",
+        "x": "X",
+        "tripadvisor": "Tripadvisor",
+        "whatsapp": "WhatsApp"
+      }
+    }
+  },
+  "CartPage": {
+    "metadata": {
+      "title": "Ride Enquiry Cart",
+      "description": "Review your selected horseback experiences and preferred dates."
+    },
+    "breadcrumb": {
+      "ariaLabel": "Breadcrumb",
+      "home": "Home",
+      "tours": "Tours",
+      "cart": "Shopping Cart ({count})",
+      "addMore": "← Add More Tours"
+    },
+    "header": {
+      "eyebrow": "Review & Checkout",
+      "title": "Your Ride Enquiry",
+      "description": "Review your selected horseback experiences before sending an enquiry."
+    },
+    "loading": {
+      "label": "Loading cart"
+    },
+    "item": {
+      "remove": "Remove",
+      "removeAria": "Remove {name} from cart",
+      "travelers": "{count, plural, one {# Traveler} other {# Travelers}}",
+      "adultCount": "{count, plural, one {# Adult} other {# Adults}}",
+      "childCount": "{count, plural, one {# Child} other {# Children}}",
+      "perPerson": "per person",
+      "defaultDestination": "Hurghada",
+      "customPricing": "Custom pricing",
+      "custom": "Custom",
+      "priceWithCustom": "{price} + {custom}",
+      "contactUs": "Contact us"
+    },
+    "summary": {
+      "title": "Booking summary",
+      "empty": "Your cart is empty.",
+      "package": "Package",
+      "adult": "Adult",
+      "child": "Child",
+      "total": "Total",
+      "removeAria": "Remove {name} from booking summary",
+      "checkout": "Proceed to check out →",
+      "itemCount": "{count, plural, one {# tour} other {# tours}}",
+      "custom": "Custom",
+      "priceWithCustom": "{price} + {custom}",
+      "contactUs": "Contact us",
+      "taxesIncluded": "All local taxes included",
+      "continueExploring": "← Continue exploring tours",
+      "trust": {
+        "instantConfirmation": "Instant reservation confirmation",
+        "freeCancellation": "Free cancellation up to 24h prior",
+        "secureCheckout": "Safe & encrypted checkout"
+      }
+    },
+    "empty": {
+      "title": "Your ride enquiry is empty",
+      "description": "Choose a sea or desert horseback experience to start planning your ride.",
+      "button": "Explore rides"
+    }
+  },
+  "CheckoutPage": {
+    "empty": {
+      "title": "Your ride enquiry is empty",
+      "description": "Choose a sea or desert horseback experience to begin.",
+      "cta": "Explore rides"
+    },
+    "form": {
+      "billing": {
+        "title": "Lead Rider Details",
+        "fields": {
+          "firstName": {
+            "label": "First Name *",
+            "placeholder": "First Name"
+          },
+          "lastName": {
+            "label": "Last Name *",
+            "placeholder": "Last Name"
+          },
+          "nationality": {
+            "label": "Nationality *",
+            "placeholder": "Select Nationality (e.g. EG, US, GB)"
+          },
+          "email": {
+            "label": "Email address *",
+            "placeholder": "Email Address"
+          },
+          "phone": {
+            "label": "Phone Number *",
+            "placeholder": "Phone Number"
+          },
+          "hotelName": {
+            "label": "Hotel Name (Optional)",
+            "placeholder": "Hotel Name"
+          },
+          "roomNo": {
+            "label": "Room Number (Optional)",
+            "placeholder": "Room Number"
+          }
+        }
+      },
+      "coupon": {
+        "title": "Ride Enquiry Discount",
+        "placeholder": "Enter coupon Number",
+        "apply": "Apply",
+        "applying": "Applying...",
+        "success": "Coupon applied! You saved {amount}",
+        "invalid": "Invalid coupon code"
+      },
+      "payment": {
+        "title": "Payment Arrangement",
+        "bookNowPayLater": "Confirm payment with the riding team"
+      },
+      "submit": {
+        "confirm": "Prepare Ride Enquiry",
+        "confirming": "Preparing...",
+        "error": "The enquiry could not be prepared. Please try again."
+      },
+      "nationalityFallback": "Not specified"
+    },
+    "summary": {
+      "empty": "Your cart is empty.",
+      "title": "Ride Details",
+      "travelerCount": "No. of Travellers:",
+      "package": "Package",
+      "travelers": "Traveller(s):",
+      "adult": "Adult",
+      "child": "Child",
+      "subtotal": "Subtotal:",
+      "discount": "Discount:",
+      "total": "Total:"
+    }
+  },
+  "CheckoutSuccessPage": {
+    "imageAlt": "Booking successful",
+    "title": "Your Ride Enquiry Is Ready!",
+    "description": "Your preferred horseback experience has been prepared locally. No reservation or payment has been submitted.",
+    "backHome": "Back to Home"
+  },
+  "BlogDetail": {
+    "breadcrumb": {
+      "home": "Home",
+      "blogs": "Blogs"
+    },
+    "meta": {
+      "minRead": "min read"
+    },
+    "toc": {
+      "title": "In this article",
+      "intro": "Introduction"
+    },
+    "share": {
+      "title": "Share this article",
+      "copyLink": "Copy link",
+      "copied": "Copied!",
+      "backToBlogs": "Back to all articles"
+    },
+    "cta": {
+      "title": "Planning a horseback ride?",
+      "subtitle": "Ask our local team for advice about riding levels, dates, and pickup.",
+      "button": "Chat on WhatsApp"
+    },
+    "related": {
+      "title": "You might also like",
+      "viewAll": "View all articles"
+    },
+    "error": {
+      "title": "Article could not be loaded",
+      "back": "Back to all articles"
+    }
+  },
+  "SavedTripsPage": {
+    "breadcrumb": {
+      "home": "Home",
+      "savedTrips": "Saved Trips"
+    },
+    "hero": {
+      "eyebrow": "Your Personal Rides",
+      "title": "Saved Horseback Experiences",
+      "subtitle": "Keep track of sea and desert rides you want to compare before planning your Hurghada adventure."
+    },
+    "actions": {
+      "savedCount": "{count, plural, =1 {1 Saved Trip} other {# Saved Trips}}",
+      "clearAll": "Clear All",
+      "exploreMore": "Explore More Rides"
+    },
+    "empty": {
+      "title": "No Saved Rides Yet",
+      "description": "Save a horseback experience to compare it with other sea and desert rides.",
+      "button": "Explore All Rides"
+    }
+  },
+  "Reviews": {
+    "eyebrow": "Guest experiences",
+    "title": "Stories from our travellers.",
+    "shareButton": "Share your story",
+    "subtitle": "Real feedback from verified customers who experienced Red Sea Trails adventures."
+  }
 }

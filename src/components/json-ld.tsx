@@ -211,7 +211,7 @@ export async function TouristTripJsonLd({
     provider: {
       "@type": "TravelAgency",
       "@id": `${SITE.url}/#travelagency`,
-      ...(providerName ? { name: providerName } : {}),
+      name: providerName || DEFAULT_BRAND_NAME,
       url: SITE.url,
     },
     ...(price
@@ -268,11 +268,11 @@ export async function BlogPostingJsonLd({
     ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
     author: {
       "@type": "Organization",
-      name: authorName || brandName || "Editorial Team",
+      name: authorName || brandName || `${DEFAULT_BRAND_NAME} Team`,
     },
     publisher: {
       "@type": "Organization",
-      name: brandName || "Hurghada Tours & Red Sea Excursions",
+      name: brandName || DEFAULT_BRAND_NAME,
       url: SITE.url,
     },
   };

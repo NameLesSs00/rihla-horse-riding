@@ -1,20 +1,47 @@
 import type { Metadata } from "next";
 
+import { WebSiteJsonLd } from "@/src/components/json-ld";
 import { RihlaHomepage } from "@/src/features/rihla/components/rihla-homepage";
+import { createPageMetadata } from "@/src/shared/seo/metadata";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  await params;
-  return {
-    title: "Horseback Experiences in Hurghada",
+  const { locale } = await params;
+
+  return createPageMetadata({
+    title: "Red Sea & Desert Horseback Riding in Hurghada",
     description:
-      "Explore horseback riding in Hurghada along the Red Sea and across the Egyptian desert with Rihla Horse Riding.",
-  };
+      "Ride Arabian horses along the turquoise Red Sea shore or across Hurghada's golden desert trails with Rihla Horse Riding. Sea rides, sunset rides, and private experiences.",
+    path: "/",
+    locale,
+    image: "/rihla/hero-v3-sea.webp",
+    imageAlt: "Riders on Arabian horses in the Red Sea at Hurghada",
+    keywords: [
+      "Rihla Horse Riding",
+      "horse riding Hurghada",
+      "Red Sea horse riding",
+      "desert horse riding Hurghada",
+      "Arabian horse riding Egypt",
+      "beach horse riding Hurghada",
+      "sunset horse ride Hurghada",
+    ],
+  });
 }
 
-export default function Home() {
-  return <RihlaHomepage />;
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  return (
+    <>
+      <WebSiteJsonLd locale={locale} />
+      <RihlaHomepage />
+    </>
+  );
 }

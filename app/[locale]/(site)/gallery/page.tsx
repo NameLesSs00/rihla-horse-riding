@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: t("description"),
     path: "/gallery",
     locale,
-    image: "/Gallary/gallery-hero.png",
+    image: "/rihla/desert.webp",
+    imageAlt: "Rihla Horse Riding photo gallery from Hurghada and the Red Sea",
   });
 }
 

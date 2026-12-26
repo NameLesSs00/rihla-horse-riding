@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: t("description"),
     path: "/about",
     locale,
-    image: "/AboutUs/about-hero.webp",
+    image: "/rihla/hero-v3-desert.webp",
+    imageAlt: "Rihla Horse Riding team exploring the Hurghada desert on horseback",
   });
 }
 

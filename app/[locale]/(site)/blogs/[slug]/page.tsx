@@ -44,17 +44,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return createPageMetadata({
       title: blog.title,
-      description: description || "Travel guides and stories from Hurghada and Egypt.",
+      description:
+        description ||
+        "Read horseback riding guides, desert trail tips, and Red Sea insights from Rihla Horse Riding.",
       path: `/blogs/${slug}`,
       locale,
-      image: blog.imageUrl || undefined,
+      image: blog.imageUrl || "/rihla/hero-v3-desert.webp",
       type: "article",
     });
   } catch {
     const { locale, slug } = await params;
     return createPageMetadata({
-      title: "Egypt Travel Blog",
-      description: "Travel guides and stories from Hurghada and Egypt.",
+      title: "Article Not Found",
+      description:
+        "This Rihla Horse Riding article could not be found. Browse our latest Hurghada riding guides.",
       path: `/blogs/${slug}`,
       locale,
       noIndex: true,

@@ -11,14 +11,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "DestinationsPage.hero" });
 
   return createPageMetadata({
-    title: t("title"),
-    description: t("subtitle"),
+    title: "Horse Riding Destinations & Routes in Hurghada",
+    description:
+      "Explore Red Sea coastal routes, desert mountain trails, and scenic riding destinations around Hurghada with Rihla Horse Riding.",
     path: "/experiences",
     locale,
-    image: "/Distinations/experiences-hero.webp",
+    image: "/rihla/destinations-hero.jpg",
+    imageAlt: "Coastal horse riding destination in Hurghada, Egypt",
   });
 }
 
