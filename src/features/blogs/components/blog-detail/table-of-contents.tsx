@@ -28,13 +28,13 @@ export function TableOfContents({ sections, activeSection }: TableOfContentsProp
   }
 
   return (
-    <div className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs">
+    <div className="rounded-2xl border border-[#e3e6e8] bg-white p-5 shadow-xs">
       <h3 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
         {t("title")}
       </h3>
 
       <nav aria-label="Table of Contents">
-        <ul className="space-y-1 border-l-2 border-[#dfe9e6]">
+        <ul className="space-y-1 border-l-2 border-[#e3e6e8]">
           {/* Introduction */}
           <li>
             <button

@@ -12,14 +12,14 @@ export function BlogsPage() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-[#fdfcf9]">
+    <div className="min-h-screen bg-[#fafbfc]">
       <BlogsHero />
 
-      <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
+      <section className="wrap py-10 sm:py-14 lg:py-16">
         {/* Breadcrumb Navigation */}
         <motion.nav
           aria-label={t("breadcrumb.ariaLabel")}
-          className="mb-8 sm:mb-12 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
+          className="mb-8 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:mb-10 sm:text-sm"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
@@ -27,17 +27,17 @@ export function BlogsPage() {
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[#075c61]"
+            className="transition-colors hover:text-[#d54c36]"
           >
             {t("breadcrumb.home")}
           </Link>
-          <span className="mx-2 text-[#aabeba]">/</span>
-          <span className="font-semibold text-[#075c61]">{t("breadcrumb.blogs")}</span>
+          <span className="text-[#c4ccd1]">/</span>
+          <span style={{ color: "#d54c36" }}>{t("breadcrumb.blogs")}</span>
         </motion.nav>
 
         {/* Blog Cards Grid */}
         <BlogsGrid />
-      </main>
+      </section>
     </div>
   );
 }

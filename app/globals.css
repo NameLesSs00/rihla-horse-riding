@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fdfcf9;
-  --foreground: #123739;
-  --ink: #123739;
-  --teal: #075c61;
-  --deep: #063e42;
-  --muted: #607476;
-  --sand: #f6f2e9;
-  --orange: #efa153;
-  --line: #dfe9e6;
-  --bg-sage: #f0f6f3;
-  --bg-journal: #f7f4ee;
-  --footer-bg: #063438;
+  --background: #fafbfc;
+  --foreground: #27323b;
+  --ink: #27323b;
+  --teal: #d54c36;
+  --deep: #26323b;
+  --muted: #68737b;
+  --sand: #fff4f0;
+  --orange: #d54c36;
+  --line: #e3e6e8;
+  --bg-sage: #fff4f0;
+  --bg-journal: #fafbfc;
+  --footer-bg: #26323b;
 
   /* Mapped compatibility tokens */
-  --color-brand-orange: #efa153;
-  --color-brand-orange-hover: #e5903c;
-  --color-brand-dark: #123739;
-  --color-brand-text: #123739;
-  --color-brand-muted: #607476;
+  --color-brand-orange: #d54c36;
+  --color-brand-orange-hover: #b73d2b;
+  --color-brand-dark: #27323b;
+  --color-brand-text: #27323b;
+  --color-brand-muted: #68737b;
   --color-whatsapp: #25d366;
-  --color-deep-ocean: #063e42;
-  --color-ocean: #075c61;
-  --color-ocean-hover: #08484d;
-  --color-muted: #607476;
+  --color-deep-ocean: #27323b;
+  --color-ocean: #d54c36;
+  --color-ocean-hover: #b73d2b;
+  --color-muted: #68737b;
   --color-footer-title: #ffffff;
-  --color-footer-text: #c3dad6;
-  --color-footer-bg: #063438;
-  --color-faq-accent: #075c61;
-  --color-faq-box: #f0f6f3;
-  --color-hero-accent: #efa153;
+  --color-footer-text: #c5cdd3;
+  --color-footer-bg: #26323b;
+  --color-faq-accent: #d54c36;
+  --color-faq-box: #fff4f0;
+  --color-hero-accent: #d54c36;
 }
 
 @theme inline {
@@ -66,8 +66,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
   overflow-x: clip;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 input,

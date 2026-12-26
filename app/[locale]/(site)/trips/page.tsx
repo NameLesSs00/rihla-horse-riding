@@ -34,7 +34,7 @@ export default async function Page({ params }: PageProps) {
           { name: tNav("trips"), url: getLocalizedUrl("/trips", locale) },
         ]}
       />
-      <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-[#F36F21] border-t-transparent" /></div>}>
+      <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-[#d54c36] border-t-transparent" /></div>}>
         <TripsPage />
       </Suspense>
     </>

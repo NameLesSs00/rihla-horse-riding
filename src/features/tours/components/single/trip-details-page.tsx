@@ -74,7 +74,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
   if (!tripId) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center bg-[#fdfcf9]">
+      <div className="flex min-h-[50vh] items-center justify-center bg-[#ffffff]">
         <p className="text-xl font-semibold text-rose-500">{t("invalidUrl")}</p>
       </div>
     );
@@ -82,7 +82,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
   if (isTripLoading && !trip) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#fdfcf9]">
+      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 bg-[#ffffff]">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--color-ocean)] border-t-transparent" />
         <p className="text-sm font-medium text-[var(--color-muted)]">{t("loading")}</p>
       </div>
@@ -91,7 +91,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
 
   if (tripError || !trip) {
     return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 bg-[#fdfcf9] px-4 text-center">
+      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 bg-[#ffffff] px-4 text-center">
         <p className="text-xl font-bold text-[var(--color-deep-ocean)]">{t("loadErrorTitle")}</p>
         <p className="text-sm text-[var(--color-muted)]">{t("loadErrorDescription")}</p>
         <button 
@@ -112,7 +112,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
     trip.destinationInfo?.name || t("defaultDestination");
 
   return (
-    <div className="min-h-screen bg-[#fdfcf9]">
+    <div className="min-h-screen bg-[#ffffff]">
       <TripHeader tripName={trip.name} destinationName={destinationName} />
 
       <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">

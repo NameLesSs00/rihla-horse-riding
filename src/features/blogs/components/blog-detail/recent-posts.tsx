@@ -25,7 +25,7 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
   }
 
   return (
-    <div className="rounded-[24px] border border-[#dfe9e6] bg-white p-6 shadow-[0_4px_24px_rgba(6,62,66,0.06)]">
+    <div className="rounded-[24px] border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_24px_rgba(6,62,66,0.06)]">
       {/* Header */}
       <div className="mb-5 flex items-center gap-2 text-[var(--color-deep-ocean)]">
         <Sparkles size={18} className="text-[var(--color-brand-orange)]" />
@@ -40,7 +40,7 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
             className="group flex gap-3.5 transition-all"
           >
             {/* Thumbnail */}
-            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-[#f0f6f3]">
+            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-[#fff4f0]">
               <AppImage
                 src={blog.imageUrl}
                 alt={blog.title}

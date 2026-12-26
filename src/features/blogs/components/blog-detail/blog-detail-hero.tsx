@@ -37,14 +37,14 @@ export function BlogDetailHero({
           >
             {t("breadcrumb.home")}
           </Link>
-          <ChevronRight size={14} className="text-[#b4d3ce]" />
+          <ChevronRight size={14} className="text-[#e3e6e8]" />
           <Link
             href="/blogs"
             className="transition-colors hover:text-[var(--color-ocean)]"
           >
             {t("breadcrumb.blogs")}
           </Link>
-          <ChevronRight size={14} className="text-[#b4d3ce]" />
+          <ChevronRight size={14} className="text-[#e3e6e8]" />
           <span className="line-clamp-1 max-w-[260px] sm:max-w-[420px] text-[var(--color-deep-ocean)] font-semibold">
             {title}
           </span>
@@ -64,7 +64,7 @@ export function BlogDetailHero({
         </div>
 
         {/* Centerpiece Hero Photography Card */}
-        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-sm">
+        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e3e6e8] bg-[#fff4f0] shadow-sm">
           <AppImage
             src={heroImageSrc}
             alt={title}

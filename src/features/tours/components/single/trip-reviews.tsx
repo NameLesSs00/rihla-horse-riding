@@ -20,9 +20,9 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
   });
 
   return (
-    <section className="rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
-      <div className="mb-8 flex items-center gap-3 border-b border-[#dfe9e6] pb-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f6f3] text-[var(--color-ocean)]">
+    <section className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
+      <div className="mb-8 flex items-center gap-3 border-b border-[#e3e6e8] pb-4">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
           <MessageSquare size={18} />
         </div>
         <div className="flex items-baseline gap-2">
@@ -37,7 +37,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
 
       <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
         {/* Left side: Overall Scorecard */}
-        <div className="flex w-full shrink-0 flex-col gap-5 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-6 sm:p-7 lg:w-[300px]">
+        <div className="flex w-full shrink-0 flex-col gap-5 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-6 sm:p-7 lg:w-[300px]">
           <div className="flex items-baseline gap-3">
             <span className="text-5xl font-black text-[var(--color-deep-ocean)]">
               {reviews.length > 0 ? averageScore.toFixed(1) : "0.0"}
@@ -65,7 +65,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
             </div>
           </div>
 
-          <div className="flex w-full flex-col gap-2.5 border-t border-[#dfe9e6] pt-2">
+          <div className="flex w-full flex-col gap-2.5 border-t border-[#e3e6e8] pt-2">
             {[5, 4, 3, 2, 1].map((star, index) => {
               const count = scoreCounts[index];
               const percentage = reviews.length
@@ -76,7 +76,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
                 <div key={star} className="flex items-center gap-3 text-xs font-medium text-[var(--color-muted)]">
                   <span className="w-3 shrink-0 text-right font-bold">{star}</span>
                   <Star size={13} className="shrink-0 fill-[var(--color-brand-orange)] text-[var(--color-brand-orange)]" />
-                  <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#dfe9e6]">
+                  <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#e3e6e8]">
                     <div
                       className="absolute left-0 top-0 h-full rounded-full bg-[var(--color-ocean)] transition-all duration-500"
                       style={{ width: `${percentage}%` }}
@@ -98,11 +98,11 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
             return (
               <div
                 key={review.id}
-                className="rounded-2xl border border-[#dfe9e6] bg-white p-5 shadow-xs transition-all hover:border-[#b4d3ce] sm:p-6"
+                className="rounded-2xl border border-[#e3e6e8] bg-white p-5 shadow-xs transition-all hover:border-[#e3e6e8] sm:p-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f0f6f3] font-bold text-[var(--color-ocean)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff4f0] font-bold text-[var(--color-ocean)]">
                       {initials}
                     </div>
                     <div>
@@ -142,7 +142,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
           })}
 
           {reviews.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#b4d3ce] bg-[#f7fbfd] p-8 text-center text-[var(--color-muted)]">
+            <div className="rounded-2xl border border-dashed border-[#e3e6e8] bg-[#fafbfc] p-8 text-center text-[var(--color-muted)]">
               <p className="font-medium">{t("emptyTitle")}</p>
               <p className="mt-1 text-xs text-[var(--color-muted)]">{t("emptyDescription")}</p>
             </div>
@@ -150,7 +150,7 @@ export function TripReviews({ tripId, reviews }: TripReviewsProps) {
         </div>
       </div>
 
-      <div className="mt-10 border-t border-[#dfe9e6] pt-8">
+      <div className="mt-10 border-t border-[#e3e6e8] pt-8">
         <AddReviewForm tripId={tripId} />
       </div>
     </section>

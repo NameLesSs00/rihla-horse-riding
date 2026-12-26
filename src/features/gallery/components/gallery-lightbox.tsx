@@ -107,13 +107,15 @@ export function GalleryLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={t("dialogLabel")}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90"
       onClick={onClose}
     >
       {/* Close button */}
       <button
+        type="button"
         onClick={(e) => { e.stopPropagation(); onClose(); }}
-        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
+        style={{ color: "#ffffff" }}
+        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 md:h-12 md:w-12"
         aria-label={t("close")}
       >
         <svg
@@ -136,8 +138,10 @@ export function GalleryLightbox({
       {/* Previous button - hide while zoomed to avoid accidental navigation */}
       {!isFirst && !isZoomed && (
         <button
+          type="button"
           onClick={(e) => { e.stopPropagation(); onPrev(); }}
-          className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
+          style={{ color: "#ffffff" }}
+          className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 md:h-12 md:w-12"
           aria-label={t("previousImage")}
         >
           <svg
@@ -161,8 +165,10 @@ export function GalleryLightbox({
       {/* Next button - hide while zoomed to avoid accidental navigation */}
       {!isLast && !isZoomed && (
         <button
+          type="button"
           onClick={(e) => { e.stopPropagation(); onNext(); }}
-          className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:h-12 md:w-12"
+          style={{ color: "#ffffff" }}
+          className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 md:h-12 md:w-12"
           aria-label={t("nextImage")}
         >
           <svg

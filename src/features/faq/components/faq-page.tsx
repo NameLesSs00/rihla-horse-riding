@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, ChevronRight, Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Link } from "@/src/i18n/navigation";
+import { WhatsAppIcon } from "@/src/shared/components/icons";
+import { useSiteSetting } from "@/src/shared/components/site-settings-provider";
+import { getWhatsAppUrl } from "@/src/shared/config/site-settings";
 import { useQuestionsQuery, type Question } from "@/src/features/faq/api/get-questions";
 
 function FaqSkeleton() {
@@ -14,7 +17,7 @@ function FaqSkeleton() {
       {Array.from({ length: 6 }).map((_, i) => (
         <div
           key={i}
-          className="h-[60px] animate-pulse rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd]"
+          className="h-[64px] animate-pulse rounded-[16px] border border-[#e3e6e8] bg-[#eef0f2]"
         />
       ))}
     </div>
@@ -22,12 +25,16 @@ function FaqSkeleton() {
 }
 
 export function FaqPage() {
-  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set([1]));
+  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
   const faqT = useTranslations("FAQ");
   const shouldReduceMotion = useReducedMotion();
   const { data: questions, isLoading } = useQuestionsQuery();
+  const whatsappNumber = useSiteSetting("site.contact.whatsappNumber");
+  const whatsappHref =
+    getWhatsAppUrl(whatsappNumber || "201215178863") ||
+    "https://wa.me/201215178863";
 
   const defaultQuestions: Question[] = [
     { id: 1, text: faqT("defaults.q1"), answer: faqT("defaults.a1") },
@@ -50,10 +57,17 @@ export function FaqPage() {
     );
   });
 
-  function toggleItem(id: number) {
+  function isItemOpen(id: number, index: number) {
+    if (openItems.size === 0 && !searchQuery.trim()) {
+      return index === 0;
+    }
+    return openItems.has(id);
+  }
+
+  function toggleItem(id: number, currentlyOpen: boolean) {
     setOpenItems((current) => {
       const next = new Set(current);
-      if (next.has(id)) {
+      if (currentlyOpen) {
         next.delete(id);
       } else {
         next.add(id);
@@ -63,52 +77,45 @@ export function FaqPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fdfcf9] text-[var(--color-deep-ocean)]">
-      <motion.section
-        className="relative isolate overflow-hidden bg-gradient-to-b from-[#fff4f0] via-[#fafbfc] to-[#fff] pb-10 pt-8 sm:pb-14 sm:pt-10"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
-      >
-        <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white text-[#27323b]">
+      {/* Page Header */}
+      <section className="border-b border-[#eceff1] bg-[#fafbfc] py-10 sm:py-14 lg:py-16">
+        <div className="wrap">
           <nav
             aria-label="Breadcrumb"
-            className="relative z-10 mb-8 flex items-center gap-1.5 text-xs font-medium text-[var(--color-muted)] sm:text-sm"
+            className="mb-6 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:text-sm"
           >
-            <Link
-              href="/"
-              className="transition-colors hover:text-[var(--color-ocean)]"
-            >
+            <Link href="/" className="transition-colors hover:text-[#d54c36]">
               {t("breadcrumb.home")}
             </Link>
-            <ChevronRight size={14} className="text-[#b4d3ce]" />
-            <span className="font-semibold text-[var(--color-deep-ocean)]">
-              {t("breadcrumb.faq")}
-            </span>
+            <span className="text-[#c4ccd1]">/</span>
+            <span style={{ color: "#d54c36" }}>{t("breadcrumb.faq")}</span>
           </nav>
 
           <motion.div
-            className="relative z-10 mx-auto max-w-[780px] text-center"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            className="mx-auto max-w-[680px] text-center"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.08 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
           >
-            <p className="mb-3 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--color-ocean)] sm:text-[13px]">
-              <span className="h-0.5 w-5 rounded-full bg-[#efa153]" />
-              {t("hero.eyebrow")}
-              <span className="h-0.5 w-5 rounded-full bg-[#efa153]" />
-            </p>
-
-            <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-[-0.045em] text-[var(--color-deep-ocean)] sm:text-4xl lg:text-[48px]">
+            <div className="label">{t("hero.eyebrow")}</div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4vw, 48px)",
+                lineHeight: 1.12,
+                letterSpacing: "-0.04em",
+              }}
+              className="font-heading font-extrabold text-[#27323b]"
+            >
               {t("hero.title")}
             </h1>
-
-            <p className="mx-auto mt-4 max-w-[620px] text-sm leading-relaxed text-[var(--color-muted)] sm:text-base">
+            <p className="mx-auto mt-3.5 max-w-[560px] text-[15px] leading-relaxed text-[#68737b] sm:text-base">
               {t("hero.subtitle")}
             </p>
 
-            <div className="relative mx-auto mt-8 max-w-[560px] sm:mt-10">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#8ba9a5]">
+            {/* Search */}
+            <div className="relative mx-auto mt-8 max-w-[520px]">
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#8c979f]">
                 <Search size={18} />
               </div>
               <input
@@ -116,14 +123,14 @@ export function FaqPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("search.placeholder")}
-                className="w-full rounded-2xl border border-[#dfe9e6] bg-white/95 py-3.5 pl-11 pr-11 text-sm text-[var(--color-deep-ocean)] shadow-[0_8px_30px_rgba(6,62,66,0.07)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-[#075c61]/10"
+                className="w-full rounded-[14px] border border-[#dce1e4] bg-white py-3.5 pl-11 pr-11 text-sm text-[#27323b] shadow-[0_6px_20px_rgba(38,50,59,0.05)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[#d54c36] focus:ring-4 focus:ring-[#d54c36]/10"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label={t("search.clearSearch")}
-                  className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3.5 text-[#8ba9a5] transition-colors hover:text-[var(--color-deep-ocean)]"
+                  className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3.5 text-[#8c979f] transition-colors hover:text-[#27323b]"
                 >
                   <X size={18} />
                 </button>
@@ -131,189 +138,140 @@ export function FaqPage() {
             </div>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
 
-      <main className="pb-16 sm:pb-20 lg:pb-24">
-        <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
-          <div className="relative mx-auto max-w-[1200px]">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 120 65"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              className="pointer-events-none absolute left-[-2%] top-[38%] hidden w-[180px] -rotate-6 text-[#075c61] opacity-65 xl:block"
+      {/* Accordion List */}
+      <section className="wrap py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-[820px]">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2
+              style={{ fontSize: "24px", lineHeight: 1.2, letterSpacing: "-0.025em" }}
+              className="font-bold text-[#27323b]"
             >
-              <path d="M6 18c12-14 23 14 36 0s24 14 36 0 24 14 36 0M15 36c12-14 23 14 36 0s24 14 36 0M30 54c12-14 23 14 36 0s24 14 36 0" />
-            </svg>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-              className="pointer-events-none absolute right-[-2%] top-[6%] hidden size-[180px] rotate-12 text-[#d78f45] opacity-75 xl:block"
-            >
-              <path d="M33 55c-5-13 5-27 18-27 15-1 25 12 20 27-4 12-21 17-31 10-4-3-7-6-7-10zM50 13l1-8m22 15 7-8m7 28 9-3m-10 26 8 5M64 82l3 10M39 82l-3 11M17 67l-8 5M16 43l-10-3m18-19-7-8" />
-            </svg>
-            <motion.section
-              className="relative z-10 mx-auto max-w-[820px]"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
-            >
-              <div className="mb-6 flex flex-col items-center gap-2 text-center">
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
-                  Helpful answers
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[var(--color-deep-ocean)] sm:text-[28px]">
-                    Common questions
-                  </h2>
-                  <span className="rounded-full border border-[#dfe9e6] bg-white px-3 py-1.5 text-xs font-bold text-[var(--color-muted)]">
-                    {filteredQuestions.length}{" "}
-                    {filteredQuestions.length === 1 ? "answer" : "answers"}
-                  </span>
-                </div>
-              </div>
-              {isLoading && !questions ? (
-                <FaqSkeleton />
-              ) : filteredQuestions.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-[#b4d3ce] bg-[#f7fbfd] p-8 text-center sm:p-12">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[var(--color-muted)] shadow-xs">
-                    <Search size={22} />
-                  </div>
-                  <h3 className="text-base font-bold text-[var(--color-deep-ocean)]">
-                    {t("search.noResults")} &ldquo;{searchQuery}&rdquo;
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-ocean)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--color-ocean-hover)]"
-                  >
-                    {t("search.clearSearch")}
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3">
-                  {filteredQuestions.map((item) => {
-                    const isOpen = openItems.has(item.id);
-
-                    return (
-                      <motion.article
-                        key={item.id}
-                        layout
-                        whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                        className={`group overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
-                          isOpen
-                            ? "border-[#b4d3ce] shadow-[0_8px_28px_rgba(6,62,66,0.08)]"
-                            : "border-[#dfe9e6] shadow-[0_2px_8px_rgba(6,62,66,0.03)] hover:border-[#b4d3ce]"
-                        }`}
-                        transition={{ duration: 0.22, ease: "easeOut" }}
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={`faq-answer-${item.id}`}
-                          onClick={() => toggleItem(item.id)}
-                          className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6"
-                        >
-                          <span
-                            className={`text-left text-[15px] font-bold transition-colors sm:text-base ${
-                              isOpen
-                              ? "text-[var(--color-ocean)]"
-                              : "text-[var(--color-deep-ocean)] group-hover:text-[var(--color-ocean)]"
-                            }`}
-                          >
-                            {item.text}
-                          </span>
-                          <motion.span
-                            animate={{ rotate: isOpen ? 180 : 0 }}
-                            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" }}
-                            className={`shrink-0 ${
-                              isOpen
-                                ? "text-[var(--color-ocean)]"
-                                : "text-[#8ba9a5] group-hover:text-[var(--color-deep-ocean)]"
-                            }`}
-                          >
-                            <ChevronDown size={20} strokeWidth={2.4} />
-                          </motion.span>
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isOpen ? (
-                            <motion.div
-                              id={`faq-answer-${item.id}`}
-                              initial={shouldReduceMotion ? false : { height: 0, opacity: 0, y: -8 }}
-                              animate={{ height: "auto", opacity: 1, y: 0 }}
-                              exit={{ height: 0, opacity: 0, y: -8 }}
-                              transition={{ duration: shouldReduceMotion ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
-                            >
-                              <div className="border-t border-[#dfe9e6] bg-[#fdfcf9] px-5 pb-5 pt-4 sm:px-6">
-                                <p className="text-sm font-normal leading-7 text-[var(--color-muted)] sm:text-[14.5px]">
-                                  {item.answer}
-                                </p>
-                              </div>
-                            </motion.div>
-                          ) : null}
-                        </AnimatePresence>
-                      </motion.article>
-                    );
-                  })}
-                </div>
-              )}
-            </motion.section>
+              Common questions
+            </h2>
+            <span className="rounded-full border border-[#e3e6e8] bg-[#fafbfc] px-3 py-1 text-xs font-bold text-[#68737b]">
+              {filteredQuestions.length}{" "}
+              {filteredQuestions.length === 1 ? "answer" : "answers"}
+            </span>
           </div>
 
-          <div className="relative mt-16 overflow-hidden rounded-3xl border border-[#dfe9e6] bg-gradient-to-br from-[#edf6f3] via-white to-[#f7f4ee] p-6 shadow-[0_12px_35px_rgba(6,62,66,0.06)] sm:mt-20 sm:p-10 lg:p-12">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 340 190"
-              fill="none"
-              className="pointer-events-none absolute -right-8 -top-8 hidden w-[300px] text-[#075c61]/10 sm:block"
-            >
-              <path
-                d="M5 150c54-20 61-94 113-90 52 4 33 83 86 83 42 0 70-41 130-88"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeDasharray="4 9"
-                strokeLinecap="round"
-              />
-              <circle cx="5" cy="150" r="6" fill="#efa153" />
-              <circle cx="334" cy="55" r="6" fill="#075c61" />
-            </svg>
-            <div className="relative flex flex-col items-center justify-between gap-6 sm:gap-8 lg:flex-row">
-              <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-md shadow-emerald-500/25">
-                  <ArrowRight className="size-7" />
-                </div>
-                <div>
-                  <p className="mb-1 text-xs font-black uppercase tracking-wider text-[var(--color-ocean)]">
-                    {t("support.eyebrow")}
-                  </p>
-                  <h3 className="font-heading text-xl font-extrabold tracking-tight text-[var(--color-deep-ocean)] sm:text-2xl">
-                    {t("support.title")}
-                  </h3>
-                  <p className="mt-2 max-w-[620px] text-xs leading-relaxed text-[var(--color-muted)] sm:text-sm">
-                    {t("support.subtitle")}
-                  </p>
-                </div>
+          {isLoading && !questions ? (
+            <FaqSkeleton />
+          ) : filteredQuestions.length === 0 ? (
+            <div className="rounded-[22px] border border-[#e3e6e8] bg-[#fafbfc] p-10 text-center sm:p-14">
+              <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+                <Search size={22} />
               </div>
-
-              <Link
-                href="/trips"
-                className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-[#1ebe5d] hover:shadow-lg hover:scale-105 active:scale-95"
+              <h3
+                style={{ fontSize: "19px", lineHeight: 1.3 }}
+                className="font-bold text-[#27323b]"
               >
-                <ArrowRight className="size-5" />
-                <span>{t("support.button")}</span>
-              </Link>
+                {t("search.noResults")} &ldquo;{searchQuery}&rdquo;
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                style={{ color: "#ffffff" }}
+                className="button mt-5 min-h-[42px] px-5 py-2.5 text-sm"
+              >
+                {t("search.clearSearch")}
+              </button>
             </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {filteredQuestions.map((item, index) => {
+                const isOpen = isItemOpen(item.id, index);
+
+                return (
+                  <motion.article
+                    key={item.id}
+                    layout
+                    className={`group overflow-hidden rounded-[16px] border bg-white transition-all duration-200 ${
+                      isOpen
+                        ? "border-[#d54c36]/45 shadow-[0_8px_24px_rgba(38,50,59,0.06)]"
+                        : "border-[#e3e6e8] shadow-[0_3px_10px_rgba(38,50,59,0.025)] hover:border-[#f0c7be]"
+                    }`}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${item.id}`}
+                      onClick={() => toggleItem(item.id, isOpen)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6"
+                    >
+                      <span
+                        className={`text-left text-[15px] font-bold transition-colors sm:text-base ${
+                          isOpen
+                            ? "text-[#d54c36]"
+                            : "text-[#27323b] group-hover:text-[#d54c36]"
+                        }`}
+                      >
+                        {item.text}
+                      </span>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: "easeOut" }}
+                        className={`shrink-0 ${
+                          isOpen
+                            ? "text-[#d54c36]"
+                            : "text-[#8c979f] group-hover:text-[#d54c36]"
+                        }`}
+                      >
+                        <ChevronDown size={20} strokeWidth={2.2} />
+                      </motion.span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen ? (
+                        <motion.div
+                          id={`faq-answer-${item.id}`}
+                          initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <div className="border-t border-[#eceff1] bg-[#fafbfc] px-5 pb-5 pt-4 sm:px-6">
+                            <p className="text-[15px] font-normal leading-7 text-[#68737b]">
+                              {item.answer}
+                            </p>
+                          </div>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </motion.article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="cta-section">
+        <div className="wrap cta-panel">
+          <div>
+            <div className="label">{t("support.eyebrow")}</div>
+            <h2>{t("support.title")}</h2>
+            <p>{t("support.subtitle")}</p>
+          </div>
+          <div className="cta-actions">
+            <Link href="/contact-us" className="button">
+              Contact us
+            </Link>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button cta-whatsapp"
+            >
+              <WhatsAppIcon className="cta-whatsapp-icon" />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

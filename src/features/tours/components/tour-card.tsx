@@ -2,6 +2,7 @@
 
 import { MapPin, Clock, Heart, ShoppingCart } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { AppImage } from "@/src/shared/components/app-image";
 import { Link } from "@/src/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -54,7 +55,11 @@ export function TourCard({ trip }: TourCardProps) {
   const handleHeartClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    const wasSaved = isSaved;
     toggleSaveTrip(trip);
+    toast.success(
+      wasSaved ? "Removed from saved trips." : "Added to saved trips.",
+    );
   };
 
   const handleCartClick = (e: React.MouseEvent) => {
@@ -72,7 +77,7 @@ export function TourCard({ trip }: TourCardProps) {
 
   return (
     <>
-      <article className="group relative flex h-[580px] w-full cursor-pointer flex-col overflow-hidden rounded-[21px] border border-[#e1e5e7] bg-white transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(38,50,59,0.04)]">
+      <article className="group relative isolate flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[21px] border border-[#e1e5e7] bg-white transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(38,50,59,0.04)]">
         <Link
           href={tripUrl}
           onClick={seedTripCache}
@@ -82,7 +87,7 @@ export function TourCard({ trip }: TourCardProps) {
         />
 
         {/* Top Image Container (.tourpic) */}
-        <div className="relative h-[230px] w-full shrink-0 overflow-hidden bg-[#f5f6f7]">
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#f5f6f7]">
           <AppImage
             src={primaryImage?.imageUrl}
             alt={trip.name}
@@ -193,6 +198,7 @@ export function TourCard({ trip }: TourCardProps) {
                 href={tripUrl}
                 onClick={seedTripCache}
                 onMouseEnter={seedTripCache}
+                style={{ color: "#ffffff" }}
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#d54c36] px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#b73d2b] active:scale-95 cursor-pointer"
               >
                 <span>{t("bookNow")}</span>

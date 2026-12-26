@@ -29,7 +29,7 @@ export function QuantitySelector({
   const subtotal = count * unitPrice;
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] px-5 py-4">
+    <div className="flex items-center justify-between rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] px-5 py-4">
       {/* Label */}
       <div className="flex flex-col">
         <span className="text-sm font-bold text-[var(--color-deep-ocean)]">{label}</span>
@@ -51,7 +51,7 @@ export function QuantitySelector({
             type="button"
             onClick={onDecrement}
             disabled={count <= min}
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#dfe9e6] bg-white text-[var(--color-deep-ocean)] shadow-xs transition-all hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e3e6e8] bg-white text-[var(--color-deep-ocean)] shadow-xs transition-all hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 sm:h-9 sm:w-9"
             aria-label={t("quantity.decrease")}
           >
             <Minus size={15} strokeWidth={2.5} />

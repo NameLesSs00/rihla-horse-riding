@@ -2,34 +2,43 @@
 
 import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { motion, type Variants, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
-const mapVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getHttpUrl,
+  getSiteSetting,
+} from "@/src/shared/config/site-settings";
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  MOTION_VIEWPORT,
+} from "@/src/shared/motion/motion-config";
 
 export function ContactMap() {
   const t = useTranslations("ContactPage.map");
-  const shouldReduceMotion = useReducedMotion();
-  const address = "Hurghada, Red Sea, Egypt";
+  const settings = useSiteSettings();
+  const address =
+    getSiteSetting(settings, "site.contact.address.full") ||
+    "Hurghada, Red Sea, Egypt";
   const mapsUrl =
+    getHttpUrl(getSiteSetting(settings, "site.contact.mapsUrl")) ||
     "https://www.google.com/maps/search/?api=1&query=Hurghada%2C%20Red%20Sea%2C%20Egypt";
 
   return (
     <motion.div
-      variants={mapVariants}
-      initial={shouldReduceMotion ? false : "hidden"}
-      whileInView={shouldReduceMotion ? undefined : "show"}
-      viewport={{ once: true, margin: "-60px" }}
-      className="relative overflow-hidden rounded-[22px] border border-[#e1e9e5] bg-white shadow-[0_8px_24px_rgba(18,55,57,0.05)]"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={MOTION_VIEWPORT}
+      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
+      className="relative overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)]"
     >
       <iframe
         id="contact-map"
         title={t("title")}
         src={`https://maps.google.com/maps?q=${encodeURIComponent(address)}&output=embed`}
         width="100%"
-        height="300"
+        height="320"
         style={{ border: 0, display: "block" }}
         allowFullScreen
         loading="lazy"
@@ -41,12 +50,12 @@ export function ContactMap() {
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-white/80 bg-white/95 px-3.5 py-2 shadow-md backdrop-blur-md"
+        className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-[#e3e6e8] bg-white/95 px-3.5 py-2 shadow-md backdrop-blur-md transition-colors hover:border-[#d54c36]"
       >
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#075c61] text-white">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#d54c36] text-white">
           <MapPin size={12} />
         </span>
-        <span className="truncate text-xs font-bold text-[#123739]">
+        <span className="truncate text-xs font-bold text-[#27323b]">
           Rihla Horse Riding · {address}
         </span>
       </a>

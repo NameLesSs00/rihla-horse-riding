@@ -37,14 +37,14 @@ export function BookingSummary({
   const total = adultSubtotal + childSubtotal;
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-5">
+    <div className="flex flex-col gap-4 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-5">
       <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--color-muted)]">
         {t("title")}
       </h3>
 
       {/* Trip card row */}
       <div className="flex items-start gap-3">
-        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-xs">
+        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#fff4f0] shadow-xs">
           <AppImage
             src={primaryImage?.imageUrl}
             alt={trip.name}
@@ -65,7 +65,7 @@ export function BookingSummary({
 
       {/* Date banner */}
       {formattedDate ? (
-        <div className="flex items-center gap-2 rounded-xl border border-[#dfe9e6] bg-[#f0f6f3] px-3.5 py-2 text-xs font-bold text-[var(--color-ocean)]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#e3e6e8] bg-[#fff4f0] px-3.5 py-2 text-xs font-bold text-[var(--color-ocean)]">
           <CalendarDays size={14} className="shrink-0" />
           <span>{formattedDate}</span>
         </div>
@@ -110,7 +110,7 @@ export function BookingSummary({
         )}
       </div>
 
-      <div className="h-px w-full bg-[#dfe9e6]" />
+      <div className="h-px w-full bg-[#e3e6e8]" />
 
       {/* Total */}
       <div className="flex items-baseline justify-between">
@@ -130,7 +130,7 @@ export function BookingSummary({
       </div>
 
       {/* Trust badges */}
-      <div className="flex flex-col gap-1.5 border-t border-[#dfe9e6] pt-2 text-[11px] text-[var(--color-muted)]">
+      <div className="flex flex-col gap-1.5 border-t border-[#e3e6e8] pt-2 text-[11px] text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
           <Zap size={12} className="shrink-0 text-[var(--color-brand-orange)]" />
           <span>{t("instantConfirmation")}</span>

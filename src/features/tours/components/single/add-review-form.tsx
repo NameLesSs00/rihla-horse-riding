@@ -61,7 +61,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
   };
 
   return (
-    <div className="rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-6 sm:p-7">
+    <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-6 sm:p-7">
       <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">{t("title")}</h3>
       <p className="mb-6 mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
         {t("description")}{" "}
@@ -129,7 +129,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.firstName}
               onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
+              className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
               placeholder={t("firstNamePlaceholder")}
             />
           </div>
@@ -142,7 +142,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.lastName}
               onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
+              className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
               placeholder={t("lastNamePlaceholder")}
             />
           </div>
@@ -155,7 +155,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-xl border border-[#dfe9e6] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
+              className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-2.5 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
               placeholder={t("emailPlaceholder")}
             />
           </div>
@@ -172,7 +172,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
             value={formData.comment}
             onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
             rows={4}
-            className="w-full resize-none rounded-xl border border-[#dfe9e6] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8ba9a5] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#075c61]/20"
+            className="w-full resize-none rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
           />
         </div>
 
@@ -180,7 +180,7 @@ export function AddReviewForm({ tripId }: AddReviewFormProps) {
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-ocean)] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.98] disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--color-ocean)] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#d54c36]/20 transition-all hover:bg-[var(--color-ocean-hover)] active:scale-[0.98] disabled:opacity-50"
           >
             <Send size={15} />
             <span>{mutation.isPending ? t("submitting") : t("submit")}</span>

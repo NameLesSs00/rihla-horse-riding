@@ -856,7 +856,7 @@
                            "actions":  {
                                            "savedCount":  "{count, plural, =1 {1 Saved Trip} other {# Saved Trips}}",
                                            "clearAll":  "Clear All",
-                                           "exploreMore":  "Explore More Tours"
+                                           "exploreMore":  "Explore More Rides"
                                        },
                            "empty":  {
                                          "title":  "No Saved Rides Yet",

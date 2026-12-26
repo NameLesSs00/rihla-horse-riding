@@ -9,15 +9,13 @@ import { ContactSocial } from "./contact-social";
 
 export function ContactSection() {
   return (
-    <div className="min-h-screen bg-[#f6f2e9]">
+    <div className="min-h-screen bg-[#fafbfc]">
       <ContactHero />
 
-      <main className="mx-auto w-full max-w-[1392px] px-[18px] py-8 sm:px-[30px] sm:py-12 lg:px-12 lg:py-16">
+      <section className="wrap py-10 sm:py-14 lg:py-16">
         <ContactBreadcrumb />
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
-          <div>
-            <ContactForm />
-          </div>
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-8">
+          <ContactForm />
 
           <div className="flex flex-col gap-5">
             <ContactInfo />
@@ -25,7 +23,7 @@ export function ContactSection() {
             <ContactSocial />
           </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

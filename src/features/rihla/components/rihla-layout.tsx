@@ -1,14 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Heart, ShoppingCart } from "lucide-react";
 
 import { Link, usePathname } from "@/src/i18n/navigation";
+import { useCartStore } from "@/src/store/use-cart-store";
+import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
+
+const subscribeToHydration = () => () => {};
+
+function useHydrated() {
+  return useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+}
+
+const navItems = [
+  { href: "/", label: "Home", trackActive: true },
+  { href: "/trips", label: "Our Rides", trackActive: true },
+  { href: "/experiences", label: "Destinations", trackActive: true },
+  { href: "/about", label: "About Us", trackActive: true },
+  { href: "/gallery", label: "Gallery", trackActive: true },
+  { href: "/blogs", label: "Blogs", trackActive: true },
+  { href: "/faq", label: "FAQs", trackActive: true },
+] as const;
 
 export function RihlaHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
+  const hydrated = useHydrated();
+  const cartItemsCount = useCartStore((state) => state.items.length);
+  const savedItemsCount = useSavedTripsStore(
+    (state) => state.savedTripIds.length,
+  );
+  const visibleCartCount = hydrated ? cartItemsCount : 0;
+  const visibleSavedCount = hydrated ? savedItemsCount : 0;
 
   function isActive(href: string) {
     if (href === "/") {
@@ -21,6 +51,25 @@ export function RihlaHeader() {
   function closeMenu() {
     setIsMenuOpen(false);
   }
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   return (
     <>
@@ -55,100 +104,160 @@ export function RihlaHeader() {
 
           <motion.div
             id="navlinks"
-            className={`navlinks ${isMenuOpen ? "open" : ""}`}
+            className="navlinks"
             initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.08 }}
           >
-            <Link
-              href="/"
-              className={isActive("/") ? "active" : ""}
-              aria-current={isActive("/") ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              Home
-            </Link>
-            <Link
-              href="/trips"
-              className={isActive("/trips") ? "active" : ""}
-              aria-current={isActive("/trips") ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              Our Rides
-            </Link>
-            <Link href="/#featured" onClick={closeMenu}>
-              Featured Trips
-            </Link>
-            <Link
-              href="/about"
-              className={isActive("/about") ? "active" : ""}
-              aria-current={isActive("/about") ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              About Us
-            </Link>
-            <Link
-              href="/gallery"
-              className={isActive("/gallery") ? "active" : ""}
-              aria-current={isActive("/gallery") ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              Gallery
-            </Link>
-            <Link href="/#reviews" onClick={closeMenu}>
-              Reviews
-            </Link>
-            <Link
-              href="/faq"
-              className={isActive("/faq") ? "active" : ""}
-              aria-current={isActive("/faq") ? "page" : undefined}
-              onClick={closeMenu}
-            >
-              FAQs
-            </Link>
+            {navItems.map((item) => {
+              const active = item.trackActive && isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={active ? "active" : ""}
+                  aria-current={active ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </motion.div>
 
-          <button
-            type="button"
-            id="menuButton"
-            className="menu-button"
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "Close menu" : "Toggle menu"}
-            onClick={() => setIsMenuOpen((current) => !current)}
-          >
-            {isMenuOpen ? "×" : "☰"}
-          </button>
+          <div className="nav-actions">
+            <Link
+              href="/saved-trips"
+              className={`nav-cart-link ${isActive("/saved-trips") ? "active" : ""}`}
+              aria-label={`Saved trips${visibleSavedCount > 0 ? `, ${visibleSavedCount} saved` : ""}`}
+            >
+              <Heart size={20} strokeWidth={2} aria-hidden="true" />
+              {visibleSavedCount > 0 ? (
+                <span className="nav-cart-badge">{visibleSavedCount}</span>
+              ) : null}
+            </Link>
 
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.16 }}
-          >
-          <Link className="button book-now" href="/trips">
-            Book your ride
-          </Link>
-          </motion.div>
+            <Link
+              href="/cart"
+              className={`nav-cart-link ${isActive("/cart") ? "active" : ""}`}
+              aria-label={`Open cart${visibleCartCount > 0 ? `, ${visibleCartCount} items` : ""}`}
+            >
+              <ShoppingCart size={20} strokeWidth={2} aria-hidden="true" />
+              {visibleCartCount > 0 ? (
+                <span className="nav-cart-badge">{visibleCartCount}</span>
+              ) : null}
+            </Link>
+
+            <motion.div
+              className="nav-cta-wrap"
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: 0.16 }}
+            >
+              <Link className="button book-now" href="/contact-us">
+                Contact us
+              </Link>
+            </motion.div>
+
+            <button
+              type="button"
+              id="menuButton"
+              className="menu-button"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-sidebar"
+              aria-label={isMenuOpen ? "Close menu" : "Toggle menu"}
+              onClick={() => setIsMenuOpen((current) => !current)}
+            >
+              {isMenuOpen ? "×" : "☰"}
+            </button>
+          </div>
         </nav>
       </motion.header>
 
       <AnimatePresence>
         {isMenuOpen ? (
           <motion.div
-            className="mobile-navlinks"
-            initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeInOut" }}
+            className="mobile-drawer-backdrop"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
+            onClick={closeMenu}
           >
-            <div className="mobile-navlinks-inner">
-              <Link href="/" onClick={closeMenu}>Home</Link>
-              <Link href="/trips" onClick={closeMenu}>Our Rides</Link>
-              <Link href="/#featured" onClick={closeMenu}>Featured Trips</Link>
-              <Link href="/about" onClick={closeMenu}>About Us</Link>
-              <Link href="/gallery" onClick={closeMenu}>Gallery</Link>
-              <Link href="/#reviews" onClick={closeMenu}>Reviews</Link>
-              <Link href="/faq" onClick={closeMenu}>FAQs</Link>
-            </div>
+            <motion.aside
+              id="mobile-sidebar"
+              className="mobile-drawer"
+              aria-label="Mobile navigation"
+              initial={shouldReduceMotion ? false : { x: "100%" }}
+              animate={{ x: 0 }}
+              exit={shouldReduceMotion ? undefined : { x: "100%" }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mobile-drawer-head">
+                <Link
+                  className="logo"
+                  href="/"
+                  aria-label="Rihla Horse Riding home"
+                  onClick={closeMenu}
+                >
+                  <span className="logo-mark" aria-hidden="true">
+                    R
+                  </span>
+                  <span className="brand">
+                    rihla.<small>Horse riding Hurghada</small>
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  className="close"
+                  aria-label="Close menu"
+                  onClick={closeMenu}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="mobile-drawer-links">
+                {navItems.map((item) => {
+                  const active = item.trackActive && isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={active ? "active" : ""}
+                      aria-current={active ? "page" : undefined}
+                      onClick={closeMenu}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+                <Link
+                  href="/saved-trips"
+                  className={isActive("/saved-trips") ? "active" : ""}
+                  aria-current={isActive("/saved-trips") ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  Saved Trips
+                  {visibleSavedCount > 0 ? ` (${visibleSavedCount})` : ""}
+                </Link>
+                <Link
+                  href="/cart"
+                  className={isActive("/cart") ? "active" : ""}
+                  aria-current={isActive("/cart") ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  Cart{visibleCartCount > 0 ? ` (${visibleCartCount})` : ""}
+                </Link>
+              </div>
+
+              <div className="mobile-drawer-footer">
+                <Link className="button" href="/contact-us" onClick={closeMenu}>
+                  Contact us
+                </Link>
+              </div>
+            </motion.aside>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -19,7 +19,7 @@ export function TripGallery({ images }: TripGalleryProps) {
 
   if (!images || images.length === 0 || !activeImage) {
     return (
-      <div className="mb-8 flex h-[350px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#dfe9e6] bg-white shadow-sm sm:h-[450px]">
+      <div className="mb-8 flex h-[350px] w-full items-center justify-center overflow-hidden rounded-3xl border border-[#e3e6e8] bg-white shadow-sm sm:h-[450px]">
         <LogoPlaceholder fill={false} className="size-full" />
       </div>
     );
@@ -49,7 +49,7 @@ export function TripGallery({ images }: TripGalleryProps) {
       <>
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#dfe9e6] shadow-sm sm:h-[450px] lg:h-[520px]"
+          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] shadow-sm sm:h-[450px] lg:h-[520px]"
         >
           <AppImage
             src={activeImage.imageUrl}
@@ -89,7 +89,7 @@ export function TripGallery({ images }: TripGalleryProps) {
         {/* Main Active Image Showcase (Click to zoom/view lightbox) */}
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#dfe9e6] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
+          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
           title={t("clickToView")}
         >
           <AppImage
@@ -133,7 +133,7 @@ export function TripGallery({ images }: TripGalleryProps) {
                 className={`group relative h-20 sm:h-24 lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border transition-all cursor-pointer focus:outline-none ${
                   isSelected
                     ? "ring-2 ring-[var(--color-ocean)] ring-offset-2 border-transparent shadow-md"
-                    : "border-[#dfe9e6] opacity-85 hover:opacity-100 hover:shadow-sm"
+                    : "border-[#e3e6e8] opacity-85 hover:opacity-100 hover:shadow-sm"
                 }`}
                 onClick={() => {
                   setActiveImage(img);

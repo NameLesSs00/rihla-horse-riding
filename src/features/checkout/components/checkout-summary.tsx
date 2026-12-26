@@ -25,7 +25,7 @@ export function CheckoutSummary({
 
   if (items.length === 0) {
     return (
-      <div className="flex w-full flex-col gap-4 rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-xs lg:w-[380px] lg:p-7">
+      <div className="flex w-full flex-col gap-4 rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-xs lg:w-[380px] lg:p-7">
         <p className="text-sm text-[var(--color-muted)]">{t("empty")}</p>
       </div>
     );
@@ -36,15 +36,15 @@ export function CheckoutSummary({
   const currencyName = items[0]?.trip.currencyName || "EUR";
 
   return (
-    <div className="flex w-full flex-col gap-6 rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_8px_30px_rgba(6,62,66,0.08)] sm:p-7 lg:w-[400px] xl:w-[420px]">
-      <div className="flex items-center justify-between border-b border-[#dfe9e6] pb-4">
+    <div className="flex w-full flex-col gap-6 rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_8px_30px_rgba(6,62,66,0.08)] sm:p-7 lg:w-[400px] xl:w-[420px]">
+      <div className="flex items-center justify-between border-b border-[#e3e6e8] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f0f6f3] text-[var(--color-ocean)]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
             <ShoppingBag size={17} />
           </div>
           <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)]">{t("title")}</h2>
         </div>
-        <span className="rounded-full bg-[#f0f6f3] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
+        <span className="rounded-full bg-[#fff4f0] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
           {items.length} {items.length === 1 ? "tour" : "tours"}
         </span>
       </div>
@@ -71,9 +71,9 @@ export function CheckoutSummary({
           return (
             <div
               key={item.id}
-              className="flex items-start gap-3 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-3"
+              className="flex items-start gap-3 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-3"
             >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#dfe9e6] bg-[#f0f6f3]">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#fff4f0]">
                 <AppImage
                   src={primaryImage?.imageUrl}
                   alt={item.trip.name}
@@ -104,7 +104,7 @@ export function CheckoutSummary({
       </div>
 
       {/* Item Price Calculation */}
-      <div className="flex flex-col gap-2.5 border-t border-[#dfe9e6] pt-2 text-xs sm:text-sm">
+      <div className="flex flex-col gap-2.5 border-t border-[#e3e6e8] pt-2 text-xs sm:text-sm">
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("package")}
         </span>
@@ -138,7 +138,7 @@ export function CheckoutSummary({
         ))}
       </div>
 
-      <div className="h-px w-full bg-[#dfe9e6]" />
+      <div className="h-px w-full bg-[#e3e6e8]" />
 
       {/* Subtotal, Discount & Grand Total */}
       <div className="flex flex-col gap-2 text-sm">
@@ -160,7 +160,7 @@ export function CheckoutSummary({
           </div>
         )}
 
-        <div className="flex items-baseline justify-between border-t border-[#dfe9e6] pt-2">
+        <div className="flex items-baseline justify-between border-t border-[#e3e6e8] pt-2">
           <div className="flex flex-col">
             <span className="text-base font-extrabold text-[var(--color-deep-ocean)]">{t("total")}</span>
             <span className="text-[11px] text-[var(--color-muted)]">All local fees included</span>
@@ -176,7 +176,7 @@ export function CheckoutSummary({
       </div>
 
       {/* Trust Badges */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-4 text-xs text-[var(--color-muted)]">
+      <div className="flex flex-col gap-2 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4 text-xs text-[var(--color-muted)]">
         <div className="flex items-center gap-2">
           <Zap size={14} className="shrink-0 text-[var(--color-brand-orange)]" />
           <span>Instant reservation confirmation</span>

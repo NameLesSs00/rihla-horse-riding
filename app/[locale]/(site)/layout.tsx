@@ -2,6 +2,7 @@ import {
   RihlaFooter,
   RihlaHeader,
 } from "@/src/features/rihla/components/rihla-layout";
+import { FloatingWhatsApp } from "@/src/features/rihla/components/floating-whatsapp";
 import "@/app/rihla.css";
 
 export default function SiteLayout({
@@ -16,6 +17,7 @@ export default function SiteLayout({
         {children}
       </main>
       <RihlaFooter />
+      <FloatingWhatsApp />
     </div>
   );
 }

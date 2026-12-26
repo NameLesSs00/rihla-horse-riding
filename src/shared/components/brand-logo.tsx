@@ -38,7 +38,7 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
         {brandName ? (
           <span
             className={`font-heading text-[22px] sm:text-[25px] font-extrabold tracking-[-0.055em] ${
-              isDark ? "text-white" : "text-[#123739]"
+              isDark ? "text-white" : "text-[#27323b]"
             }`}
           >
             {brandName}
@@ -47,7 +47,7 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
         {brandTagline ? (
           <span
             className={`mt-1 text-[9.5px] font-bold uppercase tracking-[0.24em] ${
-              isDark ? "text-[#b6d0ca]" : "text-[#607476]"
+              isDark ? "text-[#b6d0ca]" : "text-[#68737b]"
             }`}
           >
             {brandTagline}

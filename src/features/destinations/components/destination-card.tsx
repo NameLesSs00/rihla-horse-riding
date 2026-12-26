@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { AppImage } from "@/src/shared/components/app-image";
@@ -21,46 +22,56 @@ export function DestinationCard({
   return (
     <Link
       href={`/trips?destinationId=${destination.id}`}
-      className={`group relative block w-full overflow-hidden bg-[#17676c] text-white isolate select-none ${
-        isPage
-          ? "h-[260px] sm:h-[300px] lg:h-[330px] rounded-[18px] sm:rounded-[22px]"
-          : "h-[220px] sm:h-[260px] rounded-[16px] sm:rounded-[22px]"
-      }`}
+      className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-250 hover:-translate-y-1 hover:border-[#f0c7be] hover:shadow-[0_14px_34px_rgba(38,50,59,0.09)]"
     >
-      <AppImage
-        src={destination.imageUrl}
-        alt={destination.name}
-        fill
-        sizes={
-          isPage
-            ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            : "(max-width: 640px) 50vw, 25vw"
-        }
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
-      />
-
-      {/* Bottom dark-teal gradient overlay */}
+      {/* Image */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#082c32]/85 via-[#082c32]/20 to-transparent"
-      />
+        className={`relative w-full overflow-hidden bg-[#f0f2f3] ${
+          isPage ? "aspect-[16/10]" : "aspect-[4/3]"
+        }`}
+      >
+        <AppImage
+          src={destination.imageUrl}
+          alt={destination.name}
+          fill
+          sizes={
+            isPage
+              ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              : "(max-width: 640px) 50vw, 25vw"
+          }
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+        />
 
-      {/* Bottom Text & Arrow Circle */}
-      <div className="absolute bottom-[18px] left-4 right-4 sm:bottom-[25px] sm:left-[23px] sm:right-[20px] z-10 flex items-end justify-between gap-2">
+        {destination.isFeatured ? (
+          <span
+            style={{ color: "#d54c36" }}
+            className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] shadow-[0_4px_12px_rgba(38,50,59,0.12)] backdrop-blur-[2px]"
+          >
+            Popular
+          </span>
+        ) : null}
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-1 items-center justify-between gap-3 p-5">
         <div className="min-w-0">
-          <h3 className="font-heading text-[20px] sm:text-[24px] font-extrabold leading-[1.2] tracking-[-0.025em] text-white line-clamp-1">
+          <h3
+            style={{ fontSize: isPage ? "21px" : "18px", lineHeight: 1.25, letterSpacing: "-0.025em" }}
+            className="truncate font-bold text-[#27323b] transition-colors group-hover:text-[#d54c36]"
+          >
             {destination.name.trim()}
           </h3>
-          <small className="mt-0.5 block text-xs sm:text-[13px] font-medium text-[#e2f4ef]">
-            {t("exploreTours")}
-          </small>
+          <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-[#68737b]">
+            <MapPin size={14} className="shrink-0 text-[#d54c36]" />
+            <span className="truncate">{t("exploreTours")}</span>
+          </div>
         </div>
 
         <span
           aria-hidden="true"
-          className="grid size-[34px] sm:size-[40px] shrink-0 place-items-center rounded-full border border-white/55 bg-white/15 text-lg sm:text-xl leading-none text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-white/25"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-[#fff4f0] text-[#d54c36] transition-all duration-200 group-hover:bg-[#d54c36] group-hover:text-white"
         >
-          →
+          <ArrowUpRight size={18} strokeWidth={2.2} />
         </span>
       </div>
     </Link>

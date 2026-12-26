@@ -36,11 +36,11 @@ export function MobileTableOfContents({ sections }: MobileTableOfContentsProps) 
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#dfe9e6] bg-white shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-[#e3e6e8] bg-white shadow-xs">
       {/* Header Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full cursor-pointer items-center justify-between p-4 text-left transition-colors hover:bg-[#f0f6f3]"
+        className="flex w-full cursor-pointer items-center justify-between p-4 text-left transition-colors hover:bg-[#fff4f0]"
       >
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("title")}
@@ -54,7 +54,7 @@ export function MobileTableOfContents({ sections }: MobileTableOfContentsProps) 
 
       {/* Dropdown Content */}
       {isOpen && (
-        <nav className="border-t border-[#dfe9e6] bg-[#f7fbfd] p-4">
+        <nav className="border-t border-[#e3e6e8] bg-[#fafbfc] p-4">
           <ul className="space-y-2">
             <li>
               <button

@@ -62,14 +62,19 @@ export function TripsSidebar({
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="flex w-full flex-col gap-0 rounded-3xl border border-[#dfe9e6] bg-[#fffdf8] p-5 shadow-[0_8px_24px_rgba(18,55,57,0.05)] lg:w-[290px] lg:shrink-0"
+      className="flex w-full flex-col gap-0 rounded-3xl border border-[#e3e6e8] bg-white p-5 shadow-[0_8px_24px_rgba(38,50,59,0.05)] lg:w-[290px] lg:shrink-0 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto"
     >
-      <div className="flex items-center justify-between border-b border-[#e8efeb] pb-5">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between border-b border-[#eceff1] pb-4">
+        <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[#d54c36]">
             <SlidersHorizontal size={15} />
           </span>
-          <h2 className="text-base font-bold text-[#123739]">{t("filterTitle")}</h2>
+          <h2
+            style={{ fontSize: "17px", lineHeight: 1.2, letterSpacing: "-0.02em" }}
+            className="font-bold text-[#27323b]"
+          >
+            {t("filterTitle")}
+          </h2>
         </div>
         {hasActiveFilters && (
           <button
@@ -82,7 +87,7 @@ export function TripsSidebar({
       </div>
 
       {/* Destination Select */}
-      <div className="flex flex-col gap-2 border-b border-[#e8efeb] py-5">
+      <div className="flex flex-col gap-2 border-b border-[#eceff1] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <MapPin size={14} className="text-[#d54c36]" />
           <span>{t("destination")}</span>
@@ -117,7 +122,7 @@ export function TripsSidebar({
       </div>
 
       {/* Price Range */}
-      <div className="flex flex-col gap-2 border-b border-[#e8efeb] py-5">
+      <div className="flex flex-col gap-2 border-b border-[#eceff1] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
           <Tags size={14} className="text-[#d54c36]" />
           <span>{t("priceRange")}</span>
@@ -162,16 +167,16 @@ export function TripsSidebar({
       </div>
 
       {/* Trips Types */}
-      <div className="flex flex-col gap-2.5 pt-5">
+      <div className="flex flex-col gap-2.5 pt-4">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
           {t("tripsTypes")}
         </span>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex max-h-[260px] flex-col gap-1 overflow-y-auto pr-1">
           <button
             type="button"
             onClick={() => setFilters((prev) => ({ ...prev, typeId: undefined }))}
             style={!filters.typeId ? { color: "#d54c36" } : undefined}
-            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+            className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
               !filters.typeId
                 ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
                 : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"
@@ -192,7 +197,7 @@ export function TripsSidebar({
                   type="button"
                   onClick={() => setFilters((prev) => ({ ...prev, typeId: type.id }))}
                   style={isSelected ? { color: "#d54c36" } : undefined}
-                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
                     isSelected
                       ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
                       : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"

@@ -1,25 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Compass, Euro, HeartHandshake, ShieldCheck } from "lucide-react";
 import { Link } from "@/src/i18n/navigation";
-
-const heroContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const heroItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
-};
+import {
+  heroContainerVariants,
+  heroItemVariants,
+} from "@/src/shared/motion/motion-config";
 
 export function AboutPage() {
   const t = useTranslations("AboutPage");
@@ -48,36 +37,42 @@ export function AboutPage() {
   ];
 
   return (
-    <div className="bg-[#fdfcf9] text-[#123739]">
-      {/* ─── 1. Full-Bleed Hero (matching Trips & Experiences heroes) ─── */}
+    <div className="bg-white text-[#27323b]">
+      {/* ─── 1. Hero Banner ─── */}
       <section className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:h-[520px]">
         <Image
-          src="/rihla/hero-v3-sea.webp"
+          src="/rihla/hero-v3-desert.webp"
           alt={t("hero.imageAlt")}
           fill
           priority
-          className="object-cover object-[right_75%]"
+          className="object-cover object-[center_18%]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/15 sm:from-white/90 sm:via-white/65 sm:to-transparent" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.98)_0%,rgba(255,255,255,0.94)_35%,rgba(255,255,255,0.72)_58%,rgba(255,255,255,0.18)_78%,transparent_95%)]"
+        />
 
         <div className="absolute inset-0 mx-auto flex w-full max-w-[1392px] flex-col justify-center px-5 sm:px-8 lg:px-12">
           <motion.div
             variants={heroContainerVariants}
             initial="hidden"
             animate="show"
-            className="max-w-[760px] text-left"
+            className="max-w-[720px] text-left"
           >
+            <motion.div variants={heroItemVariants} className="label">
+              {t("hero.subtitle")}
+            </motion.div>
             <motion.h1
               variants={heroItemVariants}
-              className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.15] tracking-tight text-[#27323b]"
+              className="font-heading text-2xl sm:text-4xl lg:text-[50px] font-extrabold leading-[1.12] tracking-tight text-[#1b242c]"
             >
               {t("hero.title")}
             </motion.h1>
 
             <motion.p
               variants={heroItemVariants}
-              className="mt-3.5 max-w-[620px] text-sm font-normal leading-relaxed text-[#68737b] sm:text-base lg:text-lg"
+              className="mt-3.5 max-w-[580px] text-sm font-medium leading-relaxed text-[#3d4a54] sm:text-base lg:text-lg"
             >
               {t("hero.description")}
             </motion.p>
@@ -85,154 +80,131 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* ─── 2. Breadcrumb + Our Story & Local Expertise Split ─── */}
-      <section className="pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-[112px]">
-        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
-          <nav
-            aria-label={t("breadcrumb.ariaLabel")}
-            className="mb-10 sm:mb-14 flex items-center justify-center text-xs sm:text-sm font-medium text-[#607476]"
-          >
-            <Link href="/" className="transition-colors hover:text-[#075c61]">
-              {t("breadcrumb.home")}
-            </Link>
-            <span className="mx-2 text-[#aabeba]">/</span>
-            <span className="font-semibold text-[#075c61]">
-              {t("breadcrumb.about")}
+      {/* ─── 2. Breadcrumb + Our Story Split ─── */}
+      <section className="wrap py-10 sm:py-16 lg:py-20">
+        <nav
+          aria-label={t("breadcrumb.ariaLabel")}
+          className="mb-10 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:mb-12 sm:text-sm"
+        >
+          <Link href="/" className="transition-colors hover:text-[#d54c36]">
+            {t("breadcrumb.home")}
+          </Link>
+          <span className="text-[#c4ccd1]">/</span>
+          <span style={{ color: "#d54c36" }}>
+            {t("breadcrumb.about")}
+          </span>
+        </nav>
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Left Photo */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[26px] border border-[#e3e6e8] bg-[#f5f6f7] shadow-[0_14px_38px_rgba(36,52,68,0.08)] lg:aspect-[5/4]">
+            <Image
+              src="/rihla/about-v3.webp"
+              alt={t("company.imageAlt")}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <span className="absolute left-5 top-5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#27323b] shadow-[0_5px_18px_rgba(0,0,0,0.08)] sm:text-[13px]">
+              {t("company.imageCaption")}
             </span>
-          </nav>
+          </div>
 
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-[85px]">
-            {/* Left Asymmetric Photo */}
-            <div className="relative h-[320px] sm:h-[400px] lg:h-[530px] w-full overflow-hidden rounded-[24px_65px_24px_24px] lg:rounded-[32px_90px_32px_32px] bg-[#16656b]">
-              <Image
-                src="/rihla/about-v3.webp"
-                alt={t("company.imageAlt")}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052e38]/45 via-transparent to-transparent"
-              />
-              <div className="absolute bottom-5 left-5 right-5 text-[13px] font-medium text-white drop-shadow">
-                {t("company.imageCaption")}
-              </div>
-            </div>
+          {/* Right Copy + 2x2 Feature Grid */}
+          <div>
+            <div className="label">{t("company.title")}</div>
 
-            {/* Right Copy + 2x2 Feature Grid */}
-            <div>
-              <div className="mb-4 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
-                <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
-                <span>{t("company.title")}</span>
-              </div>
+            <h2
+              style={{
+                fontSize: "clamp(30px, 3.4vw, 46px)",
+                lineHeight: 1.14,
+                letterSpacing: "-0.04em",
+              }}
+              className="font-bold text-[#27323b]"
+            >
+              {t("intro.title")}
+            </h2>
 
-              <h2 className="font-heading text-[clamp(32px,3.7vw,50px)] font-extrabold leading-[1.14] tracking-[-0.055em] text-[#123739]">
-                {t("intro.title")}
-              </h2>
+            <p className="mt-5 text-[16px] leading-[1.7] text-[#68737b]">
+              {t("company.description.part1")}
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.7] text-[#68737b]">
+              {t("company.description.part2")}
+            </p>
 
-              <p className="mt-5 text-base sm:text-[17px] leading-[1.65] text-[#607476]">
-                {t("company.description.part1")}
-              </p>
-              <p className="mt-4 text-base sm:text-[17px] leading-[1.65] text-[#607476]">
-                {t("company.description.part2")}
-              </p>
-
-              {/* 2x2 Feature Grid */}
-              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[27px]">
-                {storyFeatures.map((feat) => {
-                  const Icon = feat.icon;
-                  return (
-                    <div key={feat.title} className="flex items-start gap-3.5">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e7f3f0] text-[#075c61]">
-                        <Icon size={20} strokeWidth={2} />
-                      </span>
-                      <div>
-                        <b className="block text-base font-bold text-[#123739]">
-                          {feat.title}
-                        </b>
-                        <small className="text-sm text-[#607476]">
-                          {feat.description}
-                        </small>
-                      </div>
+            {/* 2x2 Feature Grid */}
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+              {storyFeatures.map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <div key={feat.title} className="flex items-start gap-3.5">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+                      <Icon size={20} strokeWidth={2} />
+                    </span>
+                    <div>
+                      <b className="block text-[15px] font-bold text-[#27323b]">
+                        {feat.title}
+                      </b>
+                      <small className="mt-0.5 block text-[13px] leading-snug text-[#68737b]">
+                        {feat.description}
+                      </small>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── 3. Mission & Vision Band (#f0f6f3) ─── */}
-      <section className="bg-[#f0f6f3] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-            {/* Mission Card */}
-            <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
-              <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
-                <span className="h-0.5 w-[17px] rounded-lg bg-[#efa153]" />
-                <span>{t("mission.eyebrow")}</span>
-              </div>
-              <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
-                {t("mission.title")}
-              </h3>
-              <p className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#607476]">
-                {t("mission.description")}
-              </p>
-            </div>
+      {/* ─── 3. Mission & Vision Band ─── */}
+      <section className="border-y border-[#eceff1] bg-[#fafbfc] py-14 sm:py-20">
+        <div className="wrap grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+          {/* Mission Card */}
+          <div className="rounded-[22px] border border-[#e3e6e8] bg-white p-7 shadow-[0_8px_24px_rgba(38,50,59,0.04)] sm:p-10">
+            <div className="label">{t("mission.eyebrow")}</div>
+            <h3
+              style={{ fontSize: "clamp(24px, 2.5vw, 30px)", lineHeight: 1.2, letterSpacing: "-0.03em" }}
+              className="font-bold text-[#27323b]"
+            >
+              {t("mission.title")}
+            </h3>
+            <p className="mt-4 text-[16px] leading-[1.7] text-[#68737b]">
+              {t("mission.description")}
+            </p>
+          </div>
 
-            {/* Vision Card */}
-            <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-10">
-              <div className="mb-3 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#075c61]">
-                <span className="h-0.5 w-[17px] rounded-lg bg-[#075c61]" />
-                <span>{t("vision.eyebrow")}</span>
-              </div>
-              <h3 className="font-heading text-2xl sm:text-[32px] font-extrabold tracking-[-0.04em] text-[#123739]">
-                {t("vision.title")}
-              </h3>
-              <p className="mt-4 text-base sm:text-[17px] leading-[1.7] text-[#607476]">
-                {t("vision.description")}
-              </p>
-            </div>
+          {/* Vision Card */}
+          <div className="rounded-[22px] border border-[#e3e6e8] bg-white p-7 shadow-[0_8px_24px_rgba(38,50,59,0.04)] sm:p-10">
+            <div className="label">{t("vision.eyebrow")}</div>
+            <h3
+              style={{ fontSize: "clamp(24px, 2.5vw, 30px)", lineHeight: 1.2, letterSpacing: "-0.03em" }}
+              className="font-bold text-[#27323b]"
+            >
+              {t("vision.title")}
+            </h3>
+            <p className="mt-4 text-[16px] leading-[1.7] text-[#68737b]">
+              {t("vision.description")}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* ─── 4. Pre-Footer Teal CTA Banner ─── */}
-      <section className="py-14 sm:py-16 pb-4">
-        <div className="mx-auto w-full max-w-[1392px] px-[18px] sm:px-[30px] lg:px-12">
-          <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[28px] bg-[#d54c36] px-6 py-9 text-white sm:px-12 sm:py-12 lg:flex-row lg:items-center">
-            <div className="relative z-10">
-              <h2 className="font-heading max-w-[650px] text-[clamp(28px,3vw,46px)] font-extrabold leading-[1.15] tracking-[-0.05em]">
-                {ctaT("title")}
-              </h2>
-              <p className="mt-3 text-base text-[#c9e3df]">
-                {ctaT("description")}
-              </p>
-            </div>
-
-            <Link
-              href="/trips"
-              className="relative z-10 inline-flex min-h-[52px] shrink-0 items-center gap-3 rounded-full bg-white px-[25px] py-[14px] text-[15px] font-bold text-[#27323b] transition-all hover:bg-[#fff4f0] hover:-translate-y-px"
-            >
-              <span>{ctaT("button")}</span>
-              <span className="text-xl leading-none" aria-hidden="true">→</span>
-            </Link>
-
-            {/* Sailboat Sketch SVG */}
-            <svg
-              className="pointer-events-none absolute -bottom-7 right-0 lg:right-[225px] w-[240px] text-[#a6d8d1] opacity-20"
-              viewBox="0 0 240 160"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M5 110c19-22 38 22 57 0s38 22 57 0 38 22 57 0 38 22 57 0M8 139c19-22 38 22 57 0s38 22 57 0 38 22 57 0M69 92h106l-15 16H85L69 92zM116 17v73m0-73L76 83h40m6-57 40 57h-40" />
-            </svg>
+      {/* ─── 4. CTA Banner ─── */}
+      <section className="cta-section">
+        <div className="wrap cta-panel">
+          <div>
+            <div className="label">{t("hero.subtitle")}</div>
+            <h2>{ctaT("title")}</h2>
+            <p>{ctaT("description")}</p>
           </div>
+          <Link
+            href="/trips"
+            style={{ color: "#ffffff" }}
+            className="button"
+          >
+            {ctaT("button")}
+          </Link>
         </div>
       </section>
     </div>

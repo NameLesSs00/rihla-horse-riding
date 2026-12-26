@@ -19,8 +19,8 @@ export function AuthCard({
       <div className="relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between p-12 xl:p-16 text-white min-h-screen">
         {/* Real Hero Image */}
         <Image
-          src="/Hero/orangebay.webp"
-          alt="Zabargad Red Sea Experience"
+          src="/rihla/hero-v3-sea.webp"
+          alt="Rihla Horse Riding"
           fill
           priority
           sizes="55vw"
@@ -28,7 +28,7 @@ export function AuthCard({
         />
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#063438]/95 via-[#063e42]/65 to-[#063e42]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#26323b]/95 via-[#26323b]/65 to-[#26323b]/40" />
 
         {/* Top: Logo & Badge */}
         <div className="relative z-10 flex items-center justify-between">
@@ -38,7 +38,7 @@ export function AuthCard({
           >
             <Image
               src="/Logo.png"
-              alt="Zabargad Tours"
+              alt="Rihla Horse Riding"
               width={817}
               height={909}
               priority
@@ -87,18 +87,18 @@ export function AuthCard({
       </div>
 
       {/* ─── Right Side: Auth Form Card ─── */}
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#fdfcf9] p-6 sm:p-10 lg:p-12">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#fafbfc] p-6 sm:p-10 lg:p-12">
         <div className="w-full max-w-[440px]">
           
           {/* Mobile Logo (only shown on small screens when left banner is hidden) */}
           <div className="mb-8 flex items-center justify-center lg:hidden">
             <Link
               href="/"
-              className="inline-flex items-center justify-center rounded-2xl border border-[#e1e9e5] bg-white p-2 shadow-sm"
+              className="inline-flex items-center justify-center rounded-2xl border border-[#e3e6e8] bg-white p-2 shadow-sm"
             >
               <Image
                 src="/Logo.png"
-                alt="Zabargad Tours"
+                alt="Rihla Horse Riding"
                 width={817}
                 height={909}
                 priority
@@ -109,13 +109,13 @@ export function AuthCard({
           </div>
 
           {/* White Elevated Form Card */}
-          <div className="rounded-[22px] border border-[#dfe9e6] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(6,62,66,0.06)]">
+          <div className="rounded-[22px] border border-[#e3e6e8] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(38,50,59,0.06)]">
             <div className="mb-7">
-              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#f0f6f3] px-3 py-1 text-xs font-bold text-[#075c61] border border-[#dfe9e6]">
-                <Sparkles size={12} className="text-[#efa153]" />
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#fff4f0] px-3 py-1 text-xs font-bold text-[#d54c36] border border-[#e3e6e8]">
+                <Sparkles size={12} className="text-[#d54c36]" />
                 <span>{eyebrow}</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#123739]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#27323b]">
                 {title}
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-[#607476] leading-relaxed">

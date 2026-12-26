@@ -32,7 +32,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           {/* Destination Pill */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-[#f0f6f3] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e3e6e8] bg-[#fff4f0] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
             <MapPin size={13} className="text-[var(--color-ocean)]" />
             <span>{destinationName}, {t("country")}</span>
           </div>
@@ -59,16 +59,16 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           aria-label={mounted && isSaved ? t("removeSaved") : t("save")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm ${
             mounted && isSaved
-              ? "border-[#dfe9e6] bg-[#f0f6f3] text-[var(--color-ocean)]"
-              : "border-[#dfe9e6] bg-white text-[var(--color-muted)] hover:border-[var(--color-ocean)] hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]"
+              ? "border-[#f5c7bf] bg-[#fff4f0] text-[#d54c36]"
+              : "border-[#e3e6e8] bg-white text-[#68737b] hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36]"
           }`}
         >
           <Heart
             size={16}
             className={`transition-colors ${
               mounted && isSaved
-                ? "fill-[var(--color-ocean)] text-[var(--color-ocean)]"
-                : "fill-none text-[#8ba9a5] group-hover:text-[var(--color-ocean)]"
+                ? "fill-[#d54c36] text-[#d54c36]"
+                : "fill-none text-[#8c979f]"
             }`}
           />
           <span>{mounted && isSaved ? t("saved") : t("save")}</span>
@@ -81,7 +81,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       </h1>
 
       {/* Rating & Fast Info Line */}
-      <div className="flex flex-wrap items-center gap-4 border-b border-[#dfe9e6] pb-2 text-sm text-[var(--color-muted)]">
+      <div className="flex flex-wrap items-center gap-4 border-b border-[#e3e6e8] pb-2 text-sm text-[var(--color-muted)]">
         <div className="flex items-center gap-1.5">
           {totalReviews > 0 ? (
             <>
@@ -106,14 +106,14 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           )}
         </div>
 
-        <span className="text-[#b4d3ce]">•</span>
+        <span className="text-[#e3e6e8]">•</span>
 
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
           <Clock size={16} className="text-[var(--color-brand-orange)]" />
           <span>{formatTripDuration(trip.durationValue, trip.durationTypeName, locale)}</span>
         </div>
 
-        <span className="text-[#b4d3ce]">•</span>
+        <span className="text-[#e3e6e8]">•</span>
 
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-deep-ocean)]">
           <ShieldCheck size={16} className="text-emerald-600" />

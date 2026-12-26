@@ -15,8 +15,8 @@ export function TripHighlights({ highlights }: TripHighlightsProps) {
   if (!parsedHighlights.length) return null;
 
   return (
-    <section className="rounded-3xl border border-[#dfe9e6] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
-      <div className="mb-6 flex items-center gap-3 border-b border-[#dfe9e6] pb-4">
+    <section className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
+      <div className="mb-6 flex items-center gap-3 border-b border-[#e3e6e8] pb-4">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4e4] text-[#a86300]">
           <Sparkles size={18} />
         </div>
@@ -29,7 +29,7 @@ export function TripHighlights({ highlights }: TripHighlightsProps) {
         {parsedHighlights.map((highlight, index) => (
           <div
             key={index}
-            className="flex items-start gap-3 rounded-2xl border border-[#dfe9e6] bg-[#f7fbfd] p-4 transition-all hover:bg-[#f0f6f3]"
+            className="flex items-start gap-3 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4 transition-all hover:bg-[#fff4f0]"
           >
             <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-ocean)] text-white shadow-sm">
               <Check size={13} strokeWidth={3} />

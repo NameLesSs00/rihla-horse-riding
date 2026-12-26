@@ -1,34 +1,40 @@
 "use client";
 
 import { useState } from "react";
-import { motion, type Variants, useReducedMotion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { BookOpen } from "lucide-react";
 
 import { useGetBlogsQuery } from "@/src/features/blogs/api/get-blogs";
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  MOTION_VIEWPORT,
+} from "@/src/shared/motion/motion-config";
 import { BlogCard } from "./blog-card";
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   show: (column: number) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: MOTION_DURATION.base,
       delay: column * 0.05,
-      ease: "easeOut",
+      ease: MOTION_EASE,
     },
   }),
 };
 
 function BlogCardSkeleton() {
   return (
-    <div className="flex flex-col overflow-hidden rounded-[24px] bg-white border border-gray-100 shadow-sm animate-pulse">
-      <div className="aspect-[16/10] w-full bg-gray-200" />
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="mb-3 h-4 w-28 rounded-md bg-gray-200" />
-        <div className="mb-3 h-5 w-4/5 rounded-md bg-gray-200" />
-        <div className="mb-4 h-4 w-full rounded-md bg-gray-100" />
-        <div className="mt-auto h-4 w-24 rounded-md bg-gray-200" />
+    <div className="flex flex-col overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white animate-pulse">
+      <div className="aspect-[16/10] w-full bg-[#eef0f2]" />
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 h-3.5 w-24 rounded bg-[#eef0f2]" />
+        <div className="mb-3 h-5 w-4/5 rounded bg-[#eef0f2]" />
+        <div className="mb-4 h-4 w-full rounded bg-[#eef0f2]" />
+        <div className="mt-auto h-4 w-24 rounded bg-[#eef0f2]" />
       </div>
     </div>
   );
@@ -38,7 +44,6 @@ const INITIAL_PAGE_SIZE = 6;
 
 export function BlogsGrid() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE_SIZE);
-  const shouldReduceMotion = useReducedMotion();
   const { data: blogs, isLoading, error } = useGetBlogsQuery({ pageSize: 50 });
   const t = useTranslations("BlogsPage.grid");
 
@@ -60,25 +65,41 @@ export function BlogsGrid() {
                 key={blog.id}
                 custom={idx % 3}
                 variants={cardVariants}
-                initial={shouldReduceMotion ? false : "hidden"}
-                whileInView={shouldReduceMotion ? undefined : "show"}
-                viewport={{ once: true, margin: "-40px" }}
+                initial="hidden"
+                whileInView="show"
+                viewport={MOTION_VIEWPORT}
               >
                 <BlogCard blog={blog} />
               </motion.div>
             ))}
       </div>
 
-      {/* Empty State */}
+      {/* Error State */}
       {!isLoading && error && (
-        <div role="alert" className="py-20 text-center text-base sm:text-lg text-slate-500">
-          {t("error")}
+        <div
+          role="alert"
+          className="rounded-[22px] border border-[#f5c7bf] bg-[#fff4f0] px-6 py-14 text-center"
+        >
+          <p className="text-base font-bold text-[#b73d2b]">{t("error")}</p>
         </div>
       )}
 
+      {/* Empty State */}
       {!isLoading && !error && (!blogs || blogs.length === 0) && (
-        <div className="py-20 text-center text-base sm:text-lg text-slate-500">
-          {t("empty")}
+        <div className="rounded-[22px] border border-[#e3e6e8] bg-white px-6 py-16 text-center shadow-[0_10px_28px_rgba(38,50,59,0.04)]">
+          <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+            <BookOpen size={24} strokeWidth={2} />
+          </span>
+          <h2
+            style={{ fontSize: "22px", lineHeight: 1.25 }}
+            className="font-bold text-[#27323b]"
+          >
+            {t("empty")}
+          </h2>
+          <p className="mx-auto mt-2 max-w-[420px] text-[15px] text-[#68737b]">
+            We&apos;re working on new riding guides and Hurghada travel stories.
+            Check back soon.
+          </p>
         </div>
       )}
 
@@ -88,7 +109,7 @@ export function BlogsGrid() {
           <button
             type="button"
             onClick={handleLoadMore}
-            className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-8 py-3.5 text-sm font-bold text-[#1E232A] shadow-sm transition-all hover:border-[#F36F21] hover:text-[#F36F21] hover:shadow-md active:scale-95 cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl border border-[#e3e6e8] bg-white px-8 py-3.5 text-sm font-bold text-[#27323b] shadow-xs transition-all hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36] active:scale-95 cursor-pointer"
           >
             {t("viewMore")}
           </button>

@@ -237,13 +237,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
             <Image
               src="/logo-emblem.png"
-              alt="Zabargad Tours"
+              alt="Rihla Horse Riding"
               width={38}
               height={38}
               unoptimized
               className="size-[38px] object-contain"
             />
-            <span className="font-heading text-base font-extrabold tracking-tight text-[#123739]">Zabargad</span>
+            <span className="font-heading text-base font-extrabold tracking-tight text-[#27323b]">Rihla</span>
           </Link>
           <button
             aria-label={isMobileOpen ? "Close admin menu" : "Open admin menu"}
@@ -297,13 +297,13 @@ function AdminSidebar({
         <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
           <Image
             src="/logo-emblem.png"
-            alt="Zabargad Tours"
+            alt="Rihla Horse Riding"
             width={44}
             height={44}
             unoptimized
             className="size-[44px] object-contain"
           />
-          <span className="font-heading text-lg font-extrabold tracking-tight text-[#123739]">Zabargad</span>
+          <span className="font-heading text-lg font-extrabold tracking-tight text-[#27323b]">Rihla</span>
         </Link>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-ocean)]">Admin panel</p>
         <p className="mt-2 text-sm text-[var(--color-deep-ocean)]">

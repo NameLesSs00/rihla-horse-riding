@@ -30,15 +30,21 @@ export async function fetchBlogs(
     next: { revalidate: 60 },
   });
 
+  if (response.status === 404) {
+    return [];
+  }
+
   if (!response.ok) throw new Error("Failed to fetch blogs");
 
   const json: BlogsResponse = await response.json();
-  if (!json.success) throw new Error(json.message || "Failed to load blogs");
+  if (!json.success) return [];
 
-  return json.data.map((blog) => ({
+  const rows = Array.isArray(json.data) ? json.data : [];
+
+  return rows.map((blog) => ({
     ...blog,
     imageUrl: getBlogImageUrl(blog.imageUrl),
-    blogSections: blog.blogSections.map((section) => ({
+    blogSections: (blog.blogSections ?? []).map((section) => ({
       ...section,
       imageUrl: getBlogImageUrl(section.imageUrl),
     })),
@@ -51,6 +57,7 @@ export function useGetBlogsQuery(options: UseGetBlogsQueryOptions = {}) {
   return useQuery({
     queryKey: ["blogs", locale, options.pageSize, options.pageNumber],
     queryFn: () => fetchBlogs(options, locale),
+    retry: 1,
     staleTime: 1000 * 60 * 5,
   });
 }

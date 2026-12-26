@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-import { RevealOnView } from "@/src/components/reveal-on-view";
+import { Reveal } from "@/src/shared/motion/reveal";
 import { useTripsQuery } from "@/src/features/tours/api/get-trips";
 import { TripsBreadcrumb } from "./trips-breadcrumb";
 import { TripsGrid } from "./trips-grid";
@@ -148,9 +148,9 @@ export function TripsPage() {
       <TripsHero />
 
       <main className="mx-auto w-full max-w-[1680px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-        <RevealOnView>
+        <Reveal>
           <TripsBreadcrumb />
-        </RevealOnView>
+        </Reveal>
 
         <div className="flex flex-col items-start gap-8 lg:flex-row lg:gap-8 xl:gap-10">
           {/* Desktop Sidebar (Sticky) */}
@@ -215,14 +215,14 @@ export function TripsPage() {
 
           {/* Main Grid Content */}
           <div className="w-full lg:flex-1">
-            <RevealOnView direction="right" delay={0.04}>
+            <Reveal direction="right" delay={0.04}>
               <TripsToolbar
                 totalCount={trips?.length || 0}
                 searchItem={searchInput}
                 setSearchItem={setSearchInput}
                 onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
               />
-            </RevealOnView>
+            </Reveal>
             <TripsGrid
               trips={paginatedTrips}
               isLoading={isLoading}
@@ -232,7 +232,7 @@ export function TripsPage() {
             
             {/* Pagination */}
             {!isLoading && !error && trips.length > 0 && totalPages > 1 && (
-              <RevealOnView delay={0.06}>
+              <Reveal delay={0.06}>
                 <div className="mt-12 flex items-center justify-center gap-2 pt-6">
                   <button
                     onClick={() => {
@@ -279,7 +279,7 @@ export function TripsPage() {
                     <ChevronRight size={18} />
                   </button>
                 </div>
-              </RevealOnView>
+              </Reveal>
             )}
           </div>
         </div>

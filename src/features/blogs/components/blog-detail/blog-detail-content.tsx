@@ -81,14 +81,14 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
           <section
             key={section.id}
             id={`section-${section.id}`}
-            className="scroll-mt-28 border-t border-[#dfe9e6] pt-8"
+            className="scroll-mt-28 border-t border-[#e3e6e8] pt-8"
           >
             <h2 className="mb-4 text-xl sm:text-2xl font-black tracking-tight text-[var(--color-deep-ocean)] leading-snug">
               {section.title}
             </h2>
 
             {section.imageUrl && (
-              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#dfe9e6] bg-[#f0f6f3] shadow-sm">
+              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#fff4f0] shadow-sm">
                 <Image
                   src={section.imageUrl}
                   alt={section.title}
@@ -109,7 +109,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
       </div>
 
       {/* Social Share & Navigation Row */}
-      <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#dfe9e6] pt-8 sm:flex-row sm:items-center">
+      <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#e3e6e8] pt-8 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
           <span className="mr-1 text-xs sm:text-sm font-semibold text-[var(--color-muted)]">
             {t("share.title")}:
@@ -128,7 +128,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
           {/* Copy Link */}
           <button
             onClick={handleCopy}
-            className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#dfe9e6] bg-white px-3 text-xs font-semibold text-[var(--color-deep-ocean)] shadow-xs transition-colors hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)]"
+            className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#e3e6e8] bg-white px-3 text-xs font-semibold text-[var(--color-deep-ocean)] shadow-xs transition-colors hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)]"
             aria-label={t("share.copyLink")}
           >
             {copied ? (

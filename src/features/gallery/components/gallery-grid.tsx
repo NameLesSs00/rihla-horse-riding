@@ -1,28 +1,32 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, type Variants, useReducedMotion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { GalleryCard } from "@/src/features/gallery/components/gallery-card";
 import { GalleryLightbox } from "@/src/features/gallery/components/gallery-lightbox";
 import type { GalleryImage } from "@/src/features/gallery/types/gallery";
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  MOTION_VIEWPORT,
+} from "@/src/shared/motion/motion-config";
 
 interface GalleryGridProps {
   images: GalleryImage[];
 }
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.96, y: 12 },
+  hidden: { opacity: 0, y: 14 },
   show: (column: number) => ({
     opacity: 1,
-    scale: 1,
     y: 0,
     transition: {
-      duration: 0.4,
+      duration: MOTION_DURATION.base,
       delay: column * 0.05,
-      ease: "easeOut",
+      ease: MOTION_EASE,
     },
   }),
 };
@@ -34,7 +38,6 @@ export function GalleryGrid({ images }: GalleryGridProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const observerRef = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
 
   // Featured images sorted first, preserving order within each group
   const sortedImages = useMemo(() => {
@@ -110,9 +113,9 @@ export function GalleryGrid({ images }: GalleryGridProps) {
               key={image.id}
               custom={index % 3}
               variants={cardVariants}
-              initial={shouldReduceMotion ? false : "hidden"}
-              whileInView={shouldReduceMotion ? undefined : "show"}
-              viewport={{ once: true, margin: "-40px" }}
+              initial="hidden"
+              whileInView="show"
+              viewport={MOTION_VIEWPORT}
             >
               <GalleryCard image={image} onExpand={handleExpand} />
             </motion.div>
@@ -127,7 +130,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
             aria-label={t("loadingMore")}
             className="mt-12 flex items-center justify-center py-6 text-slate-400"
           >
-            <Loader2 className="size-6 animate-spin text-[#F36F21]" />
+            <Loader2 className="size-6 animate-spin text-[#d54c36]" />
           </div>
         )}
       </div>

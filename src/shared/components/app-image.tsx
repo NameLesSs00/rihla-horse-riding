@@ -33,8 +33,8 @@ export function LogoPlaceholder({
     fill ? "absolute inset-0" : "relative inline-flex",
     "flex items-center justify-center overflow-hidden select-none",
     isWhite
-      ? "bg-gradient-to-br from-[#063e42] via-[#075c61] to-[#063438]"
-      : "bg-gradient-to-br from-[#f6f2e9] via-[#fdfcf9] to-[#f0f6f3]",
+      ? "bg-gradient-to-br from-[#27323b] via-[#d54c36] to-[#26323b]"
+      : "bg-gradient-to-br from-[#fafbfc] via-[#ffffff] to-[#fff4f0]",
     className,
   ]
     .filter(Boolean)

@@ -150,7 +150,7 @@ export function AvailabilityDatePicker({
           type="button"
           onClick={prevMonth}
           disabled={isPrevDisabled}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#fff4f0] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
           aria-label={t("previousMonth")}
         >
           <ChevronLeft size={18} />
@@ -159,7 +159,7 @@ export function AvailabilityDatePicker({
         <button
           type="button"
           onClick={nextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#fff4f0] hover:text-[var(--color-ocean)]"
           aria-label={t("nextMonth")}
         >
           <ChevronRight size={18} />
@@ -193,10 +193,10 @@ export function AvailabilityDatePicker({
               disabled={disabled}
               onClick={() => onDateSelect(new Date(year, month, day))}
               className={`mx-auto flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-sm font-bold transition-all cursor-pointer
-                ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#075c61]/30" : ""}
+                ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#d54c36]/30" : ""}
                 ${!selected && todayCell ? "border-2 border-[var(--color-ocean)] text-[var(--color-ocean)]" : ""}
-                ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#f0f6f3] hover:text-[var(--color-ocean)]" : ""}
-                ${disabled ? "cursor-not-allowed font-normal text-[#b4d3ce] line-through opacity-60" : ""}
+                ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#fff4f0] hover:text-[var(--color-ocean)]" : ""}
+                ${disabled ? "cursor-not-allowed font-normal text-[#e3e6e8] line-through opacity-60" : ""}
               `}
             >
               {day}
@@ -206,7 +206,7 @@ export function AvailabilityDatePicker({
       </div>
 
       {/* Legend & Availability note */}
-      <div className="mt-4 flex flex-col gap-2 border-t border-[#dfe9e6] pt-3 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-4 flex flex-col gap-2 border-t border-[#e3e6e8] pt-3 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-ocean)]">
           <CalendarCheck size={14} className="shrink-0 text-[var(--color-ocean)]" />
           <span className="truncate">{availabilityText}</span>
@@ -218,7 +218,7 @@ export function AvailabilityDatePicker({
             <span>{t("selected")}</span>
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#b4d3ce] line-through" />
+            <span className="h-2 w-2 rounded-full bg-[#e3e6e8] line-through" />
             <span className="text-[var(--color-muted)]">{t("unavailable")}</span>
           </span>
         </div>

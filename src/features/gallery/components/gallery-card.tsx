@@ -26,10 +26,10 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
         }
       }}
       onClick={() => onExpand(image)}
-      className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#dfe9e6] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#b4c6c0] hover:shadow-[0_14px_34px_rgba(6,62,66,0.12)]"
+      className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f0c7be] hover:shadow-[0_14px_34px_rgba(38,50,59,0.1)]"
     >
       {/* Image Canvas */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#c2d8d0]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f0f2f3]">
         <AppImage
           src={image.imageUrl}
           alt={t("imageAlt", {
@@ -37,21 +37,21 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
             id: image.id,
           })}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
 
-        {/* Deep Teal Gradient Scrim on Hover */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#063e42]/80 via-[#063e42]/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {/* Slate Gradient Scrim on Hover */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#27323b]/65 via-[#27323b]/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* Floating Expand Icon Top Right */}
-        <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex size-10 items-center justify-center rounded-full bg-[#fdfcf9] text-[#075c61] shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#075c61] group-hover:text-white">
+        <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex size-10 items-center justify-center rounded-full bg-white text-[#d54c36] shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#d54c36] group-hover:text-white">
           <Maximize2 size={17} strokeWidth={2.2} />
         </div>
 
         {/* Minimal Enlarge Pill Bottom Left */}
         <div className="absolute bottom-4 left-4 hidden translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdfcf9]/95 px-3.5 py-1.5 text-xs font-bold text-[#075c61] shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#d54c36] shadow-sm">
             <span>{t("viewFullPhoto")} ↗</span>
           </span>
         </div>
