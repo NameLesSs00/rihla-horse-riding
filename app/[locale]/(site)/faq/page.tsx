@@ -16,11 +16,11 @@ export async function generateMetadata({
   return createPageMetadata({
     title: "Frequently Asked Questions",
     description:
-      "Answers to common questions about horse riding in Hurghada, riding levels, what to wear, hotel pickup, and booking with Rihla Horse Riding.",
+      "Answers to common questions about horse riding in Hurghada, riding levels, what to wear, hotel pickup, and booking with Soul Horses Hurghada.",
     path: "/faq",
     locale,
     image: "/rihla/hero-v3-sea.webp",
-    imageAlt: "Frequently asked questions about Rihla Horse Riding in Hurghada",
+    imageAlt: "Frequently asked questions about Soul Horses Hurghada in Hurghada",
   });
 }
 

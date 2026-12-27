@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     template: `%s | ${DEFAULT_BRAND_NAME}`,
   },
   description:
-    "Explore horseback riding along the Red Sea and across the Egyptian desert with Rihla Horse Riding.",
+    "Explore horseback riding along the Red Sea and across the Egyptian desert with Soul Horses Hurghada.",
   keywords: DEFAULT_SEO_KEYWORDS,
   authors: [{ name: DEFAULT_BRAND_NAME }],
   creator: DEFAULT_BRAND_NAME,
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: `${DEFAULT_BRAND_NAME} | Horseback Experiences in Hurghada`,
     description:
-      "Explore horseback riding along the Red Sea and across the Egyptian desert with Rihla Horse Riding.",
+      "Explore horseback riding along the Red Sea and across the Egyptian desert with Soul Horses Hurghada.",
     images: [
       {
         url: defaultOgImage,
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${DEFAULT_BRAND_NAME} | Horseback Experiences in Hurghada`,
     description:
-      "Explore horseback riding along the Red Sea and across the Egyptian desert with Rihla Horse Riding.",
+      "Explore horseback riding along the Red Sea and across the Egyptian desert with Soul Horses Hurghada.",
     images: [defaultOgImage],
   },
   robots: {

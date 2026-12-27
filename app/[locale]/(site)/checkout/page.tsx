@@ -87,7 +87,7 @@ function CheckoutContent() {
         {/* Title Header */}
         <Reveal className="mb-8 flex flex-col gap-1.5">
           <span className="text-xs font-bold uppercase tracking-wider text-[#3898b8]">
-            Rihla Horse Riding
+            Soul Horses Hurghada
           </span>
           <h1 className="text-2xl font-extrabold text-[#27323b] sm:text-3xl lg:text-4xl">
             Complete Your Booking

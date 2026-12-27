@@ -36,7 +36,7 @@ export function ContactForm() {
       return;
     }
 
-    const composedMessage = `Hello Rihla Horse Riding!\nName: ${form.name.trim()}\nWhatsApp: ${form.whatsapp.trim()}\nMessage: ${form.message.trim()}`;
+    const composedMessage = `Hello Soul Horses Hurghada!\nName: ${form.name.trim()}\nWhatsApp: ${form.whatsapp.trim()}\nMessage: ${form.message.trim()}`;
     const whatsappHref =
       getWhatsAppUrl(whatsappNumber || "201215178863", composedMessage) ||
       `https://wa.me/201215178863?text=${encodeURIComponent(composedMessage)}`;

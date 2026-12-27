@@ -6,7 +6,7 @@
     "backToHome": "Back to Home"
   },
   "Header": {
-    "logoHome": "Rihla Horse Riding home",
+    "logoHome": "Soul Horses Hurghada home",
     "openCart": "Open cart",
     "openSavedTrips": "Saved trips",
     "openMenu": "Open menu",
@@ -258,7 +258,7 @@
   "TripsPage": {
     "metadata": {
       "title": "Our Rides & Excursions in Hurghada",
-      "description": "Browse all Rihla Horse Riding sea rides, desert trails, and Hurghada excursions. Filter by destination, experience type, or price."
+      "description": "Browse all Soul Horses Hurghada sea rides, desert trails, and Hurghada excursions. Filter by destination, experience type, or price."
     },
     "hero": {
       "subtitle": "Explore the available trip collection from the live booking system, with current pricing and trip details.",
@@ -352,7 +352,7 @@
     "single": {
       "metadata": {
         "fallbackTitle": "Hurghada Excursion",
-        "fallbackDescription": "Explore horseback experiences in Hurghada with Rihla Horse Riding.",
+        "fallbackDescription": "Explore horseback experiences in Hurghada with Soul Horses Hurghada.",
         "notFoundTitle": "Trip Not Found",
         "notFoundDescription": "This tour could not be found."
       },
@@ -462,7 +462,7 @@
   "GalleryPage": {
     "metadata": {
       "title": "Photo Gallery — Sea & Desert Rides",
-      "description": "Explore real moments from Rihla Horse Riding in Hurghada — turquoise Red Sea shallows, golden desert trails, and Arabian horses."
+      "description": "Explore real moments from Soul Horses Hurghada in Hurghada — turquoise Red Sea shallows, golden desert trails, and Arabian horses."
     },
     "hero": {
       "title": "Beautiful Moments in Hurghada",
@@ -503,7 +503,7 @@
       "description": "Read practical tips, packing guides, and travel stories for horseback riding along the Red Sea coast and across the Egyptian desert."
     },
     "hero": {
-      "eyebrow": "The Rihla riding journal",
+      "eyebrow": "The Soul Horses riding journal",
       "subtitle": "Riding tips, Hurghada guides, and ideas for a memorable horseback adventure.",
       "title": "Horse Riding Stories & Guides",
       "imageAlt": "Horse riding stories from Hurghada"
@@ -533,10 +533,10 @@
   "AboutPage": {
     "metadata": {
       "title": "About Us — Our Story & Horses",
-      "description": "Meet the local team behind Rihla Horse Riding in Hurghada. Learn about our care for Arabian horses, rider safety, and Red Sea & desert trails."
+      "description": "Meet the local team behind Soul Horses Hurghada in Hurghada. Learn about our care for Arabian horses, rider safety, and Red Sea & desert trails."
     },
     "hero": {
-      "subtitle": "Our Story · Rihla Horse Riding",
+      "subtitle": "Our Story · Soul Horses Hurghada",
       "title": "Discover Hurghada on horseback.",
       "description": "Experience the Red Sea coast and golden desert trails with a local horseback riding team.",
       "imageAlt": "Horseback experience in Hurghada"
@@ -585,7 +585,7 @@
     "vision": {
       "eyebrow": "Direction",
       "title": "Our Vision",
-      "description": "To make Rihla a trusted local horseback riding partner for unforgettable sea and desert journeys."
+      "description": "To make Soul Horses Hurghada a trusted local horseback riding partner for unforgettable sea and desert journeys."
     },
     "offers": {
       "title": "What we offer",
@@ -608,7 +608,7 @@
   "ContactPage": {
     "metadata": {
       "title": "Contact Us — Plan Your Ride",
-      "description": "Reach Rihla Horse Riding on WhatsApp, phone, or email to arrange a sea or desert horseback ride, private tour, or hotel pickup in Hurghada."
+      "description": "Reach Soul Horses Hurghada on WhatsApp, phone, or email to arrange a sea or desert horseback ride, private tour, or hotel pickup in Hurghada."
     },
     "hero": {
       "subtitle": "Get in Touch",

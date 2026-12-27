@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "zabargeee.runasp.net",
+        hostname: "rihla.premiumasp.net",
         pathname: "/**",
       },
       {

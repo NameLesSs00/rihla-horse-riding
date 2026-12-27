@@ -15,7 +15,7 @@ export async function generateMetadata({
   return createPageMetadata({
     title: "Horse Riding Destinations & Routes in Hurghada",
     description:
-      "Explore Red Sea coastal routes, desert mountain trails, and scenic riding destinations around Hurghada with Rihla Horse Riding.",
+      "Explore Red Sea coastal routes, desert mountain trails, and scenic riding destinations around Hurghada with Soul Horses Hurghada.",
     path: "/experiences",
     locale,
     image: "/rihla/destinations-hero.jpg",

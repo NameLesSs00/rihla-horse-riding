@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Heart, ShoppingCart } from "lucide-react";
 
@@ -93,12 +94,18 @@ export function RihlaHeader() {
         transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
       >
         <nav className="wrap nav" aria-label="Main navigation">
-          <Link className="logo" href="/" aria-label="Rihla Horse Riding home">
-            <span className="logo-mark" aria-hidden="true">
-              R
-            </span>
+          <Link className="logo" href="/" aria-label="Soul Horses Hurghada home">
+            <Image
+              src="/brand/soul-horses-mark.png"
+              alt="Soul Horses Hurghada"
+              width={64}
+              height={64}
+              className="h-14 w-14 shrink-0 object-contain"
+              priority
+              unoptimized
+            />
             <span className="brand">
-              rihla.<small>Horse riding Hurghada</small>
+              Soul Horses<small>Hurghada</small>
             </span>
           </Link>
 
@@ -198,14 +205,19 @@ export function RihlaHeader() {
                 <Link
                   className="logo"
                   href="/"
-                  aria-label="Rihla Horse Riding home"
+                  aria-label="Soul Horses Hurghada home"
                   onClick={closeMenu}
                 >
-                  <span className="logo-mark" aria-hidden="true">
-                    R
-                  </span>
+                  <Image
+                    src="/brand/soul-horses-mark.png"
+                    alt="Soul Horses Hurghada"
+                    width={52}
+                    height={52}
+                    className="h-12 w-12 shrink-0 object-contain"
+                    unoptimized
+                  />
                   <span className="brand">
-                    rihla.<small>Horse riding Hurghada</small>
+                    Soul Horses<small>Hurghada</small>
                   </span>
                 </Link>
                 <button
@@ -282,12 +294,17 @@ export function RihlaFooter() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.08 }}
         >
           <div className="footer-brand">
-            <Link className="logo" href="/" aria-label="Rihla Horse Riding home">
-              <span className="logo-mark" aria-hidden="true">
-                R
-              </span>
+            <Link className="logo" href="/" aria-label="Soul Horses Hurghada home">
+              <Image
+                src="/brand/soul-horses-mark.png"
+                alt="Soul Horses Hurghada"
+                width={72}
+                height={72}
+                className="h-16 w-16 shrink-0 object-contain"
+                unoptimized
+              />
               <span className="brand">
-                rihla.<small>Horse riding Hurghada</small>
+                Soul Horses<small>Hurghada</small>
               </span>
             </Link>
             <p>
@@ -323,7 +340,7 @@ export function RihlaFooter() {
         </motion.div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Rihla Horse Riding.</span>
+          <span>© {new Date().getFullYear()} Soul Horses Hurghada.</span>
           <span>Horseback experiences in Hurghada</span>
         </div>
       </div>

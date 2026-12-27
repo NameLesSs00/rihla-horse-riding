@@ -26,7 +26,7 @@ export default function CheckoutSuccessPage() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("CheckoutSuccessPage");
   const { lastBooking } = useCartStore();
-  const brandName = "Rihla Horse Riding";
+  const brandName = "Soul Horses Hurghada";
   const whatsappNumber = "";
 
   const handleWhatsAppClick = () => {

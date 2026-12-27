@@ -14,13 +14,13 @@ export async function generateMetadata({
   return createPageMetadata({
     title: "Red Sea & Desert Horseback Riding in Hurghada",
     description:
-      "Ride Arabian horses along the turquoise Red Sea shore or across Hurghada's golden desert trails with Rihla Horse Riding. Sea rides, sunset rides, and private experiences.",
+      "Ride Arabian horses along the turquoise Red Sea shore or across Hurghada's golden desert trails with Soul Horses Hurghada. Sea rides, sunset rides, and private experiences.",
     path: "/",
     locale,
     image: "/rihla/hero-v3-sea.webp",
     imageAlt: "Riders on Arabian horses in the Red Sea at Hurghada",
     keywords: [
-      "Rihla Horse Riding",
+      "Soul Horses Hurghada",
       "horse riding Hurghada",
       "Red Sea horse riding",
       "desert horse riding Hurghada",

@@ -35,6 +35,8 @@ import type {
   HeroImageTranslations,
 } from "@/src/features/admin/hero-images/types";
 
+const MAX_HERO_IMAGES = 3;
+
 function getErrorText(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
 }
@@ -59,6 +61,7 @@ export function AdminHeroImagesPage() {
       first.displayOrder - second.displayOrder ||
       first.createdAt.localeCompare(second.createdAt),
   );
+  const hasReachedLimit = images.length >= MAX_HERO_IMAGES;
   const queryError = heroImagesQuery.error
     ? getErrorText(heroImagesQuery.error, "Unable to load hero images.")
     : "";
@@ -110,8 +113,14 @@ export function AdminHeroImagesPage() {
         </div>
 
         <button
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-ocean)] px-4 text-sm font-bold text-white transition hover:bg-[var(--color-deep-ocean)] sm:w-fit"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-ocean)] px-4 text-sm font-bold text-white transition hover:bg-[var(--color-deep-ocean)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-fit"
+          disabled={hasReachedLimit}
           onClick={() => setIsAddingImage(true)}
+          title={
+            hasReachedLimit
+              ? `Maximum of ${MAX_HERO_IMAGES} hero images allowed`
+              : "Add hero image"
+          }
           type="button"
         >
           <Plus size={18} />
@@ -119,8 +128,21 @@ export function AdminHeroImagesPage() {
         </button>
       </div>
 
+      {hasReachedLimit ? (
+        <div
+          className="rounded-lg border border-[#bde3f2] bg-[#eef8fc] px-4 py-3 text-sm font-medium text-[#247a9a]"
+          role="status"
+        >
+          Maximum of {MAX_HERO_IMAGES} hero images reached so the homepage hero
+          stays clean. Edit or delete an existing image to replace one.
+        </div>
+      ) : null}
+
       <section className="grid gap-4 sm:grid-cols-2">
-        <SummaryCard label="Total hero images" value={images.length} />
+        <SummaryCard
+          label="Total hero images"
+          value={`${images.length} / ${MAX_HERO_IMAGES}`}
+        />
         <SummaryCard
           label="Available language variants"
           value={adminContentLanguages.length}
@@ -215,7 +237,13 @@ export function AdminHeroImagesPage() {
   );
 }
 
-function SummaryCard({ label, value }: { label: string; value: number }) {
+function SummaryCard({
+  label,
+  value,
+}: {
+  label: string;
+  value: number | string;
+}) {
   return (
     <div className="rounded-lg border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
       <p className="text-sm font-semibold text-[var(--color-muted)]">{label}</p>

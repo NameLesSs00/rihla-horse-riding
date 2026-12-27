@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/trips",
     locale,
     image: "/rihla/hero.webp",
-    imageAlt: "Group horseback ride in the Red Sea at sunset with Rihla Horse Riding",
+    imageAlt: "Group horseback ride in the Red Sea at sunset with Soul Horses Hurghada",
   });
 }
 

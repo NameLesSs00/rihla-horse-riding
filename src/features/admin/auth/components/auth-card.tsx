@@ -2,29 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Compass, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
-function RihlaMark({ dark = false }: { dark?: boolean }) {
+function SoulHorsesMark({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-full bg-[#3898b8] font-heading text-xl font-extrabold text-white shadow-md -rotate-6"
-      >
-        R
-      </span>
+      <Image
+        src="/brand/soul-horses-mark.png"
+        alt="Soul Horses Hurghada"
+        width={68}
+        height={68}
+        className="h-[60px] w-[60px] shrink-0 object-contain"
+        priority
+        unoptimized
+      />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-heading text-2xl font-extrabold tracking-[-0.04em] ${
+          className={`font-heading text-2xl font-extrabold tracking-[-0.03em] ${
             dark ? "text-[#27323b]" : "text-white"
           }`}
         >
-          rihla.
+          Soul Horses
         </span>
         <span
-          className={`mt-1 text-[9px] font-bold uppercase tracking-[0.12em] ${
-            dark ? "text-[#68737b]" : "text-white/75"
+          className={`mt-1 text-[9px] font-bold uppercase tracking-[0.14em] ${
+            dark ? "text-[#68737b]" : "text-white/80"
           }`}
         >
-          Horse riding Hurghada
+          Hurghada
         </span>
       </span>
     </span>
@@ -44,11 +47,11 @@ export function AuthCard({
 }) {
   return (
     <section className="grid min-h-screen w-full bg-[#fafbfc] lg:grid-cols-[1.1fr_0.9fr]">
-      {/* Left Side: Visual Hero Image & Rihla Branding */}
+      {/* Left Side: Visual Hero Image & Soul Horses Branding */}
       <div className="relative hidden min-h-screen overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
         <Image
           src="/rihla/hero-v3-sea.webp"
-          alt="Rihla Horse Riding in Hurghada"
+          alt="Soul Horses Hurghada"
           fill
           priority
           sizes="55vw"
@@ -61,10 +64,10 @@ export function AuthCard({
           className="absolute inset-0 bg-gradient-to-t from-[#1f2933]/92 via-[#1f2933]/55 to-[#1f2933]/30"
         />
 
-        {/* Top Bar: Rihla Brand Mark */}
+        {/* Top Bar: Soul Horses Brand Mark */}
         <div className="relative z-10 flex items-center justify-between gap-4">
           <Link href="/" className="transition-opacity hover:opacity-90">
-            <RihlaMark />
+            <SoulHorsesMark />
           </Link>
         </div>
 
@@ -102,7 +105,7 @@ export function AuthCard({
           {/* Mobile Brand Mark */}
           <div className="mb-8 flex items-center justify-center lg:hidden">
             <Link href="/" className="transition-opacity hover:opacity-90">
-              <RihlaMark dark />
+              <SoulHorsesMark dark />
             </Link>
           </div>
 

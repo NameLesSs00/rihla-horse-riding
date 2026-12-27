@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: "/blogs",
     locale,
     image: "/rihla/hero-v3-desert.webp",
-    imageAlt: "Rihla Horse Riding journal and Hurghada riding guides",
+    imageAlt: "Soul Horses Hurghada journal and Hurghada riding guides",
   });
 }
 

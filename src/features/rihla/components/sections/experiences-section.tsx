@@ -2,17 +2,73 @@
 
 import Image from "next/image";
 
+import { Link } from "@/src/i18n/navigation";
+import { useTripTypesQuery } from "@/src/features/tours/api/get-trip-types";
+import type { TripType } from "@/src/features/tours/types/trip-type";
+import { getImageUrl } from "@/src/shared/config/api";
 import { RihlaReveal } from "@/src/features/rihla/components/rihla-reveal";
 
-interface ExperiencesSectionProps {
-  onOpenRideDetails: (index: number) => void;
-  onOpenBooking: (ride: string) => void;
+interface TripTypePresentation {
+  eyebrow: string;
+  headline: string;
+  description: string;
+  tags: string[];
+  badge: string;
+  fallbackImage: string;
+  fallbackAlt: string;
 }
 
-export function ExperiencesSection({
-  onOpenRideDetails,
-  onOpenBooking,
-}: ExperiencesSectionProps) {
+function getTripTypePresentation(tripType: TripType): TripTypePresentation {
+  const normalized = (tripType.name || "").trim().toLowerCase();
+
+  if (/\b(sea|beach|coast|water|ocean|red sea|mer|мор|mare|morz)\b/.test(normalized)) {
+    return {
+      eyebrow: "Hurghada · Red Sea",
+      headline: tripType.name,
+      description:
+        "Explore the beautiful coastline and experience the joy of riding through the shimmering shallows with your horse.",
+      tags: ["Beach & coastline", "Water experience", "Photo opportunities"],
+      badge: "Sea experience",
+      fallbackImage: "/rihla/sea.webp",
+      fallbackAlt:
+        "Two riders walking on horseback in the turquoise waters of Hurghada",
+    };
+  }
+
+  if (/\b(land|desert|trail|mountain|safari|terrestre|пустын|uscat|ląd)\b/.test(normalized)) {
+    return {
+      eyebrow: "Hurghada · Egyptian desert",
+      headline: tripType.name,
+      description:
+        "Follow the sandy trails, admire the mountain scenery and enjoy the freedom of riding across the Egyptian desert.",
+      tags: ["Desert trails", "Mountain views", "Outdoor adventure"],
+      badge: "Land experience",
+      fallbackImage: "/rihla/desert-v2.webp",
+      fallbackAlt:
+        "A rider on a brown Arabian horse exploring the desert outside Hurghada",
+    };
+  }
+
+  return {
+    eyebrow: "Hurghada · Soul Horses",
+    headline: tripType.name,
+    description:
+      "Discover guided horseback trips crafted around this experience category in Hurghada.",
+    tags: ["Guided ride", "All skill levels", "Small groups"],
+    badge: tripType.name,
+    fallbackImage: "/rihla/sea.webp",
+    fallbackAlt: tripType.name,
+  };
+}
+
+export function ExperiencesSection() {
+  const {
+    data: tripTypes = [],
+    isLoading,
+    error,
+    refetch,
+  } = useTripTypesQuery();
+
   return (
     <RihlaReveal>
       <section id="experiences" className="trips wrap">
@@ -30,89 +86,67 @@ export function ExperiencesSection({
         </div>
 
         <div className="cards">
-          <article className="ride-card">
-            <div className="ride-img">
-              <Image
-                src="/rihla/sea.webp"
-                alt="Two riders walking on horseback in the turquoise waters of Hurghada"
-                width={900}
-                height={600}
-                unoptimized
-              />
-              <span className="ride-img-label">Sea experience</span>
+          {isLoading ? (
+            <p className="demo-note">Loading experiences...</p>
+          ) : error ? (
+            <div className="demo-note">
+              <p>Experiences could not be loaded right now.</p>
+              <button
+                type="button"
+                className="link"
+                onClick={() => void refetch()}
+              >
+                Try again
+              </button>
             </div>
-            <div className="ride-card-content">
-              <div className="label">Hurghada · Red Sea</div>
-              <h3>Horse Riding in the Sea</h3>
-              <p>
-                Explore the beautiful coastline and experience the joy of riding
-                through the shimmering shallows with your horse.
-              </p>
-              <div className="ride-meta">
-                <span>Beach &amp; coastline</span>
-                <span>Water experience</span>
-                <span>Photo opportunities</span>
-              </div>
-              <div className="ride-bottom">
-                <button
-                  type="button"
-                  className="link"
-                  onClick={() => onOpenRideDetails(0)}
-                >
-                  View experience
-                </button>
-                <button
-                  type="button"
-                  className="button"
-                  onClick={() => onOpenBooking("Sea horseback ride")}
-                >
-                  Book this ride
-                </button>
-              </div>
-            </div>
-          </article>
+          ) : tripTypes.length === 0 ? (
+            <p className="demo-note">
+              No experience types are available right now. Please check back
+              soon.
+            </p>
+          ) : (
+            tripTypes.map((tripType) => {
+              const meta = getTripTypePresentation(tripType);
+              const imageSrc =
+                getImageUrl(tripType.imageUrl) || meta.fallbackImage;
 
-          <article className="ride-card">
-            <div className="ride-img">
-              <Image
-                src="/rihla/desert-v2.webp"
-                alt="A rider on a brown Arabian horse exploring the desert outside Hurghada"
-                width={900}
-                height={600}
-                unoptimized
-              />
-              <span className="ride-img-label">Land experience</span>
-            </div>
-            <div className="ride-card-content">
-              <div className="label">Hurghada · Egyptian desert</div>
-              <h3>Horse Riding in the Desert</h3>
-              <p>
-                Follow the sandy trails, admire the mountain scenery and enjoy
-                the freedom of riding across the Egyptian desert.
-              </p>
-              <div className="ride-meta">
-                <span>Desert trails</span>
-                <span>Mountain views</span>
-                <span>Outdoor adventure</span>
-              </div>
-              <div className="ride-bottom">
-                <button
-                  type="button"
-                  className="link"
-                  onClick={() => onOpenRideDetails(1)}
-                >
-                  View experience
-                </button>
-                <button
-                  type="button"
-                  className="button"
-                  onClick={() => onOpenBooking("Desert horseback ride")}
-                >
-                  Book this ride
-                </button>
-              </div>
-            </div>
-          </article>
+              return (
+                <article className="ride-card" key={tripType.id}>
+                  <div className="ride-img">
+                    <Image
+                      src={imageSrc}
+                      alt={meta.fallbackAlt}
+                      width={900}
+                      height={600}
+                      unoptimized
+                    />
+                    <span className="ride-img-label">{meta.badge}</span>
+                  </div>
+                  <div className="ride-card-content">
+                    <div className="label">{meta.eyebrow}</div>
+                    <h3>{meta.headline}</h3>
+                    <p>{meta.description}</p>
+                    <div className="ride-meta">
+                      {meta.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <div className="ride-bottom">
+                      <span className="text-[13px] font-medium text-[#66737c]">
+                        Browse available rides
+                      </span>
+                      <Link
+                        href={`/trips?typeId=${tripType.id}`}
+                        className="button"
+                      >
+                        Explore trips →
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          )}
         </div>
       </section>
     </RihlaReveal>

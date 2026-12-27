@@ -78,7 +78,7 @@ export function GallerySection() {
                   >
                     <Image
                       src={photo.imageUrl}
-                      alt={`Rihla Horse Riding gallery photo ${photo.id}`}
+                      alt={`Soul Horses Hurghada gallery photo ${photo.id}`}
                       loading="lazy"
                       width={900}
                       height={700}

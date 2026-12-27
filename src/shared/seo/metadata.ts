@@ -9,10 +9,10 @@ import {
 import { getImageUrl } from "@/src/shared/config/api";
 import { SITE } from "@/src/shared/config/site-config";
 
-export const DEFAULT_BRAND_NAME = "Rihla Horse Riding";
+export const DEFAULT_BRAND_NAME = "Soul Horses Hurghada";
 
 export const DEFAULT_SEO_KEYWORDS = [
-  "Rihla Horse Riding",
+  "Soul Horses Hurghada",
   "horse riding Hurghada",
   "Hurghada horseback riding",
   "Red Sea horse riding",

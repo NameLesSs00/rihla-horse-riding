@@ -25,8 +25,8 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
       aria-label={accessibleName || undefined}
     >
       <Image
-        src="/logo-emblem.png"
-        alt={brandName ?? ""}
+        src="/brand/soul-horses-mark.png"
+        alt={brandName ?? "Soul Horses Hurghada"}
         width={64}
         height={64}
         priority

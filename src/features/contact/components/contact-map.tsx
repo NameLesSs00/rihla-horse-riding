@@ -56,7 +56,7 @@ export function ContactMap() {
           <MapPin size={12} />
         </span>
         <span className="truncate text-xs font-bold text-[#27323b]">
-          Rihla Horse Riding · {address}
+          Soul Horses Hurghada · {address}
         </span>
       </a>
     </motion.div>

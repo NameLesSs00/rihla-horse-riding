@@ -115,7 +115,7 @@ export function BlogsSection() {
                       <span className="program-tag">Article</span>
                     </div>
                     <div className="program-content">
-                      <div className="label">Rihla Journal</div>
+                      <div className="label">Soul Horses Journal</div>
                       <h3>{blog.title}</h3>
                       <p>
                         {excerpt ||

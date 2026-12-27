@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: blog.title,
       description:
         description ||
-        "Read horseback riding guides, desert trail tips, and Red Sea insights from Rihla Horse Riding.",
+        "Read horseback riding guides, desert trail tips, and Red Sea insights from Soul Horses Hurghada.",
       path: `/blogs/${slug}`,
       locale,
       image: blog.imageUrl || "/rihla/hero-v3-desert.webp",
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return createPageMetadata({
       title: "Article Not Found",
       description:
-        "This Rihla Horse Riding article could not be found. Browse our latest Hurghada riding guides.",
+        "This Soul Horses Hurghada article could not be found. Browse our latest Hurghada riding guides.",
       path: `/blogs/${slug}`,
       locale,
       noIndex: true,

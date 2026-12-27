@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rihla Horse Riding — Hurghada Horseback Experiences",
-    short_name: "Rihla",
+    name: "Soul Horses Hurghada — Hurghada Horseback Experiences",
+    short_name: "Soul Horses",
     description:
-      "Explore horseback riding along the Red Sea and across the Egyptian desert with Rihla Horse Riding.",
+      "Explore horseback riding along the Red Sea and across the Egyptian desert with Soul Horses Hurghada.",
     start_url: "/en",
     display: "standalone",
     background_color: "#fafbfc",

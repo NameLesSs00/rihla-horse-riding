@@ -5,17 +5,16 @@ import Image from "next/image";
 
 import { Link } from "@/src/i18n/navigation";
 import { useTripsQuery } from "@/src/features/tours/api/get-trips";
+import { useTripTypesQuery } from "@/src/features/tours/api/get-trip-types";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
 import { generateTripSlug } from "@/src/features/tours/utils/slugify";
 import { RihlaReveal } from "@/src/features/rihla/components/rihla-reveal";
-import {
-  getTripCategory,
-  stripHtml,
-} from "@/src/features/rihla/utils/homepage-utils";
+import { stripHtml } from "@/src/features/rihla/utils/homepage-utils";
 
 export function FeaturedTripsSection() {
-  const [filter, setFilter] = useState<"all" | "sea" | "desert">("all");
+  const [selectedTypeId, setSelectedTypeId] = useState<number | "all">("all");
+  const { data: tripTypes = [] } = useTripTypesQuery();
   const {
     data: backendTrips = [],
     isLoading: isTripsLoading,
@@ -23,8 +22,19 @@ export function FeaturedTripsSection() {
     refetch: refetchTrips,
   } = useTripsQuery({ pageSize: 100, pageNumber: 1 });
 
+  const selectedType =
+    selectedTypeId === "all"
+      ? null
+      : tripTypes.find((type) => type.id === selectedTypeId) ?? null;
+
   const visibleTrips = backendTrips
-    .filter((trip) => filter === "all" || getTripCategory(trip) === filter)
+    .filter((trip) => {
+      if (selectedTypeId === "all" || !selectedType) return true;
+      return (
+        (trip.tripTypeName || "").trim().toLowerCase() ===
+        (selectedType.name || "").trim().toLowerCase()
+      );
+    })
     .slice(0, 3);
 
   return (
@@ -50,19 +60,23 @@ export function FeaturedTripsSection() {
               role="group"
               aria-label="Filter featured trips"
             >
-              {(["all", "sea", "desert"] as const).map((value) => (
+              <button
+                type="button"
+                className={selectedTypeId === "all" ? "active" : ""}
+                aria-pressed={selectedTypeId === "all"}
+                onClick={() => setSelectedTypeId("all")}
+              >
+                All trips
+              </button>
+              {tripTypes.map((tripType) => (
                 <button
                   type="button"
-                  className={filter === value ? "active" : ""}
-                  aria-pressed={filter === value}
-                  key={value}
-                  onClick={() => setFilter(value)}
+                  className={selectedTypeId === tripType.id ? "active" : ""}
+                  aria-pressed={selectedTypeId === tripType.id}
+                  key={tripType.id}
+                  onClick={() => setSelectedTypeId(tripType.id)}
                 >
-                  {value === "all"
-                    ? "All trips"
-                    : value === "sea"
-                      ? "Sea riding"
-                      : "Desert riding"}
+                  {tripType.name}
                 </button>
               ))}
             </div>
@@ -86,7 +100,6 @@ export function FeaturedTripsSection() {
               <p className="demo-note">No trips match this filter.</p>
             ) : (
               visibleTrips.map((trip) => {
-                const category = getTripCategory(trip);
                 const description = stripHtml(trip.description);
                 const imageUrl =
                   trip.images.find((image) => image.isPrimary)?.imageUrl ||
@@ -94,11 +107,7 @@ export function FeaturedTripsSection() {
                   "/rihla/hero-v2.webp";
 
                 return (
-                  <article
-                    className="program-card"
-                    data-category={category ?? "all"}
-                    key={trip.id}
-                  >
+                  <article className="program-card" key={trip.id}>
                     <div className="program-photo">
                       <Image
                         src={imageUrl}
@@ -109,11 +118,7 @@ export function FeaturedTripsSection() {
                         unoptimized
                       />
                       <span className="program-tag">
-                        {category === "sea"
-                          ? "Sea riding"
-                          : category === "desert"
-                            ? "Desert riding"
-                            : trip.tripTypeName || "Experience"}
+                        {trip.tripTypeName || "Experience"}
                       </span>
                     </div>
                     <div className="program-content">

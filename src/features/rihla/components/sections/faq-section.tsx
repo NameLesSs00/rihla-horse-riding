@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 
+import { Link } from "@/src/i18n/navigation";
 import { useQuestionsQuery } from "@/src/features/faq/api/get-questions";
 import { RihlaReveal } from "@/src/features/rihla/components/rihla-reveal";
 
-interface FaqSectionProps {
-  onOpenBooking: () => void;
-}
-
-export function FaqSection({ onOpenBooking }: FaqSectionProps) {
+export function FaqSection() {
   const {
     data: backendQuestions = [],
     isLoading: isFaqLoading,
@@ -30,13 +27,9 @@ export function FaqSection({ onOpenBooking }: FaqSectionProps) {
               Find answers to common questions before you saddle up and start
               your adventure.
             </p>
-            <button
-              type="button"
-              className="button outline"
-              onClick={onOpenBooking}
-            >
+            <Link href="/faq" className="button outline">
               Ask about your ride
-            </button>
+            </Link>
             <div className="faq-visual">
               <Image
                 src="/rihla/detail.webp"

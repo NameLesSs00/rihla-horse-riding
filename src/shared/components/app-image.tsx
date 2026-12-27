@@ -27,7 +27,7 @@ export function LogoPlaceholder({
   logoClassName?: string;
 }) {
   const isWhite = variant === "white";
-  const logoSrc = "/Logo.png";
+  const logoSrc = "/brand/soul-horses-logo-full.png";
 
   const containerClasses = [
     fill ? "absolute inset-0" : "relative inline-flex",
@@ -103,7 +103,7 @@ function AppImageWithFallback({
   const isUnoptimizedExternal =
     typeof src === "string" &&
     /^https?:\/\//i.test(src) &&
-    !src.includes("zabargeee.runasp.net");
+    !src.includes("rihla.premiumasp.net");
 
   return (
     <Image

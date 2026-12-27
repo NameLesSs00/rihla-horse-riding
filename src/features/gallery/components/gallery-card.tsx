@@ -33,7 +33,7 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
         <AppImage
           src={image.imageUrl}
           alt={t("imageAlt", {
-            brand: "Rihla Horse Riding",
+            brand: "Soul Horses Hurghada",
             id: image.id,
           })}
           fill

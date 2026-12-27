@@ -78,7 +78,7 @@ export function SubmitReviewDialog({
             Share your story
           </h2>
           <p className="mt-1.5 text-sm text-[#68737b]">
-            Tell us about your experience with Rihla Horse Riding
+            Tell us about your experience with Soul Horses Hurghada
           </p>
         </div>
 
