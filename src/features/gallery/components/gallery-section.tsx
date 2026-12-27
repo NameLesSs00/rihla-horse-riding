@@ -43,11 +43,11 @@ export function GallerySection() {
           transition={{ duration: 0.4, ease: "easeOut" }}
           viewport={{ once: true, amount: 0.5 }}
         >
-          <Link href="/" className="transition-colors hover:text-[#d54c36]">
+          <Link href="/" className="transition-colors hover:text-[#3898b8]">
             {t("breadcrumb.home")}
           </Link>
           <span className="text-[#c4ccd1]">/</span>
-          <span style={{ color: "#d54c36" }}>
+          <span style={{ color: "#3898b8" }}>
             {t("breadcrumb.gallery")}
           </span>
         </motion.nav>
@@ -59,8 +59,8 @@ export function GallerySection() {
         )}
 
         {isError && (
-          <div className="rounded-[22px] border border-[#f5c7bf] bg-[#fff4f0] p-12 text-center">
-            <p className="text-base font-bold text-[#b73d2b]">{t("states.error")}</p>
+          <div className="rounded-[22px] border border-[#bde3f2] bg-[#eef8fc] p-12 text-center">
+            <p className="text-base font-bold text-[#247a9a]">{t("states.error")}</p>
           </div>
         )}
 
@@ -68,7 +68,7 @@ export function GallerySection() {
 
         {images && images.length === 0 && !isLoading && !isError && (
           <div className="mx-auto flex max-w-[540px] flex-col items-center rounded-[22px] border border-[#e3e6e8] bg-white px-6 py-14 text-center shadow-[0_10px_28px_rgba(38,50,59,0.05)]">
-            <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+            <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">
               <Camera size={26} strokeWidth={1.9} />
             </span>
             <h2
@@ -83,7 +83,7 @@ export function GallerySection() {
             <Link
               href="/trips"
               style={{ color: "#ffffff" }}
-              className="button mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#d54c36] px-6 py-2.5 text-sm font-bold transition-all hover:bg-[#b73d2b]"
+              className="button mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#3898b8] px-6 py-2.5 text-sm font-bold transition-all hover:bg-[#247a9a]"
             >
               <span>{t("states.exploreTours")}</span>
               <span aria-hidden="true">→</span>

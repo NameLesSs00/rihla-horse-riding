@@ -63,7 +63,7 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
       label: t("destination"),
       value: `${destinationName}, ${t("country")}`,
       icon: MapPin,
-      bgColor: "bg-[#fff4f0]",
+      bgColor: "bg-[#eef8fc]",
       textColor: "text-[var(--color-ocean)]",
     },
     {
@@ -77,7 +77,7 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
       label: t("tourType"),
       value: trip.tripTypeName || t("defaultTourType"),
       icon: Compass,
-      bgColor: "bg-[#fff4f0]",
+      bgColor: "bg-[#eef8fc]",
       textColor: "text-[var(--color-ocean)]",
     },
     {
@@ -92,7 +92,7 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
   return (
     <section className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
       <div className="mb-6 flex items-center gap-3 border-b border-[#e3e6e8] pb-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
           <ShieldCheck size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">

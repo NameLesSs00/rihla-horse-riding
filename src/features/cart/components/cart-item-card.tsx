@@ -65,14 +65,14 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
           <div className="flex flex-col gap-1.5 min-w-0">
             <Link
               href={tripUrl}
-              className="font-heading text-lg sm:text-xl font-bold text-[#27323b] hover:text-[#d54c36] transition-colors line-clamp-2 leading-snug"
+              className="font-heading text-lg sm:text-xl font-bold text-[#27323b] hover:text-[#3898b8] transition-colors line-clamp-2 leading-snug"
             >
               {item.trip.name}
             </Link>
 
             <div className="flex items-center gap-2 flex-wrap text-xs">
               {/* Destination Pill */}
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#fff4f0] px-2.5 py-1 font-semibold text-[#d54c36] border border-[#e3e6e8]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#eef8fc] px-2.5 py-1 font-semibold text-[#3898b8] border border-[#e3e6e8]">
                 <MapPin size={11} />
                 <span>{destinationName}</span>
               </span>
@@ -102,14 +102,14 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
         {/* Departure Date & Guest Breakdown */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#68737b] py-2 border-y border-[#e3e6e8]">
           <div className="flex items-center gap-1.5 font-medium">
-            <CalendarDays size={15} className="text-[#d54c36]" />
+            <CalendarDays size={15} className="text-[#3898b8]" />
             <span>{formattedDate}</span>
           </div>
 
           <span className="text-[#e3e6e8]">•</span>
 
           <div className="flex items-center gap-1.5 font-medium">
-            <Users size={15} className="text-[#d54c36]" />
+            <Users size={15} className="text-[#3898b8]" />
             <span>
               {t("adultCount", { count: item.adultCount })}
               {item.childCount > 0
@@ -127,7 +127,7 @@ export function CartItemCard({ item, onRemove }: CartItemCardProps) {
               : `${formatPrice(item.trip.adultPrice, item.trip.currencyName)} ${t("perPerson")}`}
           </span>
 
-          <span className="font-heading text-2xl font-black text-[#d54c36]">
+          <span className="font-heading text-2xl font-black text-[#3898b8]">
             {(item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0)
               ? total > 0
                 ? t("priceWithCustom", {

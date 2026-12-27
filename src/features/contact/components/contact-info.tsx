@@ -112,13 +112,13 @@ export function ContactInfo() {
             href={card.href}
             target={opensNewTab ? "_blank" : undefined}
             rel={opensNewTab ? "noopener noreferrer" : undefined}
-            className="group flex min-h-[92px] items-center gap-3.5 rounded-[20px] border border-[#e3e6e8] bg-white p-4 shadow-[0_6px_20px_rgba(38,50,59,0.04)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#f0c7be] hover:shadow-[0_12px_28px_rgba(38,50,59,0.08)]"
+            className="group flex min-h-[92px] items-center gap-3.5 rounded-[20px] border border-[#e3e6e8] bg-white p-4 shadow-[0_6px_20px_rgba(38,50,59,0.04)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#bde3f2] hover:shadow-[0_12px_28px_rgba(38,50,59,0.08)]"
           >
             <span
               className={`flex size-11 shrink-0 items-center justify-center rounded-[14px] transition-colors ${
                 isWhatsApp
                   ? "bg-[#f0fdf4] text-[#25d366] group-hover:bg-[#25d366] group-hover:text-white"
-                  : "bg-[#fff4f0] text-[#d54c36] group-hover:bg-[#d54c36] group-hover:text-white"
+                  : "bg-[#eef8fc] text-[#3898b8] group-hover:bg-[#3898b8] group-hover:text-white"
               }`}
             >
               <Icon className="size-5" />
@@ -127,13 +127,13 @@ export function ContactInfo() {
               <span className="block text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#8c979f]">
                 {card.label}
               </span>
-              <span className="mt-0.5 block truncate text-sm font-bold leading-snug text-[#27323b] transition-colors group-hover:text-[#d54c36]">
+              <span className="mt-0.5 block truncate text-sm font-bold leading-snug text-[#27323b] transition-colors group-hover:text-[#3898b8]">
                 {card.value}
               </span>
             </span>
             <ArrowUpRight
               aria-hidden="true"
-              className="size-4 shrink-0 text-[#c4ccd1] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d54c36]"
+              className="size-4 shrink-0 text-[#c4ccd1] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3898b8]"
             />
           </motion.a>
         );

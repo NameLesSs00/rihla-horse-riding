@@ -44,7 +44,7 @@ export function BookingSummary({
 
       {/* Trip card row */}
       <div className="flex items-start gap-3">
-        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#fff4f0] shadow-xs">
+        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#eef8fc] shadow-xs">
           <AppImage
             src={primaryImage?.imageUrl}
             alt={trip.name}
@@ -65,7 +65,7 @@ export function BookingSummary({
 
       {/* Date banner */}
       {formattedDate ? (
-        <div className="flex items-center gap-2 rounded-xl border border-[#e3e6e8] bg-[#fff4f0] px-3.5 py-2 text-xs font-bold text-[var(--color-ocean)]">
+        <div className="flex items-center gap-2 rounded-xl border border-[#e3e6e8] bg-[#eef8fc] px-3.5 py-2 text-xs font-bold text-[var(--color-ocean)]">
           <CalendarDays size={14} className="shrink-0" />
           <span>{formattedDate}</span>
         </div>

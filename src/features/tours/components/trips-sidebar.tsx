@@ -66,7 +66,7 @@ export function TripsSidebar({
     >
       <div className="flex items-center justify-between border-b border-[#eceff1] pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[#d54c36]">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-[#eef8fc] text-[#3898b8]">
             <SlidersHorizontal size={15} />
           </span>
           <h2
@@ -79,7 +79,7 @@ export function TripsSidebar({
         {hasActiveFilters && (
           <button
             onClick={onClearFilters}
-            className="text-xs font-bold text-[#d54c36] transition-colors hover:text-[#b73d2b] cursor-pointer"
+            className="text-xs font-bold text-[#3898b8] transition-colors hover:text-[#247a9a] cursor-pointer"
           >
             {t("clearAll")}
           </button>
@@ -89,7 +89,7 @@ export function TripsSidebar({
       {/* Destination Select */}
       <div className="flex flex-col gap-2 border-b border-[#eceff1] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-          <MapPin size={14} className="text-[#d54c36]" />
+          <MapPin size={14} className="text-[#3898b8]" />
           <span>{t("destination")}</span>
         </label>
         <div className="relative">
@@ -104,7 +104,7 @@ export function TripsSidebar({
                   : undefined,
               }))
             }
-            className="w-full appearance-none rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-3 pl-4 pr-10 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10 cursor-pointer"
+            className="w-full appearance-none rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-3 pl-4 pr-10 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10 cursor-pointer"
           >
             <option value="">{t("anyDestination")}</option>
             {mounted &&
@@ -124,7 +124,7 @@ export function TripsSidebar({
       {/* Price Range */}
       <div className="flex flex-col gap-2 border-b border-[#eceff1] py-5">
         <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-          <Tags size={14} className="text-[#d54c36]" />
+          <Tags size={14} className="text-[#3898b8]" />
           <span>{t("priceRange")}</span>
         </label>
         <div className="flex items-center gap-2.5">
@@ -142,7 +142,7 @@ export function TripsSidebar({
                   minPrice: e.target.value ? Number(e.target.value) : undefined,
                 }))
               }
-              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
+              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10"
             />
           </div>
           <span className="text-xs font-semibold text-slate-400">{t("to")}</span>
@@ -160,7 +160,7 @@ export function TripsSidebar({
                   maxPrice: e.target.value ? Number(e.target.value) : undefined,
                 }))
               }
-              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
+              className="w-full rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] py-2.5 pl-8 pr-3 text-sm font-medium text-[#27323b] outline-none transition-all focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10"
             />
           </div>
         </div>
@@ -175,16 +175,16 @@ export function TripsSidebar({
           <button
             type="button"
             onClick={() => setFilters((prev) => ({ ...prev, typeId: undefined }))}
-            style={!filters.typeId ? { color: "#d54c36" } : undefined}
+            style={!filters.typeId ? { color: "#3898b8" } : undefined}
             className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
               !filters.typeId
-                ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
-                : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"
+                ? "bg-[#eef8fc] text-[#3898b8] border border-[#e3e6e8]"
+                : "text-[#68737b] hover:bg-[#eef8fc] hover:text-[#27323b]"
             }`}
           >
             <span>{t("allTrips")}</span>
             {!filters.typeId && (
-              <span className="size-2 rounded-full bg-[#d54c36]" />
+              <span className="size-2 rounded-full bg-[#3898b8]" />
             )}
           </button>
 
@@ -196,16 +196,16 @@ export function TripsSidebar({
                   key={type.id}
                   type="button"
                   onClick={() => setFilters((prev) => ({ ...prev, typeId: type.id }))}
-                  style={isSelected ? { color: "#d54c36" } : undefined}
+                  style={isSelected ? { color: "#3898b8" } : undefined}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8]"
-                      : "text-[#68737b] hover:bg-[#fff4f0] hover:text-[#27323b]"
+                      ? "bg-[#eef8fc] text-[#3898b8] border border-[#e3e6e8]"
+                      : "text-[#68737b] hover:bg-[#eef8fc] hover:text-[#27323b]"
                   }`}
                 >
                   <span className="truncate pr-2">{type.name.trim()}</span>
                   {isSelected && (
-                    <span className="size-2 shrink-0 rounded-full bg-[#d54c36]" />
+                    <span className="size-2 shrink-0 rounded-full bg-[#3898b8]" />
                   )}
                 </button>
               );

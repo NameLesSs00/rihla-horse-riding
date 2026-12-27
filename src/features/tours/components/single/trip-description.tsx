@@ -14,7 +14,7 @@ export function TripDescription({ description }: TripDescriptionProps) {
   return (
     <section className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
       <div className="mb-6 flex items-center gap-3 border-b border-[#e3e6e8] pb-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
           <Info size={18} />
         </div>
         <h2 className="text-xl font-bold text-[var(--color-deep-ocean)] sm:text-2xl">

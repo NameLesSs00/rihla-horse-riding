@@ -51,7 +51,7 @@ export function TripHeader({ tripName, destinationName = "Hurghada" }: TripHeade
         {/* Right: Quick Back Link */}
         <Link
           href="/trips"
-          className="hidden shrink-0 items-center gap-2 rounded-full border border-[#e3e6e8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--color-deep-ocean)] shadow-sm transition-all hover:border-[var(--color-ocean)] hover:bg-[#fff4f0] hover:text-[var(--color-ocean)] sm:inline-flex"
+          className="hidden shrink-0 items-center gap-2 rounded-full border border-[#e3e6e8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--color-deep-ocean)] shadow-sm transition-all hover:border-[var(--color-ocean)] hover:bg-[#eef8fc] hover:text-[var(--color-ocean)] sm:inline-flex"
         >
           <ArrowLeft size={14} />
           <span>{t("backToTours")}</span>

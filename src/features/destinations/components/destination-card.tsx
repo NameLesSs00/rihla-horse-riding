@@ -22,7 +22,7 @@ export function DestinationCard({
   return (
     <Link
       href={`/trips?destinationId=${destination.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-250 hover:-translate-y-1 hover:border-[#f0c7be] hover:shadow-[0_14px_34px_rgba(38,50,59,0.09)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-250 hover:-translate-y-1 hover:border-[#bde3f2] hover:shadow-[0_14px_34px_rgba(38,50,59,0.09)]"
     >
       {/* Image */}
       <div
@@ -44,7 +44,7 @@ export function DestinationCard({
 
         {destination.isFeatured ? (
           <span
-            style={{ color: "#d54c36" }}
+            style={{ color: "#3898b8" }}
             className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] shadow-[0_4px_12px_rgba(38,50,59,0.12)] backdrop-blur-[2px]"
           >
             Popular
@@ -57,19 +57,19 @@ export function DestinationCard({
         <div className="min-w-0">
           <h3
             style={{ fontSize: isPage ? "21px" : "18px", lineHeight: 1.25, letterSpacing: "-0.025em" }}
-            className="truncate font-bold text-[#27323b] transition-colors group-hover:text-[#d54c36]"
+            className="truncate font-bold text-[#27323b] transition-colors group-hover:text-[#3898b8]"
           >
             {destination.name.trim()}
           </h3>
           <div className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-[#68737b]">
-            <MapPin size={14} className="shrink-0 text-[#d54c36]" />
+            <MapPin size={14} className="shrink-0 text-[#3898b8]" />
             <span className="truncate">{t("exploreTours")}</span>
           </div>
         </div>
 
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-[#fff4f0] text-[#d54c36] transition-all duration-200 group-hover:bg-[#d54c36] group-hover:text-white"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-[#eef8fc] text-[#3898b8] transition-all duration-200 group-hover:bg-[#3898b8] group-hover:text-white"
         >
           <ArrowUpRight size={18} strokeWidth={2.2} />
         </span>

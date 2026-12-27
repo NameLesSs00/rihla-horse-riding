@@ -35,7 +35,7 @@ export function ContactSocial() {
               rel="noopener noreferrer"
               aria-label={link.name}
               title={link.name}
-              className="grid size-10 place-items-center rounded-xl border border-[#e3e6e8] bg-[#fafbfc] text-[#27323b] transition-all hover:-translate-y-0.5 hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36]"
+              className="grid size-10 place-items-center rounded-xl border border-[#e3e6e8] bg-[#fafbfc] text-[#27323b] transition-all hover:-translate-y-0.5 hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8]"
             >
               <Icon className="size-4.5" />
             </a>

@@ -78,16 +78,16 @@ export function BlogsGrid() {
       {!isLoading && error && (
         <div
           role="alert"
-          className="rounded-[22px] border border-[#f5c7bf] bg-[#fff4f0] px-6 py-14 text-center"
+          className="rounded-[22px] border border-[#bde3f2] bg-[#eef8fc] px-6 py-14 text-center"
         >
-          <p className="text-base font-bold text-[#b73d2b]">{t("error")}</p>
+          <p className="text-base font-bold text-[#247a9a]">{t("error")}</p>
         </div>
       )}
 
       {/* Empty State */}
       {!isLoading && !error && (!blogs || blogs.length === 0) && (
         <div className="rounded-[22px] border border-[#e3e6e8] bg-white px-6 py-16 text-center shadow-[0_10px_28px_rgba(38,50,59,0.04)]">
-          <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+          <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">
             <BookOpen size={24} strokeWidth={2} />
           </span>
           <h2
@@ -109,7 +109,7 @@ export function BlogsGrid() {
           <button
             type="button"
             onClick={handleLoadMore}
-            className="inline-flex items-center justify-center rounded-xl border border-[#e3e6e8] bg-white px-8 py-3.5 text-sm font-bold text-[#27323b] shadow-xs transition-all hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36] active:scale-95 cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl border border-[#e3e6e8] bg-white px-8 py-3.5 text-sm font-bold text-[#27323b] shadow-xs transition-all hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8] active:scale-95 cursor-pointer"
           >
             {t("viewMore")}
           </button>

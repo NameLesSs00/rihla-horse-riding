@@ -21,7 +21,7 @@ function CheckoutContent() {
     return (
       <div className="flex min-h-[75vh] flex-col justify-center bg-[#fafbfc]">
         <Reveal className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#e3e6e8] bg-[#fff4f0] text-[#d54c36] shadow-xs">
+          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-[#e3e6e8] bg-[#eef8fc] text-[#3898b8] shadow-xs">
             <ShoppingBag size={44} strokeWidth={1.75} />
           </div>
 
@@ -34,7 +34,7 @@ function CheckoutContent() {
 
           <Link
             href={`/${locale}/trips`}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#d54c36] px-8 py-4 font-bold text-white shadow-lg shadow-[#d54c36]/20 transition-all hover:bg-[#b73d2b] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#3898b8] px-8 py-4 font-bold text-white shadow-lg shadow-[#3898b8]/20 transition-all hover:bg-[#247a9a] active:scale-[0.98]"
           >
             <span>{t("cta")}</span>
             <ArrowRight size={16} />
@@ -52,7 +52,7 @@ function CheckoutContent() {
           <div className="flex items-center gap-2 text-xs font-medium text-[#68737b] sm:text-sm">
             <Link
               href="/"
-              className="flex items-center gap-1.5 transition-colors hover:text-[#d54c36]"
+              className="flex items-center gap-1.5 transition-colors hover:text-[#3898b8]"
             >
               <Home size={14} className="text-[#8c979f]" />
               <span>Home</span>
@@ -62,7 +62,7 @@ function CheckoutContent() {
             
             <Link
               href={`/${locale}/cart`}
-              className="transition-colors hover:text-[#d54c36]"
+              className="transition-colors hover:text-[#3898b8]"
             >
               Cart
             </Link>
@@ -76,7 +76,7 @@ function CheckoutContent() {
 
           <Link
             href={`/${locale}/cart`}
-            className="text-xs font-semibold text-[#68737b] transition-colors hover:text-[#d54c36]"
+            className="text-xs font-semibold text-[#68737b] transition-colors hover:text-[#3898b8]"
           >
             ← Back to cart
           </Link>
@@ -86,7 +86,7 @@ function CheckoutContent() {
       <main className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-8">
         {/* Title Header */}
         <Reveal className="mb-8 flex flex-col gap-1.5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#d54c36]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#3898b8]">
             Rihla Horse Riding
           </span>
           <h1 className="text-2xl font-extrabold text-[#27323b] sm:text-3xl lg:text-4xl">

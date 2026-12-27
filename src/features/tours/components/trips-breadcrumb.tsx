@@ -13,12 +13,12 @@ export function TripsBreadcrumb() {
     >
       <Link
         href="/"
-        className="transition-colors hover:text-[#d54c36]"
+        className="transition-colors hover:text-[#3898b8]"
       >
         {t("home")}
       </Link>
       <span className="mx-2 text-[#c4ccd1]">/</span>
-      <span className="font-semibold text-[#d54c36]">{t("explore")}</span>
+      <span className="font-semibold text-[#3898b8]">{t("explore")}</span>
     </nav>
   );
 }

@@ -85,7 +85,7 @@ export function ContactForm() {
               value={form.name}
               onChange={handleChange}
               placeholder={t("fields.name.placeholder")}
-              className="w-full rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
+              className="w-full rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10"
             />
           </div>
         </div>
@@ -110,7 +110,7 @@ export function ContactForm() {
               value={form.whatsapp}
               onChange={handleChange}
               placeholder={t("fields.whatsapp.placeholder")}
-              className="w-full rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
+              className="w-full rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10"
             />
           </div>
         </div>
@@ -135,7 +135,7 @@ export function ContactForm() {
               value={form.message}
               onChange={handleChange}
               placeholder={t("fields.message.placeholder")}
-              className="w-full resize-none rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:bg-white focus:ring-4 focus:ring-[#d54c36]/10"
+              className="w-full resize-none rounded-[14px] border border-[#dce1e4] bg-[#fafbfc] py-3.5 pl-11 pr-4 text-sm text-[#27323b] outline-none transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:bg-white focus:ring-4 focus:ring-[#3898b8]/10"
             />
           </div>
         </div>
@@ -143,7 +143,7 @@ export function ContactForm() {
         {error ? (
           <p
             role="alert"
-            className="rounded-xl border border-[#f5c7bf] bg-[#fff4f0] px-4 py-2.5 text-sm font-semibold text-[#b73d2b]"
+            className="rounded-xl border border-[#bde3f2] bg-[#eef8fc] px-4 py-2.5 text-sm font-semibold text-[#247a9a]"
           >
             {error}
           </p>

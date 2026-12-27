@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
         <RihlaHeader />
         <main id="home" className="flex flex-1 items-center justify-center bg-[#fafbfc] px-4 py-20 text-center">
           <div className="max-w-md">
-            <span className="font-heading text-8xl font-extrabold tracking-tight text-[#d54c36] sm:text-9xl">
+            <span className="font-heading text-8xl font-extrabold tracking-tight text-[#3898b8] sm:text-9xl">
               404
             </span>
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#27323b] sm:text-4xl">

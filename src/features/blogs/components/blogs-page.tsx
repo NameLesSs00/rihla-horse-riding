@@ -27,12 +27,12 @@ export function BlogsPage() {
         >
           <Link
             href="/"
-            className="transition-colors hover:text-[#d54c36]"
+            className="transition-colors hover:text-[#3898b8]"
           >
             {t("breadcrumb.home")}
           </Link>
           <span className="text-[#c4ccd1]">/</span>
-          <span style={{ color: "#d54c36" }}>{t("breadcrumb.blogs")}</span>
+          <span style={{ color: "#3898b8" }}>{t("breadcrumb.blogs")}</span>
         </motion.nav>
 
         {/* Blog Cards Grid */}

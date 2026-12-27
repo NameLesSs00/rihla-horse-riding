@@ -86,11 +86,11 @@ export function AboutPage() {
           aria-label={t("breadcrumb.ariaLabel")}
           className="mb-10 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:mb-12 sm:text-sm"
         >
-          <Link href="/" className="transition-colors hover:text-[#d54c36]">
+          <Link href="/" className="transition-colors hover:text-[#3898b8]">
             {t("breadcrumb.home")}
           </Link>
           <span className="text-[#c4ccd1]">/</span>
-          <span style={{ color: "#d54c36" }}>
+          <span style={{ color: "#3898b8" }}>
             {t("breadcrumb.about")}
           </span>
         </nav>
@@ -138,7 +138,7 @@ export function AboutPage() {
                 const Icon = feat.icon;
                 return (
                   <div key={feat.title} className="flex items-start gap-3.5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">
                       <Icon size={20} strokeWidth={2} />
                     </span>
                     <div>

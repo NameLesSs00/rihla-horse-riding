@@ -4,33 +4,33 @@
   --background: #fafbfc;
   --foreground: #27323b;
   --ink: #27323b;
-  --teal: #d54c36;
+  --teal: #3898b8;
   --deep: #26323b;
   --muted: #68737b;
-  --sand: #fff4f0;
-  --orange: #d54c36;
+  --sand: #eef8fc;
+  --orange: #3898b8;
   --line: #e3e6e8;
-  --bg-sage: #fff4f0;
+  --bg-sage: #eef8fc;
   --bg-journal: #fafbfc;
   --footer-bg: #26323b;
 
   /* Mapped compatibility tokens */
-  --color-brand-orange: #d54c36;
-  --color-brand-orange-hover: #b73d2b;
+  --color-brand-orange: #3898b8;
+  --color-brand-orange-hover: #247a9a;
   --color-brand-dark: #27323b;
   --color-brand-text: #27323b;
   --color-brand-muted: #68737b;
   --color-whatsapp: #25d366;
   --color-deep-ocean: #27323b;
-  --color-ocean: #d54c36;
-  --color-ocean-hover: #b73d2b;
+  --color-ocean: #3898b8;
+  --color-ocean-hover: #247a9a;
   --color-muted: #68737b;
   --color-footer-title: #ffffff;
   --color-footer-text: #c5cdd3;
   --color-footer-bg: #26323b;
-  --color-faq-accent: #d54c36;
-  --color-faq-box: #fff4f0;
-  --color-hero-accent: #d54c36;
+  --color-faq-accent: #3898b8;
+  --color-faq-box: #eef8fc;
+  --color-hero-accent: #3898b8;
 }
 
 @theme inline {

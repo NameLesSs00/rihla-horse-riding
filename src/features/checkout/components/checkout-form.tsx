@@ -115,7 +115,7 @@ export function CheckoutForm({
         {/* Section 1: Contact & Personal Details */}
         <div className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
           <div className="mb-6 flex items-center gap-3 border-b border-[#e3e6e8] pb-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
               <User size={18} />
             </div>
             <div>
@@ -138,7 +138,7 @@ export function CheckoutForm({
                 placeholder={t("billing.fields.firstName.placeholder")}
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
               />
             </div>
 
@@ -153,7 +153,7 @@ export function CheckoutForm({
                 placeholder={t("billing.fields.lastName.placeholder")}
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
               />
             </div>
             
@@ -169,7 +169,7 @@ export function CheckoutForm({
                   placeholder={t("billing.fields.nationality.placeholder")}
                   value={nationality}
                   onChange={(e) => setNationality(e.target.value)}
-                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
                 />
                 <Globe size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8c979f]" />
               </div>
@@ -187,7 +187,7 @@ export function CheckoutForm({
                   placeholder={t("billing.fields.email.placeholder")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
                 />
                 <Mail size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8c979f]" />
               </div>
@@ -206,7 +206,7 @@ export function CheckoutForm({
                   placeholder={t("billing.fields.phone.placeholder")}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
                 />
                 <Phone size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8c979f]" />
               </div>
@@ -224,7 +224,7 @@ export function CheckoutForm({
                   placeholder={t("billing.fields.hotelName.placeholder")}
                   value={hotelName}
                   onChange={(e) => setHotelName(e.target.value)}
-                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
                 />
                 <Building size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8c979f]" />
               </div>
@@ -241,7 +241,7 @@ export function CheckoutForm({
                   placeholder={t("billing.fields.roomNo.placeholder")}
                   value={roomNo}
                   onChange={(e) => setRoomNo(e.target.value)}
-                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+                  className="w-full rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
                 />
                 <KeyRound size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8c979f]" />
               </div>
@@ -252,7 +252,7 @@ export function CheckoutForm({
         {/* Section 2: Promo Code / Coupon */}
         <div className="rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_4px_25px_rgba(6,62,66,0.04)] sm:p-8">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
               <Ticket size={18} />
             </div>
             <div>
@@ -269,7 +269,7 @@ export function CheckoutForm({
               placeholder={t("coupon.placeholder")}
               value={coupon}
               onChange={(e) => setCoupon(e.target.value)}
-              className="w-full flex-1 rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm uppercase tracking-wider text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#d54c36]/20"
+              className="w-full flex-1 rounded-xl border border-[#e3e6e8] bg-white px-4 py-3 text-sm uppercase tracking-wider text-[var(--color-deep-ocean)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[var(--color-ocean)] focus:ring-2 focus:ring-[#3898b8]/20"
             />
             <button
               type="button"
@@ -309,7 +309,7 @@ export function CheckoutForm({
 
           <div className="flex flex-col gap-3">
             {/* Pay on arrival / Book now pay later */}
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border-2 border-[var(--color-ocean)] bg-[#fff4f0] p-4 transition-all">
+            <label className="flex cursor-pointer items-center justify-between rounded-2xl border-2 border-[var(--color-ocean)] bg-[#eef8fc] p-4 transition-all">
               <div className="flex items-center gap-3.5">
                 <div className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-[var(--color-ocean)]">
                   <div className="h-2.5 w-2.5 rounded-full bg-[var(--color-ocean)]" />
@@ -342,7 +342,7 @@ export function CheckoutForm({
             type="submit"
             disabled={createBookingMutation.isPending}
             style={{ color: "#ffffff" }}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#d54c36] py-4 text-center text-base font-bold text-white shadow-lg shadow-[#d54c36]/20 transition-all hover:bg-[#b73d2b] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-4 text-center text-base font-bold text-white shadow-lg shadow-[#3898b8]/20 transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ShieldCheck size={20} />
             <span>

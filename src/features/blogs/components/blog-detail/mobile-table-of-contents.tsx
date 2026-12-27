@@ -40,7 +40,7 @@ export function MobileTableOfContents({ sections }: MobileTableOfContentsProps) 
       {/* Header Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full cursor-pointer items-center justify-between p-4 text-left transition-colors hover:bg-[#fff4f0]"
+        className="flex w-full cursor-pointer items-center justify-between p-4 text-left transition-colors hover:bg-[#eef8fc]"
       >
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("title")}

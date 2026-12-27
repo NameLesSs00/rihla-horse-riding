@@ -88,7 +88,7 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
             </h2>
 
             {section.imageUrl && (
-              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#fff4f0] shadow-sm">
+              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#eef8fc] shadow-sm">
                 <Image
                   src={section.imageUrl}
                   alt={section.title}

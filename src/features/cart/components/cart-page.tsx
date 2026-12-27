@@ -61,7 +61,7 @@ export function CartPage() {
         role="status"
         aria-label={t("loading.label")}
       >
-        <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#d54c36] border-t-transparent" />
+        <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#3898b8] border-t-transparent" />
         <p className="text-xs font-semibold text-[#68737b]">{t("loading.label")}</p>
       </div>
     );
@@ -72,7 +72,7 @@ export function CartPage() {
     return (
       <div className="min-h-[75vh] bg-[#ffffff] flex flex-col justify-center">
         <div className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-[22px] bg-[#fff4f0] text-[#d54c36] border border-[#e3e6e8] shadow-xs">
+          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-[22px] bg-[#eef8fc] text-[#3898b8] border border-[#e3e6e8] shadow-xs">
             <ShoppingBag size={44} strokeWidth={1.75} />
           </div>
 
@@ -86,7 +86,7 @@ export function CartPage() {
           <Link
             href="/trips"
             style={{ color: "#ffffff" }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#d54c36] px-8 py-4 font-bold text-white shadow-lg shadow-[#d54c36]/20 transition-all hover:bg-[#b73d2b] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#3898b8] px-8 py-4 font-bold text-white shadow-lg shadow-[#3898b8]/20 transition-all hover:bg-[#247a9a] active:scale-[0.98]"
           >
             <Compass size={18} />
             <span>{t("empty.button")}</span>
@@ -105,7 +105,7 @@ export function CartPage() {
           <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#68737b]">
             <Link
               href="/"
-              className="flex items-center gap-1.5 transition-colors hover:text-[#d54c36]"
+              className="flex items-center gap-1.5 transition-colors hover:text-[#3898b8]"
             >
               <Home size={14} className="text-[#68737b]" />
               <span>{t("breadcrumb.home")}</span>
@@ -115,7 +115,7 @@ export function CartPage() {
             
             <Link
               href="/trips"
-              className="transition-colors hover:text-[#d54c36]"
+              className="transition-colors hover:text-[#3898b8]"
             >
               {t("breadcrumb.tours")}
             </Link>
@@ -129,7 +129,7 @@ export function CartPage() {
 
           <Link
             href="/trips"
-            className="text-xs font-semibold text-[#68737b] hover:text-[#d54c36] transition-colors"
+            className="text-xs font-semibold text-[#68737b] hover:text-[#3898b8] transition-colors"
           >
             {t("breadcrumb.addMore")}
           </Link>
@@ -146,7 +146,7 @@ export function CartPage() {
           className="mb-8 flex flex-col gap-1.5"
         >
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#d54c36]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#3898b8]">
               {t("header.eyebrow")}
             </span>
           </div>

@@ -111,8 +111,8 @@ export function AuthCard({
           {/* White Elevated Form Card */}
           <div className="rounded-[22px] border border-[#e3e6e8] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(38,50,59,0.06)]">
             <div className="mb-7">
-              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#fff4f0] px-3 py-1 text-xs font-bold text-[#d54c36] border border-[#e3e6e8]">
-                <Sparkles size={12} className="text-[#d54c36]" />
+              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#eef8fc] px-3 py-1 text-xs font-bold text-[#3898b8] border border-[#e3e6e8]">
+                <Sparkles size={12} className="text-[#3898b8]" />
                 <span>{eyebrow}</span>
               </div>
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#27323b]">

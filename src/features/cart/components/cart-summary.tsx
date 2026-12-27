@@ -51,12 +51,12 @@ export function CartSummary() {
     <div className="flex w-full flex-col gap-6 rounded-[22px] border border-[#e3e6e8] bg-white p-6 sm:p-7 shadow-[0_10px_30px_rgba(18,55,57,0.06)] lg:w-[420px]">
       <div className="flex items-center justify-between border-b border-[#e3e6e8] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[#d54c36]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eef8fc] text-[#3898b8]">
             <ShoppingBag size={17} />
           </div>
           <h2 className="font-heading text-lg font-extrabold text-[#27323b]">{t("title")}</h2>
         </div>
-        <span className="rounded-full bg-[#fff4f0] px-2.5 py-0.5 text-xs font-bold text-[#d54c36]">
+        <span className="rounded-full bg-[#eef8fc] px-2.5 py-0.5 text-xs font-bold text-[#3898b8]">
           {t("itemCount", { count: items.length })}
         </span>
       </div>
@@ -85,7 +85,7 @@ export function CartSummary() {
             <motion.div
               key={item.id}
               variants={summaryCardVariants}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-[#e3e6e8] bg-[#ffffff] p-3 transition-colors hover:bg-[#fff4f0]/50"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-[#e3e6e8] bg-[#ffffff] p-3 transition-colors hover:bg-[#eef8fc]/50"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#fafbfc]">
@@ -102,7 +102,7 @@ export function CartSummary() {
                     {item.trip.name}
                   </span>
                   <div className="flex items-center gap-1.5 text-[11px] text-[#68737b] font-medium">
-                    <CalendarDays size={12} className="text-[#d54c36]" />
+                    <CalendarDays size={12} className="text-[#3898b8]" />
                     <span>{formattedDate}</span>
                   </div>
                 </div>
@@ -162,7 +162,7 @@ export function CartSummary() {
           <span className="text-base font-bold text-[#27323b]">{t("total")}</span>
           <span className="text-[11px] text-[#68737b]">{t("taxesIncluded")}</span>
         </div>
-        <span className="font-heading text-2xl font-black text-[#d54c36]">
+        <span className="font-heading text-2xl font-black text-[#3898b8]">
           {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
             ? total > 0 
               ? t("priceWithCustom", {
@@ -179,7 +179,7 @@ export function CartSummary() {
         <Link
           href="/checkout"
           style={{ color: "#ffffff" }}
-          className="w-full rounded-full bg-[#d54c36] py-4 text-center text-sm sm:text-base font-bold text-white shadow-lg shadow-[#d54c36]/20 transition-all hover:bg-[#b73d2b] active:scale-[0.99] flex items-center justify-center gap-2"
+          className="w-full rounded-full bg-[#3898b8] py-4 text-center text-sm sm:text-base font-bold text-white shadow-lg shadow-[#3898b8]/20 transition-all hover:bg-[#247a9a] active:scale-[0.99] flex items-center justify-center gap-2"
         >
           <span>{t("checkout")}</span>
           <ArrowRight size={17} />
@@ -187,24 +187,24 @@ export function CartSummary() {
 
         <Link
           href="/trips"
-          className="text-center text-xs font-semibold text-[#68737b] hover:text-[#d54c36] transition-colors"
+          className="text-center text-xs font-semibold text-[#68737b] hover:text-[#3898b8] transition-colors"
         >
           {t("continueExploring")}
         </Link>
       </div>
 
       {/* Trust Badges */}
-      <div className="flex flex-col gap-2 rounded-2xl bg-[#fff4f0]/70 p-4 text-xs text-[#27323b] border border-[#e3e6e8]">
+      <div className="flex flex-col gap-2 rounded-2xl bg-[#eef8fc]/70 p-4 text-xs text-[#27323b] border border-[#e3e6e8]">
         <div className="flex items-center gap-2">
-          <Zap size={14} className="text-[#d54c36] shrink-0" />
+          <Zap size={14} className="text-[#3898b8] shrink-0" />
           <span>{t("trust.instantConfirmation")}</span>
         </div>
         <div className="flex items-center gap-2">
-          <ShieldCheck size={14} className="text-[#d54c36] shrink-0" />
+          <ShieldCheck size={14} className="text-[#3898b8] shrink-0" />
           <span>{t("trust.freeCancellation")}</span>
         </div>
         <div className="flex items-center gap-2">
-          <Lock size={14} className="text-[#d54c36] shrink-0" />
+          <Lock size={14} className="text-[#3898b8] shrink-0" />
           <span>{t("trust.secureCheckout")}</span>
         </div>
       </div>

@@ -150,7 +150,7 @@ export function AvailabilityDatePicker({
           type="button"
           onClick={prevMonth}
           disabled={isPrevDisabled}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#fff4f0] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#eef8fc] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-30"
           aria-label={t("previousMonth")}
         >
           <ChevronLeft size={18} />
@@ -159,7 +159,7 @@ export function AvailabilityDatePicker({
         <button
           type="button"
           onClick={nextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#fff4f0] hover:text-[var(--color-ocean)]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-deep-ocean)] transition-colors hover:bg-[#eef8fc] hover:text-[var(--color-ocean)]"
           aria-label={t("nextMonth")}
         >
           <ChevronRight size={18} />
@@ -193,9 +193,9 @@ export function AvailabilityDatePicker({
               disabled={disabled}
               onClick={() => onDateSelect(new Date(year, month, day))}
               className={`mx-auto flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-sm font-bold transition-all cursor-pointer
-                ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#d54c36]/30" : ""}
+                ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#3898b8]/30" : ""}
                 ${!selected && todayCell ? "border-2 border-[var(--color-ocean)] text-[var(--color-ocean)]" : ""}
-                ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#fff4f0] hover:text-[var(--color-ocean)]" : ""}
+                ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#eef8fc] hover:text-[var(--color-ocean)]" : ""}
                 ${disabled ? "cursor-not-allowed font-normal text-[#e3e6e8] line-through opacity-60" : ""}
               `}
             >

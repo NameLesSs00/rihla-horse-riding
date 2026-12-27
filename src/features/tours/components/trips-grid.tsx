@@ -58,7 +58,7 @@ export function TripsGrid({ trips, isLoading, error, onResetFilters }: TripsGrid
   if (trips.length === 0) {
     return (
       <div className="flex w-full flex-col items-center justify-center rounded-3xl border border-gray-200/80 bg-white p-12 sm:p-16 text-center shadow-xs">
-        <div className="flex size-14 items-center justify-center rounded-full bg-[#fff4f0] text-[#d54c36] mb-4">
+        <div className="flex size-14 items-center justify-center rounded-full bg-[#eef8fc] text-[#3898b8] mb-4">
           <Compass size={28} strokeWidth={1.8} />
         </div>
         <p className="text-lg font-extrabold text-[#27323b]">{t("noTripsTitle")}</p>
@@ -70,7 +70,7 @@ export function TripsGrid({ trips, isLoading, error, onResetFilters }: TripsGrid
             type="button"
             onClick={onResetFilters}
             style={{ color: "#ffffff" }}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#d54c36] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#b73d2b] hover:shadow-md active:scale-95 cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#3898b8] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#247a9a] hover:shadow-md active:scale-95 cursor-pointer"
           >
             <RotateCcw size={14} />
             <span>{t("resetFilters")}</span>

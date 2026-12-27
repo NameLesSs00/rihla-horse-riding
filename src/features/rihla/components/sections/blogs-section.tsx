@@ -74,8 +74,8 @@ export function BlogsSection() {
                   height: "56px",
                   margin: "0 auto 16px",
                   borderRadius: "16px",
-                  background: "#fff4f0",
-                  color: "#d54c36",
+                  background: "#eef8fc",
+                  color: "#3898b8",
                 }}
               >
                 <BookOpen size={24} strokeWidth={2} />

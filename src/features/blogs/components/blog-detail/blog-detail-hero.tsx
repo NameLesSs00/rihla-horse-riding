@@ -64,7 +64,7 @@ export function BlogDetailHero({
         </div>
 
         {/* Centerpiece Hero Photography Card */}
-        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e3e6e8] bg-[#fff4f0] shadow-sm">
+        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e3e6e8] bg-[#eef8fc] shadow-sm">
           <AppImage
             src={heroImageSrc}
             alt={title}

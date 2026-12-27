@@ -55,8 +55,8 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
           </div>
 
           <div
-            style={{ color: "#d54c36" }}
-            className="shrink-0 rounded-full border border-[#f5c7bf] bg-[#fff4f0] px-3 py-1 text-xs font-bold"
+            style={{ color: "#3898b8" }}
+            className="shrink-0 rounded-full border border-[#bde3f2] bg-[#eef8fc] px-3 py-1 text-xs font-bold"
           >
             {t("bestPrice")}
           </div>
@@ -67,7 +67,7 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
           {/* Duration */}
           <div className="flex items-center justify-between text-[#68737b]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[#d54c36]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eef8fc] text-[#3898b8]">
                 <Clock size={16} />
               </div>
               <span className="font-medium">{t("duration")}</span>
@@ -128,7 +128,7 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
             type="button"
             onClick={() => setIsModalOpen(true)}
             style={{ color: "#ffffff" }}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#d54c36] py-3.5 text-center text-sm font-bold shadow-[0_8px_20px_rgba(213,76,54,0.22)] transition-all hover:bg-[#b73d2b] active:scale-[0.99] sm:text-base"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-3.5 text-center text-sm font-bold shadow-[0_8px_20px_rgba(56,152,184,0.22)] transition-all hover:bg-[#247a9a] active:scale-[0.99] sm:text-base"
           >
             <Calendar size={18} />
             <span>{t("checkDatesAndBook")}</span>
@@ -152,15 +152,15 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
         {/* Guarantees List */}
         <div className="mt-5 flex flex-col gap-2.5 rounded-2xl border border-[#eceff1] bg-[#fafbfc] p-4 text-xs text-[#68737b]">
           <div className="flex items-center gap-2.5">
-            <Zap size={14} className="shrink-0 text-[#d54c36]" />
+            <Zap size={14} className="shrink-0 text-[#3898b8]" />
             <span>{t("instantConfirmation")}</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <ShieldCheck size={14} className="shrink-0 text-[#d54c36]" />
+            <ShieldCheck size={14} className="shrink-0 text-[#3898b8]" />
             <span>{t("freeCancellation")}</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Sparkles size={14} className="shrink-0 text-[#d54c36]" />
+            <Sparkles size={14} className="shrink-0 text-[#3898b8]" />
             <span>{t("bestPriceGuarantee")}</span>
           </div>
         </div>

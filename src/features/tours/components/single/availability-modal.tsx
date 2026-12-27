@@ -139,7 +139,7 @@ export function AvailabilityModal({
                 {trip.name}
               </h2>
               <div className="mt-0.5 flex items-center gap-2 text-xs text-[#68737b]">
-                <span className="flex items-center gap-1 font-semibold text-[#d54c36]">
+                <span className="flex items-center gap-1 font-semibold text-[#3898b8]">
                   <MapPin size={12} />
                   <span>{trip.destinationInfo?.name || "Hurghada"}</span>
                 </span>
@@ -174,7 +174,7 @@ export function AvailabilityModal({
             {/* Step 1: Calendar */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#d54c36] text-xs font-bold text-white shadow-xs">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3898b8] text-xs font-bold text-white shadow-xs">
                   1
                 </span>
                 <h3
@@ -198,7 +198,7 @@ export function AvailabilityModal({
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#d54c36] text-xs font-bold text-white shadow-xs">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3898b8] text-xs font-bold text-white shadow-xs">
                     2
                   </span>
                   <h3
@@ -257,7 +257,7 @@ export function AvailabilityModal({
                   disabled={!selectedDate}
                   onClick={handleProceedToCheckout}
                   style={{ color: "#ffffff" }}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#d54c36] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(213,76,54,0.22)] transition-all hover:bg-[#b73d2b] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(56,152,184,0.22)] transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>{t("proceedToCheckout")}</span>
                   <ArrowRight size={16} />
@@ -300,7 +300,7 @@ export function AvailabilityModal({
                 disabled={!selectedDate}
                 onClick={handleProceedToCheckout}
                 style={{ color: "#ffffff" }}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#d54c36] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(213,76,54,0.22)] transition-all hover:bg-[#b73d2b] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(56,152,184,0.22)] transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span>{t("proceedToCheckout")}</span>
                 <ArrowRight size={16} />

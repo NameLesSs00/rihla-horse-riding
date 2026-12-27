@@ -32,7 +32,7 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           {/* Destination Pill */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e3e6e8] bg-[#fff4f0] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e3e6e8] bg-[#eef8fc] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ocean)]">
             <MapPin size={13} className="text-[var(--color-ocean)]" />
             <span>{destinationName}, {t("country")}</span>
           </div>
@@ -59,15 +59,15 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           aria-label={mounted && isSaved ? t("removeSaved") : t("save")}
           className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm ${
             mounted && isSaved
-              ? "border-[#f5c7bf] bg-[#fff4f0] text-[#d54c36]"
-              : "border-[#e3e6e8] bg-white text-[#68737b] hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36]"
+              ? "border-[#bde3f2] bg-[#eef8fc] text-[#3898b8]"
+              : "border-[#e3e6e8] bg-white text-[#68737b] hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8]"
           }`}
         >
           <Heart
             size={16}
             className={`transition-colors ${
               mounted && isSaved
-                ? "fill-[#d54c36] text-[#d54c36]"
+                ? "fill-[#3898b8] text-[#3898b8]"
                 : "fill-none text-[#8c979f]"
             }`}
           />

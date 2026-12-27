@@ -39,12 +39,12 @@ export function CheckoutSummary({
     <div className="flex w-full flex-col gap-6 rounded-3xl border border-[#e3e6e8] bg-white p-6 shadow-[0_8px_30px_rgba(6,62,66,0.08)] sm:p-7 lg:w-[400px] xl:w-[420px]">
       <div className="flex items-center justify-between border-b border-[#e3e6e8] pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#fff4f0] text-[var(--color-ocean)]">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
             <ShoppingBag size={17} />
           </div>
           <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)]">{t("title")}</h2>
         </div>
-        <span className="rounded-full bg-[#fff4f0] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
+        <span className="rounded-full bg-[#eef8fc] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
           {items.length} {items.length === 1 ? "tour" : "tours"}
         </span>
       </div>
@@ -73,7 +73,7 @@ export function CheckoutSummary({
               key={item.id}
               className="flex items-start gap-3 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-3"
             >
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#fff4f0]">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#eef8fc]">
                 <AppImage
                   src={primaryImage?.imageUrl}
                   alt={item.trip.name}

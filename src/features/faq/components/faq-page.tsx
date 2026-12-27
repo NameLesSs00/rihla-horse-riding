@@ -85,11 +85,11 @@ export function FaqPage() {
             aria-label="Breadcrumb"
             className="mb-6 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:text-sm"
           >
-            <Link href="/" className="transition-colors hover:text-[#d54c36]">
+            <Link href="/" className="transition-colors hover:text-[#3898b8]">
               {t("breadcrumb.home")}
             </Link>
             <span className="text-[#c4ccd1]">/</span>
-            <span style={{ color: "#d54c36" }}>{t("breadcrumb.faq")}</span>
+            <span style={{ color: "#3898b8" }}>{t("breadcrumb.faq")}</span>
           </nav>
 
           <motion.div
@@ -123,7 +123,7 @@ export function FaqPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("search.placeholder")}
-                className="w-full rounded-[14px] border border-[#dce1e4] bg-white py-3.5 pl-11 pr-11 text-sm text-[#27323b] shadow-[0_6px_20px_rgba(38,50,59,0.05)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[#d54c36] focus:ring-4 focus:ring-[#d54c36]/10"
+                className="w-full rounded-[14px] border border-[#dce1e4] bg-white py-3.5 pl-11 pr-11 text-sm text-[#27323b] shadow-[0_6px_20px_rgba(38,50,59,0.05)] outline-none transition-all placeholder:text-[#8c979f] focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/10"
               />
               {searchQuery && (
                 <button
@@ -160,7 +160,7 @@ export function FaqPage() {
             <FaqSkeleton />
           ) : filteredQuestions.length === 0 ? (
             <div className="rounded-[22px] border border-[#e3e6e8] bg-[#fafbfc] p-10 text-center sm:p-14">
-              <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+              <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">
                 <Search size={22} />
               </div>
               <h3
@@ -189,8 +189,8 @@ export function FaqPage() {
                     layout
                     className={`group overflow-hidden rounded-[16px] border bg-white transition-all duration-200 ${
                       isOpen
-                        ? "border-[#d54c36]/45 shadow-[0_8px_24px_rgba(38,50,59,0.06)]"
-                        : "border-[#e3e6e8] shadow-[0_3px_10px_rgba(38,50,59,0.025)] hover:border-[#f0c7be]"
+                        ? "border-[#3898b8]/45 shadow-[0_8px_24px_rgba(38,50,59,0.06)]"
+                        : "border-[#e3e6e8] shadow-[0_3px_10px_rgba(38,50,59,0.025)] hover:border-[#bde3f2]"
                     }`}
                     transition={{ duration: 0.2, ease: "easeOut" }}
                   >
@@ -204,8 +204,8 @@ export function FaqPage() {
                       <span
                         className={`text-left text-[15px] font-bold transition-colors sm:text-base ${
                           isOpen
-                            ? "text-[#d54c36]"
-                            : "text-[#27323b] group-hover:text-[#d54c36]"
+                            ? "text-[#3898b8]"
+                            : "text-[#27323b] group-hover:text-[#3898b8]"
                         }`}
                       >
                         {item.text}
@@ -215,8 +215,8 @@ export function FaqPage() {
                         transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: "easeOut" }}
                         className={`shrink-0 ${
                           isOpen
-                            ? "text-[#d54c36]"
-                            : "text-[#8c979f] group-hover:text-[#d54c36]"
+                            ? "text-[#3898b8]"
+                            : "text-[#8c979f] group-hover:text-[#3898b8]"
                         }`}
                       >
                         <ChevronDown size={20} strokeWidth={2.2} />

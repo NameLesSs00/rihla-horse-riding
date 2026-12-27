@@ -130,7 +130,7 @@ export function GalleryGrid({ images }: GalleryGridProps) {
             aria-label={t("loadingMore")}
             className="mt-12 flex items-center justify-center py-6 text-slate-400"
           >
-            <Loader2 className="size-6 animate-spin text-[#d54c36]" />
+            <Loader2 className="size-6 animate-spin text-[#3898b8]" />
           </div>
         )}
       </div>

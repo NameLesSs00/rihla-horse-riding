@@ -57,11 +57,11 @@ export function SavedTripsPage() {
             aria-label="Breadcrumb"
             className="mb-5 flex items-center gap-2 text-xs font-semibold text-[#68737b] sm:text-sm"
           >
-            <Link href="/" className="transition-colors hover:text-[#d54c36]">
+            <Link href="/" className="transition-colors hover:text-[#3898b8]">
               {t("breadcrumb.home")}
             </Link>
             <span className="text-[#c4ccd1]">/</span>
-            <span style={{ color: "#d54c36" }}>
+            <span style={{ color: "#3898b8" }}>
               {t("breadcrumb.savedTrips")}
             </span>
           </nav>
@@ -78,7 +78,7 @@ export function SavedTripsPage() {
                 className="font-bold text-[#27323b]"
               >
                 Saved{" "}
-                <span style={{ color: "#d54c36" }}>Experiences</span>
+                <span style={{ color: "#3898b8" }}>Experiences</span>
               </h1>
               <p className="mt-3 text-[15px] leading-relaxed text-[#68737b] sm:text-base">
                 {t("hero.subtitle")}
@@ -89,15 +89,15 @@ export function SavedTripsPage() {
               <div className="flex shrink-0 items-center gap-2.5">
                 <Link
                   href="/trips"
-                  className="inline-flex min-h-[42px] items-center rounded-xl border border-[#e3e6e8] bg-white px-4 py-2 text-xs font-bold text-[#27323b] transition-colors hover:border-[#d54c36] hover:text-[#d54c36] sm:text-sm"
+                  className="inline-flex min-h-[42px] items-center rounded-xl border border-[#e3e6e8] bg-white px-4 py-2 text-xs font-bold text-[#27323b] transition-colors hover:border-[#3898b8] hover:text-[#3898b8] sm:text-sm"
                 >
                   {t("actions.exploreMore")}
                 </Link>
                 <button
                   type="button"
                   onClick={clearSavedTrips}
-                  style={{ color: "#b73d2b" }}
-                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#f5c7bf] bg-[#fff4f0] px-4 py-2 text-xs font-bold transition-colors hover:bg-[#ffe8e0] sm:text-sm"
+                  style={{ color: "#247a9a" }}
+                  className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#bde3f2] bg-[#eef8fc] px-4 py-2 text-xs font-bold transition-colors hover:bg-[#dff2fa] sm:text-sm"
                 >
                   <Trash2 size={14} />
                   <span>{t("actions.clearAll")}</span>
@@ -114,7 +114,7 @@ export function SavedTripsPage() {
           <SavedTripsSkeleton />
         ) : savedTrips.length === 0 ? (
           <div className="mx-auto flex max-w-md flex-col items-center py-14 text-center sm:py-20">
-            <div className="mb-5 grid size-14 place-items-center rounded-2xl bg-[#fff4f0] text-[#d54c36]">
+            <div className="mb-5 grid size-14 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">
               <Heart size={26} strokeWidth={2} />
             </div>
             <h2

@@ -26,7 +26,7 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
         }
       }}
       onClick={() => onExpand(image)}
-      className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f0c7be] hover:shadow-[0_14px_34px_rgba(38,50,59,0.1)]"
+      className="group relative cursor-pointer overflow-hidden rounded-[22px] border border-[#e3e6e8] bg-white shadow-[0_8px_24px_rgba(38,50,59,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#bde3f2] hover:shadow-[0_14px_34px_rgba(38,50,59,0.1)]"
     >
       {/* Image Canvas */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f0f2f3]">
@@ -45,13 +45,13 @@ export function GalleryCard({ image, onExpand }: GalleryCardProps) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#27323b]/65 via-[#27323b]/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* Floating Expand Icon Top Right */}
-        <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex size-10 items-center justify-center rounded-full bg-white text-[#d54c36] shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#d54c36] group-hover:text-white">
+        <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex size-10 items-center justify-center rounded-full bg-white text-[#3898b8] shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#3898b8] group-hover:text-white">
           <Maximize2 size={17} strokeWidth={2.2} />
         </div>
 
         {/* Minimal Enlarge Pill Bottom Left */}
         <div className="absolute bottom-4 left-4 hidden translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#d54c36] shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-[#3898b8] shadow-sm">
             <span>{t("viewFullPhoto")} ↗</span>
           </span>
         </div>

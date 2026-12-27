@@ -50,9 +50,9 @@ export function ContactMap() {
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-[#e3e6e8] bg-white/95 px-3.5 py-2 shadow-md backdrop-blur-md transition-colors hover:border-[#d54c36]"
+        className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-[#e3e6e8] bg-white/95 px-3.5 py-2 shadow-md backdrop-blur-md transition-colors hover:border-[#3898b8]"
       >
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#d54c36] text-white">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#3898b8] text-white">
           <MapPin size={12} />
         </span>
         <span className="truncate text-xs font-bold text-[#27323b]">

@@ -29,7 +29,7 @@ export function TripHighlights({ highlights }: TripHighlightsProps) {
         {parsedHighlights.map((highlight, index) => (
           <div
             key={index}
-            className="flex items-start gap-3 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4 transition-all hover:bg-[#fff4f0]"
+            className="flex items-start gap-3 rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4 transition-all hover:bg-[#eef8fc]"
           >
             <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-ocean)] text-white shadow-sm">
               <Check size={13} strokeWidth={3} />

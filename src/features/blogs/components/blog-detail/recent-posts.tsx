@@ -40,7 +40,7 @@ export function RecentPosts({ blogs, currentBlogId }: RecentPostsProps) {
             className="group flex gap-3.5 transition-all"
           >
             {/* Thumbnail */}
-            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-[#fff4f0]">
+            <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[14px] bg-[#eef8fc]">
               <AppImage
                 src={blog.imageUrl}
                 alt={blog.title}

@@ -128,7 +128,7 @@ export function SubmitReviewDialog({
                   onChange={(e) =>
                     setFormData({ ...formData, firstName: e.target.value })
                   }
-                  className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:outline-none focus:ring-2 focus:ring-[#d54c36]/15"
+                  className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:outline-none focus:ring-2 focus:ring-[#3898b8]/15"
                   placeholder="Enter your first name"
                 />
               </div>
@@ -147,7 +147,7 @@ export function SubmitReviewDialog({
                   onChange={(e) =>
                     setFormData({ ...formData, lastName: e.target.value })
                   }
-                  className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:outline-none focus:ring-2 focus:ring-[#d54c36]/15"
+                  className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:outline-none focus:ring-2 focus:ring-[#3898b8]/15"
                   placeholder="Enter your last name"
                 />
               </div>
@@ -169,7 +169,7 @@ export function SubmitReviewDialog({
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:outline-none focus:ring-2 focus:ring-[#d54c36]/15"
+                className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:outline-none focus:ring-2 focus:ring-[#3898b8]/15"
                 placeholder="your.email@example.com"
               />
             </div>
@@ -190,14 +190,14 @@ export function SubmitReviewDialog({
                   setFormData({ ...formData, comment: e.target.value })
                 }
                 rows={4}
-                className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#d54c36] focus:outline-none focus:ring-2 focus:ring-[#d54c36]/15"
+                className="w-full rounded-[10px] border border-[#dce1e4] bg-white px-3.5 py-2.5 text-sm text-[#27323b] transition-colors placeholder:text-[#8c979f] focus:border-[#3898b8] focus:outline-none focus:ring-2 focus:ring-[#3898b8]/15"
                 placeholder="Share your experience with us..."
               />
             </div>
 
             {/* Error Message */}
             {submitMutation.isError && (
-              <div className="rounded-[10px] border border-[#f5c7bf] bg-[#fff4f0] p-3 text-sm text-[#b73d2b]">
+              <div className="rounded-[10px] border border-[#bde3f2] bg-[#eef8fc] p-3 text-sm text-[#247a9a]">
                 Failed to submit review. Please try again.
               </div>
             )}
@@ -216,7 +216,7 @@ export function SubmitReviewDialog({
               type="button"
               onClick={handleClose}
               disabled={submitMutation.isPending}
-              className="flex-1 rounded-[12px] border border-[#d54c36]/35 bg-white px-5 py-3 text-sm font-bold text-[#d54c36] transition-colors hover:bg-[#fff4f0] disabled:opacity-50"
+              className="flex-1 rounded-[12px] border border-[#3898b8]/35 bg-white px-5 py-3 text-sm font-bold text-[#3898b8] transition-colors hover:bg-[#eef8fc] disabled:opacity-50"
             >
               Cancel
             </button>
@@ -224,7 +224,7 @@ export function SubmitReviewDialog({
               type="submit"
               disabled={submitMutation.isPending}
               style={{ color: "#ffffff" }}
-              className="flex flex-1 items-center justify-center gap-2 rounded-[12px] bg-[#d54c36] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#b73d2b] disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-[12px] bg-[#3898b8] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#247a9a] disabled:opacity-50"
             >
               {submitMutation.isPending ? (
                 <>

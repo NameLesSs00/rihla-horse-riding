@@ -127,12 +127,12 @@ export function TourCard({ trip }: TourCardProps) {
           {/* Metadata Row (.tourmeta) */}
           <div className="mb-2 flex items-center gap-3 text-[13px] text-[#68737b]">
             <div className="flex items-center gap-1.5 truncate">
-              <MapPin className="size-3.5 shrink-0 text-[#d54c36]" />
+              <MapPin className="size-3.5 shrink-0 text-[#3898b8]" />
               <span className="truncate">{trip.destinationInfo?.name || "Hurghada"}</span>
             </div>
             {trip.durationValue > 0 && (
               <div className="flex items-center gap-1.5 shrink-0">
-                <Clock className="size-3.5 shrink-0 text-[#d54c36]" />
+                <Clock className="size-3.5 shrink-0 text-[#3898b8]" />
                 <span>
                   {trip.durationValue} {trip.durationTypeName}
                 </span>
@@ -141,7 +141,7 @@ export function TourCard({ trip }: TourCardProps) {
           </div>
 
           {/* Trip Title */}
-          <h3 className="font-heading mb-2.5 line-clamp-2 text-[23px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#27323b] transition-colors group-hover:text-[#d54c36]">
+          <h3 className="font-heading mb-2.5 line-clamp-2 text-[23px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#27323b] transition-colors group-hover:text-[#3898b8]">
             {trip.name}
           </h3>
 
@@ -159,7 +159,7 @@ export function TourCard({ trip }: TourCardProps) {
               <div className="flex items-baseline gap-1">
                 {formattedPrice ? (
                   <>
-                    <strong className="font-heading text-[26px] font-extrabold leading-[1.1] tracking-[-0.05em] text-[#d54c36]">
+                    <strong className="font-heading text-[26px] font-extrabold leading-[1.1] tracking-[-0.05em] text-[#3898b8]">
                       {formattedPrice}
                     </strong>
                     <span className="text-[11px] text-[#68737b]">
@@ -167,7 +167,7 @@ export function TourCard({ trip }: TourCardProps) {
                     </span>
                   </>
                 ) : (
-                  <strong className="font-heading text-lg font-extrabold leading-tight text-[#d54c36]">
+                  <strong className="font-heading text-lg font-extrabold leading-tight text-[#3898b8]">
                     {t("contactForPrice")}
                   </strong>
                 )}
@@ -183,13 +183,13 @@ export function TourCard({ trip }: TourCardProps) {
                 title={t("checkAvailability")}
                 className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
                   isInCart
-                    ? "border-[#d54c36] bg-[#fff4f0] text-[#d54c36]"
-                    : "border-[#e3e6e8] bg-white text-[#27323b] hover:border-[#d54c36] hover:bg-[#fff4f0] hover:text-[#d54c36]"
+                    ? "border-[#3898b8] bg-[#eef8fc] text-[#3898b8]"
+                    : "border-[#e3e6e8] bg-white text-[#27323b] hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8]"
                 }`}
               >
                 <ShoppingCart size={17} />
                 {isInCart && (
-                  <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#d54c36] ring-2 ring-white" />
+                  <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#3898b8] ring-2 ring-white" />
                 )}
               </button>
 
@@ -199,7 +199,7 @@ export function TourCard({ trip }: TourCardProps) {
                 onClick={seedTripCache}
                 onMouseEnter={seedTripCache}
                 style={{ color: "#ffffff" }}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#d54c36] px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#b73d2b] active:scale-95 cursor-pointer"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#3898b8] px-4 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[#247a9a] active:scale-95 cursor-pointer"
               >
                 <span>{t("bookNow")}</span>
                 <span className="text-base leading-none" aria-hidden="true">→</span>
