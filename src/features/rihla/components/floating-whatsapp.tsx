@@ -7,8 +7,8 @@ import { getWhatsAppUrl } from "@/src/shared/config/site-settings";
 export function FloatingWhatsApp() {
   const whatsappNumber = useSiteSetting("site.contact.whatsappNumber");
   const whatsappHref =
-    getWhatsAppUrl(whatsappNumber || "201215178863") ||
-    "https://wa.me/201215178863";
+    getWhatsAppUrl(whatsappNumber || "201000000000") ||
+    "https://wa.me/201000000000";
 
   return (
     <a

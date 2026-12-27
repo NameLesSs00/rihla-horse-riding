@@ -38,8 +38,8 @@ export function ContactForm() {
 
     const composedMessage = `Hello Soul Horses Hurghada!\nName: ${form.name.trim()}\nWhatsApp: ${form.whatsapp.trim()}\nMessage: ${form.message.trim()}`;
     const whatsappHref =
-      getWhatsAppUrl(whatsappNumber || "201215178863", composedMessage) ||
-      `https://wa.me/201215178863?text=${encodeURIComponent(composedMessage)}`;
+      getWhatsAppUrl(whatsappNumber || "201000000000", composedMessage) ||
+      `https://wa.me/201000000000?text=${encodeURIComponent(composedMessage)}`;
 
     window.open(whatsappHref, "_blank", "noopener,noreferrer");
   };

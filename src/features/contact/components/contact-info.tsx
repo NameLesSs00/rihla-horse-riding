@@ -34,9 +34,9 @@ export function ContactInfo() {
   const settings = useSiteSettings();
 
   const whatsappRaw =
-    getSiteSetting(settings, "site.contact.whatsappNumber") || "201215178863";
+    getSiteSetting(settings, "site.contact.whatsappNumber") || "201000000000";
   const whatsappHref =
-    getWhatsAppUrl(whatsappRaw) || "https://wa.me/201215178863";
+    getWhatsAppUrl(whatsappRaw) || "https://wa.me/201000000000";
   const phoneDisplay =
     getSiteSetting(settings, "site.contact.phones.primaryDisplay") ||
     getSiteSetting(settings, "site.contact.phones.primary");

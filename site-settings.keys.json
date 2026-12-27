@@ -1,7 +1,7 @@
 [
   {
     "key": "site.brand.name",
-    "value": "Rihla Horse Riding"
+    "value": "Soul Horses Hurghada"
   },
   {
     "key": "site.brand.tagline",
@@ -9,31 +9,31 @@
   },
   {
     "key": "site.contact.whatsappNumber",
-    "value": "201215178863"
+    "value": "201000000000"
   },
   {
     "key": "site.contact.phones.primary",
-    "value": "+201215178863"
+    "value": "+201000000000"
   },
   {
     "key": "site.contact.phones.primaryDisplay",
-    "value": "+20 121 517 8863"
+    "value": "+20 100 000 0000"
   },
   {
     "key": "site.contact.phones.secondary",
-    "value": "+201111111111"
+    "value": "+201000000001"
   },
   {
     "key": "site.contact.phones.secondaryDisplay",
-    "value": "+20 111 111 1111"
+    "value": "+20 100 000 0001"
   },
   {
     "key": "site.contact.emails.primary",
-    "value": "info@zabaragedae.com"
+    "value": "info@soulhorseshurghada.com"
   },
   {
     "key": "site.contact.emails.secondary",
-    "value": "bookings@zabaragedae.com"
+    "value": "bookings@soulhorseshurghada.com"
   },
   {
     "key": "site.contact.address.street",
@@ -57,11 +57,11 @@
   },
   {
     "key": "site.contact.address.full",
-    "value": "Hurghada, El Kawthar, Egypt"
+    "value": "Hurghada, Red Sea, Egypt"
   },
   {
     "key": "site.contact.mapsUrl",
-    "value": "https://www.google.com/maps/search/?api=1&query=Hurghada%20El%20Kawthar%2C%20Egypt"
+    "value": "https://www.google.com/maps/search/?api=1&query=Hurghada%20Red%20Sea%2C%20Egypt"
   },
   {
     "key": "site.contact.geo.latitude",
@@ -73,19 +73,19 @@
   },
   {
     "key": "site.social.facebookUrl",
-    "value": "https://www.facebook.com/share/1F6f2ijsEH/"
+    "value": "https://www.facebook.com/soulhorseshurghada"
   },
   {
     "key": "site.social.instagramUrl",
-    "value": "https://www.instagram.com/zabargabhurghadatours?hvrq=MXNod25sbzE3Y2l4Nw=="
+    "value": "https://www.instagram.com/soulhorseshurghada"
   },
   {
     "key": "site.social.tiktokUrl",
-    "value": "https://www.tiktok.com/@zabargabhurghadat?_r=1&_t=ZS-9CArTKTESWs"
+    "value": "https://www.tiktok.com/@soulhorseshurghada"
   },
   {
     "key": "site.social.snapchatUrl",
-    "value": "https://www.snapchat.com/add/zabargadtours?share_id=jpTAe1yPoo4&locale=en-EG"
+    "value": "https://www.snapchat.com/add/soulhorseshurghada"
   },
   {
     "key": "site.social.tripAdvisorUrl",
