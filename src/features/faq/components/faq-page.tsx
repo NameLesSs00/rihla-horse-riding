@@ -28,25 +28,14 @@ export function FaqPage() {
   const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
-  const faqT = useTranslations("FAQ");
   const shouldReduceMotion = useReducedMotion();
-  const { data: questions, isLoading } = useQuestionsQuery();
+  const { data: questions, isLoading, error, refetch } = useQuestionsQuery();
   const whatsappNumber = useSiteSetting("site.contact.whatsappNumber");
   const whatsappHref =
     getWhatsAppUrl(whatsappNumber || "201215178863") ||
     "https://wa.me/201215178863";
 
-  const defaultQuestions: Question[] = [
-    { id: 1, text: faqT("defaults.q1"), answer: faqT("defaults.a1") },
-    { id: 2, text: faqT("defaults.q2"), answer: faqT("defaults.a2") },
-    { id: 3, text: faqT("defaults.q3"), answer: faqT("defaults.a3") },
-    { id: 4, text: faqT("defaults.q4"), answer: faqT("defaults.a4") },
-    { id: 5, text: faqT("defaults.q5"), answer: faqT("defaults.a5") },
-    { id: 6, text: faqT("defaults.q6"), answer: faqT("defaults.a6") },
-  ];
-
-  const activeQuestions: Question[] =
-    questions && questions.length > 0 ? questions : defaultQuestions;
+  const activeQuestions: Question[] = questions ?? [];
 
   const filteredQuestions = activeQuestions.filter((item) => {
     if (!searchQuery.trim()) return true;
@@ -158,6 +147,43 @@ export function FaqPage() {
 
           {isLoading && !questions ? (
             <FaqSkeleton />
+          ) : error ? (
+            <div className="rounded-[22px] border border-[#e3e6e8] bg-[#fafbfc] p-10 text-center sm:p-14">
+              <h3
+                style={{ fontSize: "19px", lineHeight: 1.3 }}
+                className="font-bold text-[#27323b]"
+              >
+                FAQs could not be loaded right now
+              </h3>
+              <button
+                type="button"
+                onClick={() => void refetch()}
+                style={{ color: "#ffffff" }}
+                className="button mt-5 min-h-[42px] px-5 py-2.5 text-sm"
+              >
+                Try again
+              </button>
+            </div>
+          ) : activeQuestions.length === 0 ? (
+            <div className="rounded-[22px] border border-[#e3e6e8] bg-[#fafbfc] p-10 text-center sm:p-14">
+              <h3
+                style={{ fontSize: "19px", lineHeight: 1.3 }}
+                className="font-bold text-[#27323b]"
+              >
+                No FAQs available yet
+              </h3>
+              <p className="mx-auto mt-2 max-w-[420px] text-sm text-[#68737b]">
+                We&apos;re adding answers to our most common questions. In the
+                meantime, feel free to contact our team directly.
+              </p>
+              <Link
+                href="/contact-us"
+                style={{ color: "#ffffff" }}
+                className="button mt-5 min-h-[42px] px-5 py-2.5 text-sm"
+              >
+                Contact us
+              </Link>
+            </div>
           ) : filteredQuestions.length === 0 ? (
             <div className="rounded-[22px] border border-[#e3e6e8] bg-[#fafbfc] p-10 text-center sm:p-14">
               <div className="mx-auto mb-3 grid size-12 place-items-center rounded-2xl bg-[#eef8fc] text-[#3898b8]">

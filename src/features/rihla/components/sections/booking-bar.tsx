@@ -1,43 +1,73 @@
 "use client";
 
-interface BookingBarProps {
-  ride: string;
-  date: string;
-  guests: string;
-  minDate: string;
-  onRideChange: (value: string) => void;
-  onDateChange: (value: string) => void;
-  onGuestsChange: (value: string) => void;
-  onSubmit: () => void;
-}
+import { useState, useSyncExternalStore } from "react";
 
-export function BookingBar({
-  ride,
-  date,
-  guests,
-  minDate,
-  onRideChange,
-  onDateChange,
-  onGuestsChange,
-  onSubmit,
-}: BookingBarProps) {
+import { useRouter } from "@/src/i18n/navigation";
+import { useTripTypesQuery } from "@/src/features/tours/api/get-trip-types";
+
+const subscribeNoop = () => () => {};
+const getTodayIso = () => new Date().toISOString().split("T")[0];
+const getServerTodayIso = () => "";
+
+export function BookingBar() {
+  const router = useRouter();
+  const { data: tripTypes = [] } = useTripTypesQuery();
+  const [selectedTypeId, setSelectedTypeId] = useState("");
+  const [date, setDate] = useState("");
+  const [guests, setGuests] = useState("2");
+
+  const minDate = useSyncExternalStore(
+    subscribeNoop,
+    getTodayIso,
+    getServerTodayIso,
+  );
+
+  function handleSearch() {
+    const params = new URLSearchParams();
+
+    if (selectedTypeId) {
+      params.set("typeId", selectedTypeId);
+    }
+
+    if (date) {
+      params.set("date", date);
+    }
+
+    if (guests) {
+      params.set("guests", guests);
+    }
+
+    const query = params.toString();
+    router.push(query ? `/trips?${query}` : "/trips");
+  }
+
   return (
     <div className="wrap booking-wrap" id="ride-booking">
-      <div className="booking" aria-label="Find your horseback experience">
+      <form
+        className="booking"
+        aria-label="Filter horseback experiences"
+        onSubmit={(event) => {
+          event.preventDefault();
+          handleSearch();
+        }}
+      >
         <div className="bookfield">
           <span className="field-icon" aria-hidden="true">
             ♞
           </span>
           <div className="field-text">
-            <label htmlFor="ride">Select a ride</label>
+            <label htmlFor="ride-type">Experience type</label>
             <select
-              id="ride"
-              value={ride}
-              onChange={(event) => onRideChange(event.target.value)}
+              id="ride-type"
+              value={selectedTypeId}
+              onChange={(event) => setSelectedTypeId(event.target.value)}
             >
-              <option>Sea horseback ride</option>
-              <option>Desert horseback ride</option>
-              <option value="Not decided yet">Help me choose</option>
+              <option value="">All experiences</option>
+              {tripTypes.map((tripType) => (
+                <option key={tripType.id} value={String(tripType.id)}>
+                  {tripType.name}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -45,13 +75,13 @@ export function BookingBar({
         <div className="bookfield">
           <span className="field-icon date" aria-hidden="true" />
           <div className="field-text">
-            <label htmlFor="date">Your preferred date</label>
+            <label htmlFor="ride-date">Your preferred date</label>
             <input
               type="date"
-              id="date"
+              id="ride-date"
               min={minDate}
               value={date}
-              onChange={(event) => onDateChange(event.target.value)}
+              onChange={(event) => setDate(event.target.value)}
             />
           </div>
         </div>
@@ -59,25 +89,25 @@ export function BookingBar({
         <div className="bookfield">
           <span className="field-icon guests" aria-hidden="true" />
           <div className="field-text">
-            <label htmlFor="guests">Number of riders</label>
+            <label htmlFor="ride-guests">Number of riders</label>
             <select
-              id="guests"
+              id="ride-guests"
               value={guests}
-              onChange={(event) => onGuestsChange(event.target.value)}
+              onChange={(event) => setGuests(event.target.value)}
             >
-              <option>1 rider</option>
-              <option>2 riders</option>
-              <option>3 riders</option>
-              <option>4 riders</option>
-              <option>5+ riders</option>
+              <option value="1">1 rider</option>
+              <option value="2">2 riders</option>
+              <option value="3">3 riders</option>
+              <option value="4">4 riders</option>
+              <option value="5">5+ riders</option>
             </select>
           </div>
         </div>
 
-        <button type="button" className="button" onClick={onSubmit}>
-          Plan my ride
+        <button type="submit" className="button">
+          Find trips
         </button>
-      </div>
+      </form>
     </div>
   );
 }

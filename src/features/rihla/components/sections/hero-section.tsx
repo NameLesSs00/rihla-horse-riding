@@ -4,6 +4,7 @@ import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
+import { Link } from "@/src/i18n/navigation";
 import { usePublicHeroImagesQuery } from "@/src/features/rihla/api/get-hero-images";
 import { heroSlides as fallbackSlides } from "@/src/features/rihla/data/homepage-data";
 import { getImageUrl } from "@/src/shared/config/api";
@@ -13,8 +14,7 @@ const AUTO_SWITCH_MS = 6000;
 
 interface HeroSectionProps {
   slideIndex: number;
-  onSelectSlide: (index: number, ride: string) => void;
-  onOpenBooking: () => void;
+  onSelectSlide: (index: number) => void;
 }
 
 interface NormalizedHeroSlide {
@@ -48,7 +48,6 @@ function splitHeadline(text: string): { prefix: string; accent: string } {
 export function HeroSection({
   slideIndex,
   onSelectSlide,
-  onOpenBooking,
 }: HeroSectionProps) {
   const { data: backendImages = [] } = usePublicHeroImagesQuery();
 
@@ -98,7 +97,7 @@ export function HeroSection({
 
     const timer = window.setTimeout(() => {
       const nextIndex = (safeIndex + 1) % slides.length;
-      onSelectSlide(nextIndex, slides[nextIndex].ride);
+      onSelectSlide(nextIndex);
     }, AUTO_SWITCH_MS);
 
     return () => window.clearTimeout(timer);
@@ -134,16 +133,12 @@ export function HeroSection({
           </h1>
           <p>{slide.description}</p>
           <div className="hero-actions">
-            <a href="#experiences" className="button">
+            <Link href="/trips" className="button">
               Explore our rides
-            </a>
-            <button
-              type="button"
-              className="button white"
-              onClick={onOpenBooking}
-            >
-              Plan your adventure
-            </button>
+            </Link>
+            <Link href="/contact-us" className="button white">
+              Contact us
+            </Link>
           </div>
         </div>
       </div>
@@ -156,7 +151,7 @@ export function HeroSection({
               className={`hero-slide ${safeIndex === index ? "active" : ""}`}
               aria-pressed={safeIndex === index}
               key={item.id}
-              onClick={() => onSelectSlide(index, item.ride)}
+              onClick={() => onSelectSlide(index)}
             >
               <Image
                 src={item.imageUrl}

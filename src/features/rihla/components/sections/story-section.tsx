@@ -2,13 +2,10 @@
 
 import Image from "next/image";
 
+import { Link } from "@/src/i18n/navigation";
 import { RihlaReveal } from "@/src/features/rihla/components/rihla-reveal";
 
-interface StorySectionProps {
-  onOpenBooking: () => void;
-}
-
-export function StorySection({ onOpenBooking }: StorySectionProps) {
+export function StorySection() {
   return (
     <RihlaReveal>
       <section className="about" id="our-story">
@@ -85,9 +82,9 @@ export function StorySection({ onOpenBooking }: StorySectionProps) {
                 </div>
               </div>
             </div>
-            <button type="button" className="button" onClick={onOpenBooking}>
-              Plan your ride
-            </button>
+            <Link href="/trips" className="button">
+              Explore our rides
+            </Link>
           </div>
         </div>
       </section>
