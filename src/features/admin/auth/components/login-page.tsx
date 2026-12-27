@@ -81,7 +81,7 @@ export function LoginPage() {
             />
             <button
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute bottom-0 right-1 grid size-12 place-items-center text-[#607476] transition hover:text-[#075c61]"
+              className="absolute bottom-0 right-1 grid size-12 place-items-center text-[#68737b] transition hover:text-[#3898b8]"
               onClick={() => setShowPassword((current) => !current)}
               type="button"
             >
@@ -90,7 +90,7 @@ export function LoginPage() {
           </div>
           <div className="mt-3 flex justify-end">
             <Link
-              className="text-xs font-bold text-[#075c61] transition hover:underline"
+              className="text-xs font-bold text-[#3898b8] transition hover:text-[#247a9a] hover:underline"
               href="/admin/forgot-password"
             >
               Forgot password?
@@ -105,7 +105,7 @@ export function LoginPage() {
         ) : null}
 
         <button
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#075c61] px-5 text-sm font-bold text-white shadow-md shadow-[#075c61]/20 transition-all hover:bg-[#08484d] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3898b8] px-5 text-sm font-bold text-white shadow-md shadow-[#3898b8]/20 transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
           disabled={loginMutation.isPending}
           type="submit"
         >

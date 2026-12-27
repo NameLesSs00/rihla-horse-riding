@@ -19,7 +19,6 @@ import {
   X,
   Users,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -233,17 +232,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-black/5 bg-white px-4 sm:px-6 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#e3e6e8] bg-white px-4 sm:px-6 lg:hidden">
           <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
-            <Image
-              src="/logo-emblem.png"
-              alt="Rihla Horse Riding"
-              width={38}
-              height={38}
-              unoptimized
-              className="size-[38px] object-contain"
-            />
-            <span className="font-heading text-base font-extrabold tracking-tight text-[#27323b]">Rihla</span>
+            <span
+              aria-hidden="true"
+              className="grid size-9 place-items-center rounded-full bg-[#3898b8] font-heading text-lg font-extrabold text-white shadow-sm -rotate-6"
+            >
+              R
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-heading text-lg font-extrabold tracking-tight text-[#27323b]">
+                rihla.
+              </span>
+              <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-[#68737b]">
+                Horse riding Hurghada
+              </span>
+            </span>
           </Link>
           <button
             aria-label={isMobileOpen ? "Close admin menu" : "Open admin menu"}
@@ -295,15 +299,20 @@ function AdminSidebar({
     <>
       <div>
         <Link href="/" aria-label="Go to website" className="flex items-center gap-2.5">
-          <Image
-            src="/logo-emblem.png"
-            alt="Rihla Horse Riding"
-            width={44}
-            height={44}
-            unoptimized
-            className="size-[44px] object-contain"
-          />
-          <span className="font-heading text-lg font-extrabold tracking-tight text-[#27323b]">Rihla</span>
+          <span
+            aria-hidden="true"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-[#3898b8] font-heading text-xl font-extrabold text-white shadow-sm -rotate-6"
+          >
+            R
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-heading text-xl font-extrabold tracking-tight text-[#27323b]">
+              rihla.
+            </span>
+            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#68737b]">
+              Horse riding Hurghada
+            </span>
+          </span>
         </Link>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-ocean)]">Admin panel</p>
         <p className="mt-2 text-sm text-[var(--color-deep-ocean)]">

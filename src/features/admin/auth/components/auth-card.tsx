@@ -1,6 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ShieldCheck, Zap, Compass, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Compass, ShieldCheck, Sparkles, Zap } from "lucide-react";
+
+function RihlaMark({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <span
+        aria-hidden="true"
+        className="grid size-10 shrink-0 place-items-center rounded-full bg-[#3898b8] font-heading text-xl font-extrabold text-white shadow-md -rotate-6"
+      >
+        R
+      </span>
+      <span className="flex flex-col leading-none">
+        <span
+          className={`font-heading text-2xl font-extrabold tracking-[-0.04em] ${
+            dark ? "text-[#27323b]" : "text-white"
+          }`}
+        >
+          rihla.
+        </span>
+        <span
+          className={`mt-1 text-[9px] font-bold uppercase tracking-[0.12em] ${
+            dark ? "text-[#68737b]" : "text-white/75"
+          }`}
+        >
+          Horse riding Hurghada
+        </span>
+      </span>
+    </span>
+  );
+}
 
 export function AuthCard({
   children,
@@ -14,111 +43,79 @@ export function AuthCard({
   subtitle: string;
 }) {
   return (
-    <section className="grid min-h-screen w-full bg-[#FAFAFA] lg:grid-cols-[1.1fr_0.9fr]">
-      {/* ─── Left Side: Visual Hero Image & Branding ─── */}
-      <div className="relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between p-12 xl:p-16 text-white min-h-screen">
-        {/* Real Hero Image */}
+    <section className="grid min-h-screen w-full bg-[#fafbfc] lg:grid-cols-[1.1fr_0.9fr]">
+      {/* Left Side: Visual Hero Image & Rihla Branding */}
+      <div className="relative hidden min-h-screen overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
         <Image
           src="/rihla/hero-v3-sea.webp"
-          alt="Rihla Horse Riding"
+          alt="Rihla Horse Riding in Hurghada"
           fill
           priority
           sizes="55vw"
-          className="object-cover"
+          className="object-cover object-[center_20%]"
         />
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#26323b]/95 via-[#26323b]/65 to-[#26323b]/40" />
+        {/* Slate Gradient Overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#1f2933]/92 via-[#1f2933]/55 to-[#1f2933]/30"
+        />
 
-        {/* Top: Logo & Badge */}
-        <div className="relative z-10 flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center rounded-2xl border border-white/80 bg-white p-2 shadow-lg transition-opacity hover:opacity-90"
-          >
-            <Image
-              src="/Logo.png"
-              alt="Rihla Horse Riding"
-              width={817}
-              height={909}
-              priority
-              unoptimized
-              className="h-auto w-[86px] object-contain"
-            />
+        {/* Top Bar: Rihla Brand Mark */}
+        <div className="relative z-10 flex items-center justify-between gap-4">
+          <Link href="/" className="transition-opacity hover:opacity-90">
+            <RihlaMark />
           </Link>
-
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold tracking-wide text-white backdrop-blur-md border border-white/20">
-            <ShieldCheck size={13} className="text-[#efa153]" />
-            <span>Admin Workspace</span>
-          </span>
         </div>
 
-        {/* Bottom Content: Headline, Text & Trust Chips */}
+        {/* Bottom Content */}
         <div className="relative z-10 max-w-[540px]">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#efa153]/20 px-3.5 py-1 text-xs font-bold text-[#efa153] border border-[#efa153]/35 backdrop-blur-md">
-            <Sparkles size={13} />
-            <span>Management Portal</span>
-          </div>
-
-          <h1 className="font-heading text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight">
-            Manage unforgettable Red Sea travel experiences.
+          <h1 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
+            Manage unforgettable horseback experiences in Hurghada.
           </h1>
 
-          <p className="mt-4 text-base xl:text-lg leading-relaxed text-white/80">
-            Secure administration console for tour itineraries, real-time booking vouchers, customer reviews, and daily excursions operations.
+          <p className="mt-4 text-base leading-relaxed text-white/80 xl:text-lg">
+            Administration console for sea and desert rides, bookings, gallery
+            moments, reviews, FAQs, and site settings.
           </p>
 
-          {/* Micro Feature Pills */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold text-white/90">
-            <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-md border border-white/10">
-              <Zap size={13} className="text-[#efa153]" />
+          <div className="mt-8 flex flex-wrap items-center gap-2.5 text-xs font-semibold text-white/90">
+            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-md">
+              <Zap size={13} className="text-[#bae6f7]" />
               <span>Real-Time Bookings</span>
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-md border border-white/10">
-              <Compass size={13} className="text-[#a7d8cf]" />
-              <span>Tour Moderation</span>
+            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-md">
+              <Compass size={13} className="text-[#bae6f7]" />
+              <span>Rides &amp; Gallery</span>
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-md border border-white/10">
-              <ShieldCheck size={13} className="text-emerald-400" />
-              <span>Encrypted Session</span>
+            <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-md">
+              <ShieldCheck size={13} className="text-emerald-300" />
+              <span>Secure Session</span>
             </span>
           </div>
         </div>
       </div>
 
-      {/* ─── Right Side: Auth Form Card ─── */}
+      {/* Right Side: Clean Form Card */}
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#fafbfc] p-6 sm:p-10 lg:p-12">
         <div className="w-full max-w-[440px]">
-          
-          {/* Mobile Logo (only shown on small screens when left banner is hidden) */}
+          {/* Mobile Brand Mark */}
           <div className="mb-8 flex items-center justify-center lg:hidden">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center rounded-2xl border border-[#e3e6e8] bg-white p-2 shadow-sm"
-            >
-              <Image
-                src="/Logo.png"
-                alt="Rihla Horse Riding"
-                width={817}
-                height={909}
-                priority
-                unoptimized
-                className="h-auto w-[104px] object-contain"
-              />
+            <Link href="/" className="transition-opacity hover:opacity-90">
+              <RihlaMark dark />
             </Link>
           </div>
 
-          {/* White Elevated Form Card */}
-          <div className="rounded-[22px] border border-[#e3e6e8] bg-white p-7 sm:p-9 shadow-[0_12px_40px_rgba(38,50,59,0.06)]">
+          <div className="rounded-[24px] border border-[#e3e6e8] bg-white p-7 shadow-[0_14px_40px_rgba(38,50,59,0.06)] sm:p-9">
             <div className="mb-7">
-              <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#eef8fc] px-3 py-1 text-xs font-bold text-[#3898b8] border border-[#e3e6e8]">
-                <Sparkles size={12} className="text-[#3898b8]" />
+              <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#bde3f2] bg-[#eef8fc] px-3 py-1 text-xs font-bold text-[#3898b8]">
+                <Sparkles size={12} />
                 <span>{eyebrow}</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#27323b]">
+              <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#27323b] sm:text-3xl">
                 {title}
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-[#607476] leading-relaxed">
+              <p className="mt-2 text-xs leading-relaxed text-[#68737b] sm:text-sm">
                 {subtitle}
               </p>
             </div>
@@ -126,17 +123,15 @@ export function AuthCard({
             {children}
           </div>
 
-          {/* Back to Home Link */}
           <div className="mt-6 text-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#607476] hover:text-[#075c61] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#68737b] transition-colors hover:text-[#3898b8]"
             >
               <ArrowLeft size={13} />
               <span>Back to public website</span>
             </Link>
           </div>
-
         </div>
       </div>
     </section>
