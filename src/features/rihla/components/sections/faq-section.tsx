@@ -12,7 +12,7 @@ export function FaqSection() {
     isLoading: isFaqLoading,
     error: faqError,
     refetch: refetchFaq,
-  } = useQuestionsQuery({ pageSize: 20, pageNumber: 1 });
+  } = useQuestionsQuery({ pageSize: 6, pageNumber: 1 });
 
   return (
     <RihlaReveal>
@@ -59,7 +59,7 @@ export function FaqSection() {
             ) : backendQuestions.length === 0 ? (
               <p className="demo-note">No FAQs available yet.</p>
             ) : (
-              backendQuestions.map((question, index) => (
+              backendQuestions.slice(0, 6).map((question, index) => (
                 <details key={question.id} open={index === 0}>
                   <summary>{question.text}</summary>
                   <p>{question.answer}</p>

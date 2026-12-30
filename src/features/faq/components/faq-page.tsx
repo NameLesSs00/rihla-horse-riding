@@ -29,7 +29,10 @@ export function FaqPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations("FaqPage");
   const shouldReduceMotion = useReducedMotion();
-  const { data: questions, isLoading, error, refetch } = useQuestionsQuery();
+  const { data: questions, isLoading, error, refetch } = useQuestionsQuery({
+    pageSize: 100,
+    pageNumber: 1,
+  });
   const whatsappNumber = useSiteSetting("site.contact.whatsappNumber");
   const whatsappHref =
     getWhatsAppUrl(whatsappNumber || "201000000000") ||
