@@ -62,11 +62,11 @@ export function BlogDetailPage({
     if (!currentBlog) return [];
     const items: LightboxImageItem[] = [];
     if (currentBlog.imageUrl) {
-      items.push({ id: `hero-${currentBlog.id}`, imageUrl: currentBlog.imageUrl });
+      items.push({ id: items.length + 1, imageUrl: currentBlog.imageUrl });
     }
     for (const sec of currentBlog.blogSections ?? []) {
       if (sec.imageUrl) {
-        items.push({ id: `sec-${sec.id}`, imageUrl: sec.imageUrl });
+        items.push({ id: items.length + 1, imageUrl: sec.imageUrl });
       }
     }
     return items;
