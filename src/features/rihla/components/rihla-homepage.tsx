@@ -7,6 +7,7 @@ import { getWhatsAppUrl } from "@/src/shared/config/site-settings";
 import { HeroSection } from "@/src/features/rihla/components/sections/hero-section";
 import { BookingBar } from "@/src/features/rihla/components/sections/booking-bar";
 import { ExperiencesSection } from "@/src/features/rihla/components/sections/experiences-section";
+import { SubTripTypesSection } from "@/src/features/rihla/components/sections/sub-trip-types-section";
 import { FeaturedTripsSection } from "@/src/features/rihla/components/sections/featured-trips-section";
 import { StorySection } from "@/src/features/rihla/components/sections/story-section";
 import { ProcessSection } from "@/src/features/rihla/components/sections/process-section";
@@ -38,6 +39,8 @@ export function RihlaHomepage() {
       <BookingBar />
 
       <ExperiencesSection />
+
+      <SubTripTypesSection />
 
       <FeaturedTripsSection />
 

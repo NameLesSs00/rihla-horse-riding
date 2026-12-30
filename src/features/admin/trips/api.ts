@@ -50,23 +50,42 @@ function cleanLocalizedList(values: TripFormValues["highlights"]) {
     .filter((item) => item.en || item.fr || item.ru || item.pl);
 }
 
+function formatTimeForApi(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return "00:00:00";
+  if (/^\d{2}:\d{2}:\d{2}$/.test(trimmed)) return trimmed;
+  if (/^\d{2}:\d{2}$/.test(trimmed)) return `${trimmed}:00`;
+  return trimmed;
+}
+
 function buildTripPayload(values: TripFormValues) {
+  const isUpdate = Boolean(values.id);
+  const normalizedSlots = (values.tripTimes ?? []).map((slot) => ({
+    ...(isUpdate ? { id: slot.id ?? null } : {}),
+    startTime: formatTimeForApi(slot.startTime),
+    endTime: formatTimeForApi(slot.endTime),
+    price: Number(slot.price) || 0,
+  }));
+  const startingPrice =
+    normalizedSlots.length > 0
+      ? Math.min(...normalizedSlots.map((slot) => slot.price))
+      : Number(values.adultPrice) || 0;
+
   return {
     ...(values.id ? { id: values.id } : {}),
     destinationId: values.destinationId,
     name: cleanLocalizedText(values.name),
     description: cleanLocalizedText(values.description),
-    timeFrom: values.timeFrom,
     durationValue: values.durationValue,
     durationType: values.durationType,
-    adultPrice: values.adultPrice,
-    childPrice: values.childPrice,
-    tripTypeId: values.tripTypeId,
+    adultPrice: startingPrice,
+    childPrice: startingPrice,
+    subTripTypeId: values.subTripTypeId,
     highlights: cleanLocalizedList(values.highlights),
     includes: cleanLocalizedList(values.includes),
     excludes: cleanLocalizedList(values.excludes),
     whatToBring: cleanLocalizedList(values.whatToBring),
-    availabilityDayNo: values.availabilityDayNo,
+    tripTimes: normalizedSlots,
   };
 }
 
@@ -118,6 +137,10 @@ export async function getTrips(params: TripListParams) {
 
   if (params.typeId) {
     searchParams.set("TypeId", params.typeId);
+  }
+
+  if (params.subTripTypeId) {
+    searchParams.set("SubTripTypeId", params.subTripTypeId);
   }
 
   if (params.destinationId) {

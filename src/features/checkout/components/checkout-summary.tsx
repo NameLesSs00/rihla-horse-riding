@@ -1,10 +1,10 @@
 "use client";
 
-import { CalendarDays, Users, ShieldCheck, Zap, Lock, ShoppingBag } from "lucide-react";
+import { CalendarDays, Clock, Users, ShieldCheck, Zap, Lock, ShoppingBag } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { formatTripTimeRange } from "@/src/features/tours/types/trip";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 import { useCartStore } from "@/src/store/use-cart-store";
-import Image from "next/image";
 import { AppImage } from "@/src/shared/components/app-image";
 import type { AppLocale } from "@/src/i18n/locales";
 
@@ -16,9 +16,7 @@ const dateLocaleByLocale: Record<AppLocale, string> = {
   en: "en-GB",
 };
 
-export function CheckoutSummary({
-  discountEuro,
-}: CheckoutSummaryProps) {
+export function CheckoutSummary({ discountEuro }: CheckoutSummaryProps) {
   const { items, getCartTotal } = useCartStore();
   const locale = useLocale() as AppLocale;
   const t = useTranslations("CheckoutPage.summary");
@@ -42,7 +40,9 @@ export function CheckoutSummary({
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eef8fc] text-[var(--color-ocean)]">
             <ShoppingBag size={17} />
           </div>
-          <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)]">{t("title")}</h2>
+          <h2 className="text-lg font-extrabold text-[var(--color-deep-ocean)]">
+            {t("title")}
+          </h2>
         </div>
         <span className="rounded-full bg-[#eef8fc] px-2.5 py-0.5 text-xs font-bold text-[var(--color-ocean)]">
           {items.length} {items.length === 1 ? "tour" : "tours"}
@@ -53,20 +53,19 @@ export function CheckoutSummary({
       <div className="flex flex-col gap-3.5">
         {items.map((item) => {
           const primaryImage =
-            item.trip.images.find((img) => img.isPrimary) ?? item.trip.images[0];
-          
+            item.trip.images.find((img) => img.isPrimary) ??
+            item.trip.images[0];
+
           const [year, month, day] = item.date.split("-").map(Number);
           const localDate = new Date(year, month - 1, day);
           const formattedDate = localDate.toLocaleDateString(
             dateLocaleByLocale[locale] || "en-GB",
-            {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            },
+            { day: "numeric", month: "short", year: "numeric" },
           );
-
-          const totalTravellers = item.adultCount + item.childCount;
+          const timeRange = formatTripTimeRange(
+            item.tripTime?.startTime,
+            item.tripTime?.endTime,
+          );
 
           return (
             <div
@@ -82,19 +81,27 @@ export function CheckoutSummary({
                   sizes="56px"
                 />
               </div>
-              <div className="flex flex-col gap-1 min-w-0 flex-1">
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <h3 className="line-clamp-1 text-xs font-bold text-[var(--color-deep-ocean)] sm:text-sm">
                   {item.trip.name}
                 </h3>
-                <div className="flex items-center gap-3 text-[11px] text-[var(--color-muted)]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[var(--color-muted)]">
                   <div className="flex items-center gap-1">
                     <CalendarDays size={12} className="text-[var(--color-ocean)]" />
                     <span>{formattedDate}</span>
                   </div>
-                  <span>•</span>
+                  {timeRange ? (
+                    <div className="flex items-center gap-1">
+                      <Clock size={12} className="text-[var(--color-ocean)]" />
+                      <span>{timeRange}</span>
+                    </div>
+                  ) : null}
                   <div className="flex items-center gap-1">
                     <Users size={12} className="text-[#a86300]" />
-                    <span>{totalTravellers} {totalTravellers === 1 ? "guest" : "guests"}</span>
+                    <span>
+                      {item.noPerson}{" "}
+                      {item.noPerson === 1 ? "rider" : "riders"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -108,34 +115,31 @@ export function CheckoutSummary({
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
           {t("package")}
         </span>
-        
-        {items.map((item) => (
-          <div key={`breakdown-${item.id}`} className="flex flex-col gap-1 text-[var(--color-muted)]">
-            {item.adultCount > 0 && (
-              <div className="flex items-center justify-between">
-                <span>
-                  {t("adult")}: {item.adultCount} ×{" "}
-                  {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.trip.adultPrice, item.trip.currencyName)}
-                </span>
-                <span className="font-semibold text-[var(--color-deep-ocean)]">
-                  {item.trip.adultPrice === 0 ? "Custom" : formatPrice(item.adultCount * item.trip.adultPrice, item.trip.currencyName)}
-                </span>
-              </div>
-            )}
 
-            {item.childCount > 0 && item.trip.childPrice > 0 && (
-              <div className="flex items-center justify-between">
-                <span>
-                  {t("child")}: {item.childCount} ×{" "}
-                  {formatPrice(item.trip.childPrice, item.trip.currencyName)}
-                </span>
-                <span className="font-semibold text-[var(--color-deep-ocean)]">
-                  {formatPrice(item.childCount * item.trip.childPrice, item.trip.currencyName)}
-                </span>
-              </div>
-            )}
-          </div>
-        ))}
+        {items.map((item) => {
+          const unitPrice = item.tripTime?.price ?? item.trip.adultPrice ?? 0;
+          return (
+            <div
+              key={`breakdown-${item.id}`}
+              className="flex items-center justify-between text-[var(--color-muted)]"
+            >
+              <span>
+                {item.noPerson} {item.noPerson === 1 ? "rider" : "riders"} ×{" "}
+                {unitPrice === 0
+                  ? "Custom"
+                  : formatPrice(unitPrice, item.trip.currencyName)}
+              </span>
+              <span className="font-semibold text-[var(--color-deep-ocean)]">
+                {unitPrice === 0
+                  ? "Custom"
+                  : formatPrice(
+                      item.noPerson * unitPrice,
+                      item.trip.currencyName,
+                    )}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="h-px w-full bg-[#e3e6e8]" />
@@ -145,11 +149,7 @@ export function CheckoutSummary({
         <div className="flex items-center justify-between text-[var(--color-muted)]">
           <span>{t("subtotal")}</span>
           <span className="font-bold text-[var(--color-deep-ocean)]">
-            {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
-              ? subtotal > 0
-                ? `${formatPrice(subtotal, currencyName)} + Custom`
-                : "Contact us"
-              : formatPrice(subtotal, currencyName)}
+            {formatPrice(subtotal, currencyName)}
           </span>
         </div>
 
@@ -162,15 +162,15 @@ export function CheckoutSummary({
 
         <div className="flex items-baseline justify-between border-t border-[#e3e6e8] pt-2">
           <div className="flex flex-col">
-            <span className="text-base font-extrabold text-[var(--color-deep-ocean)]">{t("total")}</span>
-            <span className="text-[11px] text-[var(--color-muted)]">All local fees included</span>
+            <span className="text-base font-extrabold text-[var(--color-deep-ocean)]">
+              {t("total")}
+            </span>
+            <span className="text-[11px] text-[var(--color-muted)]">
+              All local fees included
+            </span>
           </div>
           <span className="text-2xl font-black text-emerald-600">
-            {items.some(item => (item.trip.adultPrice === 0 && item.adultCount > 0) || (item.trip.childPrice === 0 && item.childCount > 0))
-              ? finalTotal > 0
-                ? `${formatPrice(finalTotal, currencyName)} + Custom`
-                : "Contact us"
-              : formatPrice(finalTotal, currencyName)}
+            {formatPrice(finalTotal, currencyName)}
           </span>
         </div>
       </div>
@@ -182,7 +182,7 @@ export function CheckoutSummary({
           <span>Instant reservation confirmation</span>
         </div>
         <div className="flex items-center gap-2">
-          <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
+          <ShieldCheck size={14} className="shrink-0 text-emerald-600" />
           <span>Free cancellation up to 24h prior</span>
         </div>
         <div className="flex items-center gap-2">

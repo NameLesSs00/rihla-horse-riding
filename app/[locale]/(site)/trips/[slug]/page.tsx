@@ -123,12 +123,24 @@ export default async function Page({
           <TouristTripJsonLd
             name={tripData.name}
             description={tripData.description || ""}
-            price={tripData.adultPrice}
+            price={
+              tripData.tripTimes?.length
+                ? Math.min(...tripData.tripTimes.map((slot) => slot.price))
+                : tripData.adultPrice
+            }
             currency={tripData.currencyName || "EUR"}
             imageUrl={tripData.images?.[0]?.imageUrl}
             url={tripUrl}
-            destination={tripData.destination}
-            touristType={tripData.tripTypeName}
+            destination={
+              tripData.destinationInfo?.name ||
+              tripData.destination ||
+              undefined
+            }
+            touristType={
+              tripData.subTripType?.name ||
+              tripData.subTripType?.tripTypeName ||
+              undefined
+            }
             highlights={tripData.highlights}
           />
           <BreadcrumbJsonLd

@@ -519,7 +519,7 @@ function DestinationFormFields({
                 Destination Name
               </span>
               <span className="text-[11px] font-medium text-[#607476]">
-                Empty FR/DE fields fall back to EN
+                English (EN)
               </span>
             </div>
 

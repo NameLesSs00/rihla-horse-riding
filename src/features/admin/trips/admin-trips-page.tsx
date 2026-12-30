@@ -34,6 +34,8 @@ import { useDestinationsQuery } from "@/src/features/admin/destinations/hooks";
 import type { Destination } from "@/src/features/admin/destinations/types";
 import { useTripTypesQuery } from "@/src/features/admin/trip-types/hooks";
 import type { TripType } from "@/src/features/admin/trip-types/types";
+import { useSubTripTypesQuery } from "@/src/features/admin/sub-trip-types/hooks";
+import type { SubTripType } from "@/src/features/admin/sub-trip-types/types";
 import { getTripImageUrl } from "@/src/features/admin/trips/api";
 import {
   useCreateTripMutation,
@@ -53,6 +55,8 @@ import type {
   TripFormValues,
   TripImage,
   TripLanguage,
+  TripTime,
+  TripTimeInput,
   TripTranslations,
 } from "@/src/features/admin/trips/types";
 import { tripLanguages } from "@/src/features/admin/trips/types";
@@ -66,16 +70,6 @@ const pageSizes = [6, 10, 20];
 const durationTypes = [
   { label: "Hours", value: 0 },
   { label: "Days", value: 1 },
-];
-
-const weekDays = [
-  { label: "Sun", fullLabel: "Sunday", value: 0 },
-  { label: "Mon", fullLabel: "Monday", value: 1 },
-  { label: "Tue", fullLabel: "Tuesday", value: 2 },
-  { label: "Wed", fullLabel: "Wednesday", value: 3 },
-  { label: "Thu", fullLabel: "Thursday", value: 4 },
-  { label: "Fri", fullLabel: "Friday", value: 5 },
-  { label: "Sat", fullLabel: "Saturday", value: 6 },
 ];
 
 const formSteps = [
@@ -104,16 +98,22 @@ function getEmptyTranslations(): TripTranslations {
   };
 }
 
-function getDayNumbers(dayNames: string[]) {
-  return dayNames
-    .map(
-      (dayName) =>
-        weekDays.find(
-          (day) => day.fullLabel.toLowerCase() === dayName.toLowerCase(),
-        )?.value,
-    )
-    .filter((value): value is number => typeof value === "number");
+function formatShortTime(time?: string) {
+  if (!time) return "";
+  return time.slice(0, 5);
 }
+
+function formatTripTimesSummary(tripTimes?: TripTime[]) {
+  if (!tripTimes || tripTimes.length === 0) {
+    return "No time slots";
+  }
+  const first = tripTimes[0];
+  const label = `${formatShortTime(first.startTime)}–${formatShortTime(first.endTime)}`;
+  return tripTimes.length === 1
+    ? label
+    : `${label} (+${tripTimes.length - 1} more)`;
+}
+
 function getDurationTypeValue(durationTypeName?: string) {
   const normalized = durationTypeName?.toLowerCase() ?? "";
 
@@ -126,34 +126,41 @@ function getDurationTypeValue(durationTypeName?: string) {
 
 function getInitialValues({
   destinations,
+  subTripTypes,
   trip,
-  tripTypes,
 }: {
   destinations: Destination[];
+  subTripTypes: SubTripType[];
   trip?: Trip;
-  tripTypes: TripType[];
 }): TripFormValues {
   const destinationId =
     trip?.destinationInfo?.id ??
     destinations.find((destination) => destination.name === trip?.destination)
       ?.id ??
     0;
-  const tripTypeId =
-    tripTypes.find(
-      (tripType) =>
-        tripType.name.toLowerCase() === trip?.tripTypeName?.toLowerCase(),
-    )?.id ?? 0;
+  const subTripTypeId =
+    trip?.subTripTypeId ??
+    trip?.subTripType?.id ??
+    subTripTypes[0]?.id ??
+    0;
 
   return {
     id: trip?.id,
     destinationId,
-    tripTypeId,
-    timeFrom: trip?.timeFrom ?? "08:00:00",
+    subTripTypeId,
     durationValue: trip?.durationValue ?? 1,
     durationType: getDurationTypeValue(trip?.durationTypeName),
     adultPrice: trip?.adultPrice ?? 0,
     childPrice: trip?.childPrice ?? 0,
-    availabilityDayNo: trip ? getDayNumbers(trip.availableDays) : [0, 1, 2, 3, 4, 5, 6],
+    tripTimes:
+      trip?.tripTimes && trip.tripTimes.length > 0
+        ? trip.tripTimes.map((slot) => ({
+            id: slot.id,
+            startTime: formatShortTime(slot.startTime),
+            endTime: formatShortTime(slot.endTime),
+            price: slot.price,
+          }))
+        : [{ id: null, startTime: "08:00", endTime: "09:00", price: trip?.adultPrice ?? 0 }],
     name: trip?.name ?? "",
     description: trip?.description ?? "",
     highlights: trip?.highlights?.length ? trip.highlights : [""],
@@ -167,18 +174,14 @@ function getPrimaryImage(images: TripImage[]) {
   return images.find((image) => image.isPrimary) ?? images[0] ?? null;
 }
 
-function formatPrice(value: number, currencyName: string) {
+function formatPrice(value: number | null | undefined, currencyName: string) {
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) {
+    return `0 ${currencyName || "EUR"}`.trim();
+  }
   return `${new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,
-  }).format(value)} ${currencyName || ""}`.trim();
-}
-
-function formatAvailableDays(days: string[]) {
-  if (days.length >= 7) {
-    return "Daily";
-  }
-
-  return days.slice(0, 3).join(", ") + (days.length > 3 ? "..." : "");
+  }).format(numeric)} ${currencyName || "EUR"}`.trim();
 }
 
 export function AdminTripsPage() {
@@ -190,6 +193,7 @@ export function AdminTripsPage() {
   const [destinationText, setDestinationText] = useState("");
   const [destinationId, setDestinationId] = useState("");
   const [typeId, setTypeId] = useState("");
+  const [subTripTypeId, setSubTripTypeId] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [includeInactive, setIncludeInactive] = useState(false);
@@ -208,6 +212,11 @@ export function AdminTripsPage() {
     pageNumber: 1,
     pageSize: 200,
   });
+  const subTripTypesQuery = useSubTripTypesQuery({
+    language: "en",
+    pageNumber: 1,
+    pageSize: 200,
+  });
   const tripsQuery = useTripsQuery({
     destination: destinationText,
     destinationId,
@@ -218,6 +227,7 @@ export function AdminTripsPage() {
     pageNumber,
     pageSize,
     searchItem,
+    subTripTypeId,
     typeId,
   });
   const deactivateMutation = useDeactivateTripMutation();
@@ -226,6 +236,10 @@ export function AdminTripsPage() {
   const trips = tripsQuery.data?.data ?? [];
   const destinations = destinationsQuery.data?.data ?? [];
   const tripTypes = tripTypesQuery.data?.data ?? [];
+  const subTripTypes = subTripTypesQuery.data?.data ?? [];
+  const visibleSubTripTypes = typeId
+    ? subTripTypes.filter((item) => String(item.tripTypeId) === typeId)
+    : subTripTypes;
   const hasNextPage = trips.length >= pageSize;
 
   const queryError = useMemo(
@@ -322,13 +336,33 @@ export function AdminTripsPage() {
             onChange={(event) => {
               setPageNumber(1);
               setTypeId(event.target.value);
+              setSubTripTypeId("");
             }}
             value={typeId}
           >
-            <option value="">All types</option>
+            <option value="">All trip types</option>
             {tripTypes.map((tripType) => (
               <option key={tripType.id} value={tripType.id}>
                 {tripType.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="h-11 rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+            onChange={(event) => {
+              setPageNumber(1);
+              setSubTripTypeId(event.target.value);
+            }}
+            value={subTripTypeId}
+          >
+            <option value="">All sub-trip types</option>
+            {visibleSubTripTypes.map((subType) => (
+              <option key={subType.id} value={subType.id}>
+                {subType.name}
+                {!typeId && subType.tripTypeName
+                  ? ` (${subType.tripTypeName})`
+                  : ""}
               </option>
             ))}
           </select>
@@ -492,10 +526,15 @@ export function AdminTripsPage() {
       {isCreating ? (
         <TripFormPanel
           destinations={destinations}
-          isOptionsLoading={destinationsQuery.isLoading || tripTypesQuery.isLoading}
+          isOptionsLoading={
+            destinationsQuery.isLoading ||
+            tripTypesQuery.isLoading ||
+            subTripTypesQuery.isLoading
+          }
           key="create"
           mode="create"
           onClose={() => setIsCreating(false)}
+          subTripTypes={subTripTypes}
           tripTypes={tripTypes}
         />
       ) : null}
@@ -503,10 +542,15 @@ export function AdminTripsPage() {
       {editingTripId ? (
         <TripFormPanel
           destinations={destinations}
-          isOptionsLoading={destinationsQuery.isLoading || tripTypesQuery.isLoading}
+          isOptionsLoading={
+            destinationsQuery.isLoading ||
+            tripTypesQuery.isLoading ||
+            subTripTypesQuery.isLoading
+          }
           key={editingTripId}
           mode="edit"
           onClose={() => setEditingTripId(null)}
+          subTripTypes={subTripTypes}
           tripId={editingTripId}
           tripTypes={tripTypes}
         />
@@ -571,30 +615,65 @@ function TripListRow({
         label="Destination"
         value={trip.destinationInfo?.name ?? trip.destination ?? "-"}
       />
-      <TripListCell label="Type" value={trip.tripTypeName || "-"} />
+      <div className="min-w-0">
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:hidden">
+          Category
+        </p>
+        <p className="mt-1 truncate text-sm font-semibold text-[var(--foreground)] xl:mt-0">
+          {trip.subTripType?.name || `Sub-type #${trip.subTripTypeId}`}
+        </p>
+        {trip.subTripType?.tripTypeName &&
+        trip.subTripType.tripTypeName.toLowerCase() !==
+          (trip.subTripType.name || "").toLowerCase() ? (
+          <p className="mt-0.5 truncate text-xs text-[var(--color-muted)]">
+            {trip.subTripType.tripTypeName}
+          </p>
+        ) : null}
+      </div>
       <div className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:hidden">
           Schedule
         </p>
         <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-[var(--foreground)] xl:mt-0">
           <Clock size={15} />
-          {trip.timeFrom}
+          {formatTripTimesSummary(trip.tripTimes)}
         </p>
         <p className="mt-1 text-xs text-[var(--color-muted)]">
-          {trip.durationValue} {trip.durationTypeName} /{" "}
-          {formatAvailableDays(trip.availableDays)}
+          {trip.durationValue} {trip.durationTypeName} ·{" "}
+          {trip.tripTimes?.length ?? 0}{" "}
+          {(trip.tripTimes?.length ?? 0) === 1 ? "slot" : "slots"}
         </p>
       </div>
       <div className="min-w-0">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:hidden">
           Price
         </p>
-        <p className="mt-1 text-sm font-bold text-[var(--color-deep-ocean)] xl:mt-0">
-          {trip.adultPrice === 0 ? "Contact us for price" : formatPrice(trip.adultPrice, trip.currencyName)}
-        </p>
-        <p className="mt-1 text-xs text-[var(--color-muted)]">
-          Child {trip.childPrice === 0 ? "Contact us for price" : formatPrice(trip.childPrice, trip.currencyName)}
-        </p>
+        {(() => {
+          const validSlotPrices = (trip.tripTimes ?? [])
+            .map((slot) => Number(slot.price))
+            .filter((value) => Number.isFinite(value) && value >= 0);
+          const fallback = Number(trip.adultPrice);
+          const minPrice =
+            validSlotPrices.length > 0
+              ? Math.min(...validSlotPrices)
+              : Number.isFinite(fallback)
+                ? fallback
+                : 0;
+          return (
+            <>
+              <p className="mt-1 text-sm font-bold text-[var(--color-deep-ocean)] xl:mt-0">
+                {minPrice <= 0
+                  ? "Contact us for price"
+                  : `From ${formatPrice(minPrice, trip.currencyName)}`}
+              </p>
+              {minPrice > 0 ? (
+                <p className="mt-1 text-xs text-[var(--color-muted)]">
+                  per rider
+                </p>
+              ) : null}
+            </>
+          );
+        })()}
       </div>
       <div>
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:hidden">
@@ -659,6 +738,7 @@ function TripFormPanel({
   isOptionsLoading,
   mode,
   onClose,
+  subTripTypes,
   tripId,
   tripTypes,
 }: {
@@ -666,6 +746,7 @@ function TripFormPanel({
   isOptionsLoading: boolean;
   mode: "create" | "edit";
   onClose: () => void;
+  subTripTypes: SubTripType[];
   tripId?: number;
   tripTypes: TripType[];
 }) {
@@ -715,8 +796,8 @@ function TripFormPanel({
   const trip = tripQuery.data?.data;
   const initialValues = getInitialValues({
     destinations,
+    subTripTypes,
     trip,
-    tripTypes,
   });
 
   return (
@@ -724,9 +805,10 @@ function TripFormPanel({
       destinations={destinations}
       initialTrip={trip}
       initialValues={initialValues}
-      key={`${mode}-${trip?.id ?? "new"}-${tripTypes.length}-${destinations.length}`}
+      key={`${mode}-${trip?.id ?? "new"}-${subTripTypes.length}-${destinations.length}`}
       mode={mode}
       onClose={onClose}
+      subTripTypes={subTripTypes}
       tripTypes={tripTypes}
     />
   );
@@ -738,6 +820,7 @@ function TripFormFields({
   initialValues,
   mode,
   onClose,
+  subTripTypes,
   tripTypes,
 }: {
   destinations: Destination[];
@@ -745,6 +828,7 @@ function TripFormFields({
   initialValues: TripFormValues;
   mode: "create" | "edit";
   onClose: () => void;
+  subTripTypes: SubTripType[];
   tripTypes: TripType[];
 }) {
   const isEdit = mode === "edit";
@@ -878,17 +962,39 @@ function TripFormFields({
     }));
   }
 
-  function toggleDay(dayNo: number) {
-    setValues((current) => {
-      const nextDays = current.availabilityDayNo.includes(dayNo)
-        ? current.availabilityDayNo.filter((item) => item !== dayNo)
-        : [...current.availabilityDayNo, dayNo].sort((a, b) => a - b);
+  function addTripTime() {
+    setValues((current) => ({
+      ...current,
+      tripTimes: [
+        ...current.tripTimes,
+        {
+          id: null,
+          startTime: "09:00",
+          endTime: "10:00",
+          price: current.adultPrice || 0,
+        },
+      ],
+    }));
+  }
 
-      return {
-        ...current,
-        availabilityDayNo: nextDays,
-      };
-    });
+  function updateTripTime<TKey extends keyof TripTimeInput>(
+    index: number,
+    field: TKey,
+    value: TripTimeInput[TKey],
+  ) {
+    setValues((current) => ({
+      ...current,
+      tripTimes: current.tripTimes.map((slot, slotIndex) =>
+        slotIndex === index ? { ...slot, [field]: value } : slot,
+      ),
+    }));
+  }
+
+  function removeTripTime(index: number) {
+    setValues((current) => ({
+      ...current,
+      tripTimes: current.tripTimes.filter((_, slotIndex) => slotIndex !== index),
+    }));
   }
 
   function validateStep(targetStep: number) {
@@ -898,20 +1004,28 @@ function TripFormFields({
         return "Trip name is required.";
       }
 
-      if (!values.destinationId || !values.tripTypeId) {
-        return "Destination and trip type are required.";
+      if (!values.destinationId || !values.subTripTypeId) {
+        return "Destination and sub-trip type are required.";
       }
 
-      if (!values.timeFrom || values.durationValue <= 0) {
-        return "Time and duration are required.";
+      if (values.durationValue <= 0) {
+        return "Duration must be at least 1.";
       }
 
       if (values.adultPrice < 0 || values.childPrice < 0) {
         return "Prices cannot be negative.";
       }
 
-      if (values.availabilityDayNo.length === 0) {
-        return "Choose at least one available day.";
+      for (const slot of values.tripTimes) {
+        if (!slot.startTime || !slot.endTime) {
+          return "Every time slot must have a start and end time.";
+        }
+        if (slot.endTime <= slot.startTime) {
+          return "Each time slot end time must be after its start time.";
+        }
+        if (slot.price < 0) {
+          return "Time slot price cannot be negative.";
+        }
       }
     }
 
@@ -1074,46 +1188,38 @@ function TripFormFields({
 
         <div className="bg-white p-5">
           {step === 0 ? (
-            <div className="rounded-lg border border-black/10 bg-white p-5">
-              <div className="mb-5 flex flex-col gap-3 border-b border-black/5 pb-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-lg bg-orange-50 text-[var(--color-ocean)]">
-                    <Route size={20} />
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">
-                      Trip setup
-                    </h3>
-                    <p className="text-sm text-[var(--color-muted)]">
-                      Name, destination, timing, EUR pricing, and availability.
-                    </p>
-                  </div>
+            <div className="space-y-6">
+              <div className="flex items-center gap-3 border-b border-black/5 pb-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eef8fc] text-[#3898b8]">
+                  <Route size={20} />
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-[var(--color-deep-ocean)]">
+                    Trip setup &amp; pricing
+                  </h3>
+                  <p className="text-sm text-[var(--color-muted)]">
+                    Configure the ride name, category, duration, and bookable time slots.
+                  </p>
                 </div>
               </div>
 
-              <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_310px]">
-                <BasicsStep
-                  destinations={destinations}
-                  onUpdate={updateValue}
-                  onUpdateName={(lang, name) =>
-                    updateLocalizedField("name", lang, name)
-                  }
-                  tripTypes={tripTypes}
-                  values={values}
-                />
-                <AvailabilityStep
-                  onSelectAll={() =>
-                    updateValue(
-                      "availabilityDayNo",
-                      values.availabilityDayNo.length === 7
-                        ? []
-                        : weekDays.map((day) => day.value),
-                    )
-                  }
-                  onToggle={toggleDay}
-                  values={values}
-                />
-              </div>
+              <BasicsStep
+                destinations={destinations}
+                onUpdate={updateValue}
+                onUpdateName={(lang, name) =>
+                  updateLocalizedField("name", lang, name)
+                }
+                subTripTypes={subTripTypes}
+                tripTypes={tripTypes}
+                values={values}
+              />
+
+              <TripTimesStep
+                onAdd={addTripTime}
+                onRemove={removeTripTime}
+                onUpdate={updateTripTime}
+                tripTimes={values.tripTimes}
+              />
             </div>
           ) : null}
 
@@ -1218,6 +1324,7 @@ function BasicsStep({
   destinations,
   onUpdate,
   onUpdateName,
+  subTripTypes,
   tripTypes,
   values,
 }: {
@@ -1227,226 +1334,156 @@ function BasicsStep({
     value: TripFormValues[TKey],
   ) => void;
   onUpdateName: (language: AdminContentLanguage, name: string) => void;
+  subTripTypes: SubTripType[];
   tripTypes: TripType[];
   values: TripFormValues;
 }) {
+  const selectedSubType = subTripTypes.find(
+    (item) => item.id === values.subTripTypeId,
+  );
+  const [selectedParentTypeId, setSelectedParentTypeId] = useState<string>(
+    selectedSubType ? String(selectedSubType.tripTypeId) : "",
+  );
+
+  const filteredSubTripTypes = selectedParentTypeId
+    ? subTripTypes.filter(
+        (item) => String(item.tripTypeId) === selectedParentTypeId,
+      )
+    : subTripTypes;
+  const tripNameEn =
+    typeof values.name === "string"
+      ? values.name
+      : (values.name?.en ?? "");
+
   return (
-    <div className="space-y-5">
-      <div className="space-y-3 rounded-lg bg-[#f7fbfd] p-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-[var(--color-deep-ocean)]">
-            Trip Name
+    <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-5 space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block sm:col-span-2">
+          <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Trip Name <span className="text-red-500">*</span>
           </span>
-          <span className="text-[11px] font-medium text-[#607476]">
-            Empty FR/DE fields fall back to EN
+          <input
+            className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            onChange={(event) => onUpdateName("en", event.target.value)}
+            placeholder="e.g. Sunset Beach Horse Riding"
+            required
+            value={tripNameEn}
+          />
+        </label>
+
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Destination <span className="text-red-500">*</span>
           </span>
-        </div>
+          <select
+            className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            onChange={(event) =>
+              onUpdate("destinationId", Number(event.target.value))
+            }
+            value={values.destinationId}
+          >
+            <option value={0}>Choose destination</option>
+            {destinations.map((destination) => (
+              <option key={destination.id} value={destination.id}>
+                {destination.name}
+              </option>
+            ))}
+          </select>
+        </label>
 
-        {adminLanguageOptions.map((lang) => {
-          const tripName =
-            typeof values.name === "string"
-              ? lang.value === "en"
-                ? values.name
-                : ""
-              : (values.name?.[lang.value] ?? "");
-          return (
-            <label key={lang.value} className="block">
-              <span className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#123739]">
-                <img
-                  src={lang.flagUrl}
-                  alt={lang.label}
-                  className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
-                />
-                <span>
-                  {lang.displayCode} · {lang.label}
-                </span>
-                {lang.value === "en" ? (
-                  <span className="text-red-600">*</span>
-                ) : null}
-              </span>
-              <input
-                className="h-11 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                onChange={(event) => onUpdateName(lang.value, event.target.value)}
-                placeholder={`e.g. Giftun Island Snorkeling (${lang.displayCode})`}
-                required={lang.value === "en"}
-                value={tripName}
-              />
-            </label>
-          );
-        })}
-      </div>
-
-      <div className="rounded-lg bg-[#f7fbfd] p-4">
-        <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-            Classification
-          </p>
-          <h4 className="mt-1 text-base font-bold text-[var(--color-deep-ocean)]">
-            Where this trip appears
-          </h4>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-              Destination
+            <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+              Duration <span className="text-red-500">*</span>
             </span>
-            <select
-              className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+            <input
+              className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+              min="1"
               onChange={(event) =>
-                onUpdate("destinationId", Number(event.target.value))
+                onUpdate("durationValue", Number(event.target.value))
               }
-              value={values.destinationId}
-            >
-              <option value={0}>Choose destination</option>
-              {destinations.map((destination) => (
-                <option key={destination.id} value={destination.id}>
-                  {destination.name}
-                </option>
-              ))}
-            </select>
+              type="number"
+              value={values.durationValue}
+            />
           </label>
 
           <label className="block">
-            <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-              Trip type
+            <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+              Unit
             </span>
             <select
-              className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+              className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
               onChange={(event) =>
-                onUpdate("tripTypeId", Number(event.target.value))
+                onUpdate("durationType", Number(event.target.value))
               }
-              value={values.tripTypeId}
+              value={values.durationType}
             >
-              <option value={0}>Choose trip type</option>
-              {tripTypes.map((tripType) => (
-                <option key={tripType.id} value={tripType.id}>
-                  {tripType.name}
+              {durationTypes.map((durationType) => (
+                <option key={durationType.value} value={durationType.value}>
+                  {durationType.label}
                 </option>
               ))}
             </select>
           </label>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-5">
-        <div className="rounded-lg bg-[#f7fbfd] p-4">
-          <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-              Schedule
-            </p>
-            <h4 className="mt-1 text-base font-bold text-[var(--color-deep-ocean)]">
-              Time and duration
-            </h4>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-                Start time
-              </span>
-              <input
-                className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                onChange={(event) =>
-                  onUpdate("timeFrom", `${event.target.value}:00`)
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Trip Type
+          </span>
+          <select
+            className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            onChange={(event) => {
+              const nextParentId = event.target.value;
+              setSelectedParentTypeId(nextParentId);
+              if (nextParentId) {
+                const firstMatch = subTripTypes.find(
+                  (item) => String(item.tripTypeId) === nextParentId,
+                );
+                if (firstMatch) {
+                  onUpdate("subTripTypeId", firstMatch.id);
                 }
-                type="time"
-                value={values.timeFrom.slice(0, 5)}
-              />
-            </label>
+              }
+            }}
+            value={selectedParentTypeId}
+          >
+            <option value="">All trip types</option>
+            {tripTypes.map((tripType) => (
+              <option key={tripType.id} value={String(tripType.id)}>
+                {tripType.name}
+              </option>
+            ))}
+          </select>
+        </label>
 
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-                Duration
-              </span>
-              <input
-                className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                min="1"
-                onChange={(event) =>
-                  onUpdate("durationValue", Number(event.target.value))
-                }
-                type="number"
-                value={values.durationValue}
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-                Duration type
-              </span>
-              <select
-                className="h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                onChange={(event) =>
-                  onUpdate("durationType", Number(event.target.value))
-                }
-                value={values.durationType}
-              >
-                {durationTypes.map((durationType) => (
-                  <option key={durationType.value} value={durationType.value}>
-                    {durationType.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div className="rounded-lg bg-[#f7fbfd] p-4">
-          <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-              Pricing
-            </p>
-            <h4 className="mt-1 text-base font-bold text-[var(--color-deep-ocean)]">
-              Prices in EUR
-            </h4>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <PriceInput
-              label="Adult price"
-              onChange={(value) => onUpdate("adultPrice", value)}
-              value={values.adultPrice}
-            />
-            <PriceInput
-              label="Child price"
-              onChange={(value) => onUpdate("childPrice", value)}
-              value={values.childPrice}
-            />
-          </div>
-        </div>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Sub-Trip Type <span className="text-red-500">*</span>
+          </span>
+          <select
+            className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            onChange={(event) =>
+              onUpdate("subTripTypeId", Number(event.target.value))
+            }
+            value={values.subTripTypeId}
+          >
+            <option value={0}>Choose sub-trip type</option>
+            {filteredSubTripTypes.map((subType) => {
+              const showParent =
+                subType.tripTypeName &&
+                subType.tripTypeName.toLowerCase() !==
+                  subType.name.toLowerCase();
+              return (
+                <option key={subType.id} value={subType.id}>
+                  {subType.name}
+                  {showParent ? ` (${subType.tripTypeName})` : ""}
+                </option>
+              );
+            })}
+          </select>
+        </label>
       </div>
     </div>
-  );
-}
-
-function PriceInput({
-  label,
-  onChange,
-  value,
-}: {
-  label: string;
-  onChange: (value: number) => void;
-  value: number;
-}) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-sm font-semibold text-[var(--color-deep-ocean)]">
-        {label} <span className="text-xs font-normal text-[var(--color-muted)]">(0 = Contact us)</span>
-      </span>
-      <div className="flex h-12 overflow-hidden rounded-lg border border-black/10 bg-white focus-within:border-[var(--color-ocean)] focus-within:ring-4 focus-within:ring-orange-500/15">
-        <span className="grid w-12 shrink-0 place-items-center border-r border-black/10 bg-[#f0f6f3] text-xs font-bold text-[#075c61]">
-          EUR
-        </span>
-        <input
-          className="min-w-0 flex-1 px-3 text-sm outline-none"
-          min="0"
-          onChange={(event) => onChange(Number(event.target.value))}
-          step="0.01"
-          type="number"
-          value={value}
-        />
-      </div>
-    </label>
   );
 }
 
@@ -1463,54 +1500,26 @@ function ContentStep({
   onUpdateItem: (field: "highlights" | "includes" | "excludes" | "whatToBring", index: number, language: AdminContentLanguage, value: string) => void;
   values: TripFormValues;
 }) {
+  const descriptionEn =
+    typeof values.description === "string"
+      ? values.description
+      : (values.description?.en ?? "");
+
   return (
     <div className="space-y-6">
-      <div className="space-y-4 rounded-lg border border-black/10 bg-white p-5 shadow-sm">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-[var(--color-deep-ocean)]">
-            Trip Description
+      <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-5">
+        <label className="block">
+          <span className="mb-2 block text-sm font-bold text-[var(--color-deep-ocean)]">
+            Trip Description <span className="text-red-500">*</span>
           </span>
-          <span className="text-[11px] font-medium text-[#607476]">
-            Empty FR/DE fields fall back to EN
-          </span>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-3">
-          {adminLanguageOptions.map((lang) => {
-            const descString =
-              typeof values.description === "string"
-                ? lang.value === "en"
-                  ? values.description
-                  : ""
-                : (values.description?.[lang.value] ?? "");
-            return (
-              <label key={lang.value} className="block">
-                <span className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#123739]">
-                  <img
-                    src={lang.flagUrl}
-                    alt={lang.label}
-                    className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
-                  />
-                  <span>
-                    {lang.displayCode} · {lang.label}
-                  </span>
-                  {lang.value === "en" ? (
-                    <span className="text-red-600">*</span>
-                  ) : null}
-                </span>
-                <textarea
-                  className="min-h-32 w-full resize-y rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                  onChange={(event) =>
-                    onUpdateDescription(lang.value, event.target.value)
-                  }
-                  placeholder={`Description (${lang.displayCode})`}
-                  required={lang.value === "en"}
-                  value={descString}
-                />
-              </label>
-            );
-          })}
-        </div>
+          <textarea
+            className="min-h-36 w-full resize-y rounded-xl border border-[#dce1e4] bg-white px-4 py-3 text-sm leading-relaxed text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            onChange={(event) => onUpdateDescription("en", event.target.value)}
+            placeholder="Describe the horseback experience, route, scenery, and what riders can expect..."
+            required
+            value={descriptionEn}
+          />
+        </label>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
@@ -1522,7 +1531,7 @@ function ContentStep({
           onUpdate={(index, lang, value) =>
             onUpdateItem("highlights", index, lang, value)
           }
-          placeholder="e.g. Snorkeling at Giftun Island coral reefs"
+          placeholder="e.g. Ride along the turquoise Red Sea coastline"
         />
         <SimpleListEditor
           items={values.includes as (string | LocalizedText)[]}
@@ -1552,7 +1561,7 @@ function ContentStep({
           onUpdate={(index, lang, value) =>
             onUpdateItem("whatToBring", index, lang, value)
           }
-          placeholder="e.g. Sunglasses, sunscreen, towel"
+          placeholder="e.g. Comfortable shoes, sunglasses, sunscreen"
         />
       </div>
     </div>
@@ -1575,13 +1584,13 @@ function SimpleListEditor({
   placeholder?: string;
 }) {
   return (
-    <div className="rounded-lg border border-black/10 bg-white p-4 shadow-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-black/5 pb-3">
+    <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4">
+      <div className="flex items-center justify-between gap-3 border-b border-[#e8ebed] pb-3">
         <p className="text-sm font-bold text-[var(--color-deep-ocean)]">
           {label}
         </p>
         <button
-          className="flex h-8 items-center gap-1.5 rounded-lg border border-black/10 px-3 text-xs font-bold text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)]"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#dce1e4] bg-white px-3 text-xs font-bold text-[var(--color-deep-ocean)] transition hover:border-[#3898b8] hover:text-[#3898b8]"
           onClick={onAdd}
           type="button"
         >
@@ -1590,136 +1599,166 @@ function SimpleListEditor({
         </button>
       </div>
 
-      <div className="mt-3 space-y-3">
-        {items.map((item, index) => (
-          <div
-            className="rounded-lg border border-[#dfe9e6] bg-[#fdfcf9] p-2.5"
-            key={`${label}-${index}`}
-          >
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#607476]">
-                Item #{index + 1}
+      <div className="mt-3 space-y-2.5">
+        {items.map((item, index) => {
+          const val =
+            typeof item === "string" ? item : (item?.en ?? "");
+          return (
+            <div
+              className="flex items-center gap-2"
+              key={`${label}-${index}`}
+            >
+              <span className="grid h-10 w-8 shrink-0 place-items-center rounded-lg bg-[#eef8fc] text-xs font-bold text-[#247a9a]">
+                {index + 1}
               </span>
+              <input
+                className="h-10 min-w-0 flex-1 rounded-xl border border-[#dce1e4] bg-white px-3 text-sm text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+                onChange={(event) => onUpdate(index, "en", event.target.value)}
+                placeholder={placeholder || label}
+                value={val}
+              />
               <button
                 aria-label={`Remove ${label} item ${index + 1}`}
-                className="grid size-7 shrink-0 place-items-center rounded-md border border-red-200 bg-white text-red-600 transition hover:bg-red-50"
+                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-red-200 bg-white text-red-600 transition hover:bg-red-50"
                 onClick={() => onRemove(index)}
                 type="button"
               >
-                <Trash2 size={13} />
+                <Trash2 size={14} />
               </button>
             </div>
-            <div className="space-y-2">
-              {adminLanguageOptions.map((lang) => {
-                const val =
-                  typeof item === "string"
-                    ? lang.value === "en"
-                      ? item
-                      : ""
-                    : (item?.[lang.value] ?? "");
-                return (
-                  <div key={lang.value} className="flex items-center gap-2">
-                    <div className="flex w-14 shrink-0 items-center gap-1.5">
-                      <img
-                        src={lang.flagUrl}
-                        alt={lang.label}
-                        className="h-3 w-4 rounded-[2px] object-cover shadow-2xs"
-                      />
-                      <span className="text-[11px] font-bold text-[#123739]">
-                        {lang.displayCode}
-                      </span>
-                    </div>
-                    <input
-                      className="h-9 flex-1 rounded-lg border border-black/10 bg-white px-2.5 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
-                      onChange={(event) =>
-                        onUpdate(index, lang.value, event.target.value)
-                      }
-                      placeholder={
-                        placeholder
-                          ? `${placeholder} (${lang.displayCode})`
-                          : `${label} (${lang.displayCode})`
-                      }
-                      value={val}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
 
-function AvailabilityStep({
-  onSelectAll,
-  onToggle,
-  values,
+function TripTimesStep({
+  onAdd,
+  onRemove,
+  onUpdate,
+  tripTimes,
 }: {
-  onSelectAll: () => void;
-  onToggle: (dayNo: number) => void;
-  values: TripFormValues;
+  onAdd: () => void;
+  onRemove: (index: number) => void;
+  onUpdate: <TKey extends keyof TripTimeInput>(
+    index: number,
+    field: TKey,
+    value: TripTimeInput[TKey],
+  ) => void;
+  tripTimes: TripTimeInput[];
 }) {
-  const isDaily = values.availabilityDayNo.length === 7;
+  const minPrice =
+    tripTimes.length > 0
+      ? Math.min(...tripTimes.map((slot) => Number(slot.price) || 0))
+      : 0;
 
   return (
-    <div className="rounded-lg bg-[#f7fbfd] p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8ebed] pb-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-            Availability
-          </p>
-          <h4 className="mt-1 text-base font-bold text-[var(--color-deep-ocean)]">
-            Booking days
-          </h4>
-          <p className="mt-1 text-sm leading-6 text-[var(--color-muted)]">
-            Choose the days this trip can be booked.
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h4 className="text-base font-bold text-[var(--color-deep-ocean)]">
+              Time Slots &amp; Pricing
+            </h4>
+            {tripTimes.length > 0 ? (
+              <span className="rounded-full border border-[#bde3f2] bg-[#eef8fc] px-2.5 py-0.5 text-xs font-bold text-[#247a9a]">
+                {minPrice > 0
+                  ? `From ${formatPrice(minPrice, "EUR")} / rider`
+                  : "Contact us for price"}
+              </span>
+            ) : null}
+          </div>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
+            Add bookable departure windows and the per-rider price in EUR.
           </p>
         </div>
+
         <button
-          className={`h-10 rounded-lg px-4 text-sm font-bold transition ${
-            isDaily
-              ? "bg-[var(--color-deep-ocean)] text-white"
-              : "border border-black/10 text-[var(--color-deep-ocean)] hover:border-[var(--color-ocean)]"
-          }`}
-          onClick={onSelectAll}
+          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl bg-[#3898b8] px-4 text-xs font-bold text-white shadow-xs transition hover:bg-[#247a9a]"
+          onClick={onAdd}
           type="button"
         >
-          Daily
+          <Plus size={15} />
+          <span>Add time slot</span>
         </button>
       </div>
 
-      <p className="mt-4 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[var(--color-muted)]">
-        Day numbers: 0 Sunday, 1 Monday, 2 Tuesday, 3 Wednesday, 4 Thursday,
-        5 Friday, 6 Saturday.
-      </p>
-
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        {weekDays.map((day) => {
-          const isSelected = values.availabilityDayNo.includes(day.value);
-
-          return (
-            <button
-              className={`min-h-16 rounded-lg border px-3 py-3 text-left transition ${
-                isSelected
-                  ? "border-[var(--color-ocean)] bg-orange-50"
-                  : "border-black/10 bg-white hover:border-[var(--color-ocean)]"
-              }`}
-              key={day.value}
-              onClick={() => onToggle(day.value)}
-              type="button"
+      {tripTimes.length === 0 ? (
+        <div className="mt-4 rounded-xl border border-dashed border-[#cfd6da] bg-white px-4 py-6 text-center text-sm text-[var(--color-muted)]">
+          No time slots yet — click <strong>Add time slot</strong> to make this
+          trip bookable online, or leave empty for WhatsApp-only enquiries.
+        </div>
+      ) : (
+        <div className="mt-4 space-y-2.5">
+          {tripTimes.map((slot, index) => (
+            <div
+              className="grid grid-cols-1 items-end gap-3 rounded-xl border border-[#e3e6e8] bg-white p-3.5 sm:grid-cols-[44px_1fr_1fr_1fr_40px]"
+              key={slot.id ?? `new-${index}`}
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
-                Day {day.value}
-              </span>
-              <span className="mt-1 block text-sm font-bold text-[var(--color-deep-ocean)]">
-                {day.fullLabel}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+              <div className="flex h-10 items-center justify-center rounded-lg bg-[#eef8fc] text-xs font-extrabold text-[#247a9a]">
+                #{index + 1}
+              </div>
+
+              <label className="block">
+                <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+                  Start time
+                </span>
+                <input
+                  className="h-10 w-full rounded-lg border border-[#dce1e4] bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none focus:border-[#3898b8]"
+                  onChange={(event) =>
+                    onUpdate(index, "startTime", event.target.value)
+                  }
+                  required
+                  type="time"
+                  value={slot.startTime.slice(0, 5)}
+                />
+              </label>
+
+              <label className="block">
+                <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+                  End time
+                </span>
+                <input
+                  className="h-10 w-full rounded-lg border border-[#dce1e4] bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none focus:border-[#3898b8]"
+                  onChange={(event) =>
+                    onUpdate(index, "endTime", event.target.value)
+                  }
+                  required
+                  type="time"
+                  value={slot.endTime.slice(0, 5)}
+                />
+              </label>
+
+              <label className="block">
+                <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+                  Price (EUR)
+                </span>
+                <input
+                  className="h-10 w-full rounded-lg border border-[#dce1e4] bg-white px-3 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none focus:border-[#3898b8]"
+                  min="0"
+                  onChange={(event) =>
+                    onUpdate(index, "price", Number(event.target.value))
+                  }
+                  required
+                  step="0.01"
+                  type="number"
+                  value={slot.price}
+                />
+              </label>
+
+              <button
+                aria-label={`Remove slot ${index + 1}`}
+                className="grid h-10 w-10 cursor-pointer place-items-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50"
+                onClick={() => onRemove(index)}
+                type="button"
+              >
+                <Trash2 size={15} />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

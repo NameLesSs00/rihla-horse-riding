@@ -2,6 +2,7 @@ import type { Trip } from "@/src/features/tours/types/trip";
 import { getImageUrl } from "@/src/shared/config/api";
 
 const DESTINATION_NAMES: Record<number, string> = {
+  1: "Hurghada",
   2: "Hurghada",
   3: "Giza",
   4: "Aswan",
@@ -26,11 +27,22 @@ export function normalizeTrip(trip: Trip): Trip {
     ...trip,
     destinationInfo: {
       ...trip.destinationInfo,
-      id: destId ?? 2,
+      id: destId ?? 1,
       name: resolvedName,
-      imageUrl: trip.destinationInfo?.imageUrl ?? "",
+      imageUrl: trip.destinationInfo?.imageUrl
+        ? getImageUrl(trip.destinationInfo.imageUrl)
+        : "",
       isFeatured: trip.destinationInfo?.isFeatured ?? false,
     },
+    subTripType: trip.subTripType
+      ? {
+          ...trip.subTripType,
+          imageUrl: trip.subTripType.imageUrl
+            ? getImageUrl(trip.subTripType.imageUrl)
+            : null,
+        }
+      : null,
+    tripTimes: Array.isArray(trip.tripTimes) ? trip.tripTimes : [],
     images: (trip.images || []).map((img) => ({
       ...img,
       imageUrl: getImageUrl(img.imageUrl),

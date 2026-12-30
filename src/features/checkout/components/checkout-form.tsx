@@ -75,10 +75,15 @@ export function CheckoutForm({
 
     const tripsBookings: TripBookingInput[] = cartItems.map((item) => ({
       tripId: item.trip.id,
-      noAdult: item.adultCount,
-      noChild: item.childCount,
+      tripTimeId: item.tripTime.id,
+      noPerson: item.noPerson,
       leaveDate: item.date,
     }));
+
+    const parsedCode =
+      appliedCoupon && Number.isFinite(Number(appliedCoupon))
+        ? Number(appliedCoupon)
+        : null;
 
     createBookingMutation.mutate(
       {
@@ -87,7 +92,7 @@ export function CheckoutForm({
         email,
         phone,
         nationality: nationality || t("nationalityFallback"),
-        code: appliedCoupon,
+        code: parsedCode,
         hotelName,
         roomNo,
         tripsBookings,

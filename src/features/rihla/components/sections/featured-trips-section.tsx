@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Link } from "@/src/i18n/navigation";
 import { useTripsQuery } from "@/src/features/tours/api/get-trips";
 import { useTripTypesQuery } from "@/src/features/tours/api/get-trip-types";
+import { getTripStartingPrice } from "@/src/features/tours/types/trip";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
 import { generateTripSlug } from "@/src/features/tours/utils/slugify";
@@ -22,18 +23,10 @@ export function FeaturedTripsSection() {
     refetch: refetchTrips,
   } = useTripsQuery({ pageSize: 100, pageNumber: 1 });
 
-  const selectedType =
-    selectedTypeId === "all"
-      ? null
-      : tripTypes.find((type) => type.id === selectedTypeId) ?? null;
-
   const visibleTrips = backendTrips
     .filter((trip) => {
-      if (selectedTypeId === "all" || !selectedType) return true;
-      return (
-        (trip.tripTypeName || "").trim().toLowerCase() ===
-        (selectedType.name || "").trim().toLowerCase()
-      );
+      if (selectedTypeId === "all") return true;
+      return trip.subTripType?.tripTypeId === selectedTypeId;
     })
     .slice(0, 3);
 
@@ -105,9 +98,24 @@ export function FeaturedTripsSection() {
                   trip.images.find((image) => image.isPrimary)?.imageUrl ||
                   trip.images[0]?.imageUrl ||
                   "/rihla/hero-v2.webp";
+                const categoryLabel =
+                  trip.subTripType?.name ||
+                  trip.subTripType?.tripTypeName ||
+                  "Experience";
+                const startingPrice = getTripStartingPrice(trip);
+
+                const tripUrl = `/trips/${generateTripSlug(trip.id, trip.name)}`;
 
                 return (
-                  <article className="program-card" key={trip.id}>
+                  <article
+                    className="program-card relative cursor-pointer"
+                    key={trip.id}
+                  >
+                    <Link
+                      href={tripUrl}
+                      aria-label={trip.name}
+                      className="absolute inset-0 z-10"
+                    />
                     <div className="program-photo">
                       <Image
                         src={imageUrl}
@@ -117,9 +125,7 @@ export function FeaturedTripsSection() {
                         height={600}
                         unoptimized
                       />
-                      <span className="program-tag">
-                        {trip.tripTypeName || "Experience"}
-                      </span>
+                      <span className="program-tag">{categoryLabel}</span>
                     </div>
                     <div className="program-content">
                       <div className="label">
@@ -140,22 +146,25 @@ export function FeaturedTripsSection() {
                             "en",
                           )}
                         </span>
-                        <span>{trip.tripTypeName || "Experience"}</span>
+                        <span>{categoryLabel}</span>
                       </div>
                       <div className="program-bottom">
                         <div className="program-price">
-                          {formatPrice(
-                            trip.adultPrice,
-                            trip.currencyName || "EUR",
+                          {startingPrice > 0 ? (
+                            <>
+                              {formatPrice(
+                                startingPrice,
+                                trip.currencyName || "EUR",
+                              )}
+                              <small>Per rider</small>
+                            </>
+                          ) : (
+                            <span>Contact us for price</span>
                           )}
-                          <small>Per rider</small>
                         </div>
-                        <Link
-                          href={`/trips/${generateTripSlug(trip.id, trip.name)}`}
-                          className="button"
-                        >
+                        <span className="button relative z-20 pointer-events-none">
                           View trip
-                        </Link>
+                        </span>
                       </div>
                     </div>
                   </article>

@@ -13,10 +13,11 @@ export type TripBookingItem = {
   id: number;
   tripId: number;
   title: string;
-  priceForChild: number;
-  priceForAdult: number;
-  noAdult: number;
-  noChild: number;
+  tripTimeId?: number | null;
+  startTime?: string | null;
+  endTime?: string | null;
+  price?: number | null;
+  noPerson: number;
   leaveDate: string;
   subTotal: number;
 };
@@ -44,10 +45,12 @@ export type BookingFormValues = {
   phone: string;
   code: number | null;
   nationality: string;
+  hotelName: string;
+  roomNo: string;
   tripsBookings: {
     tripId: number;
-    noAdult: number;
-    noChild: number;
+    tripTimeId: number;
+    noPerson: number;
     leaveDate: string;
   }[];
 };

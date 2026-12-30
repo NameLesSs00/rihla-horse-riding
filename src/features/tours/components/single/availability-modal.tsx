@@ -1,11 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { AppImage } from "@/src/shared/components/app-image";
 import { useRouter } from "@/src/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { X, Calendar, Users, ShoppingCart, ArrowRight, Check, MapPin } from "lucide-react";
-import type { Trip } from "@/src/features/tours/types/trip";
+import { X, Clock, ShoppingCart, ArrowRight, Check, MapPin } from "lucide-react";
+import {
+  formatTripTimeRange,
+  getTripStartingPrice,
+  type Trip,
+  type TripTime,
+} from "@/src/features/tours/types/trip";
 import { useCartStore } from "@/src/store/use-cart-store";
 import { formatPrice } from "@/src/features/tours/utils/format-price";
 import { AvailabilityDatePicker } from "./availability-date-picker";
@@ -23,9 +29,12 @@ export function AvailabilityModal({
   isOpen,
   onClose,
 }: AvailabilityModalProps) {
+  const tripTimes = trip.tripTimes ?? [];
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [adultCount, setAdultCount] = useState(1);
-  const [childCount, setChildCount] = useState(0);
+  const [selectedTimeId, setSelectedTimeId] = useState<number | null>(
+    tripTimes[0]?.id ?? null,
+  );
+  const [noPerson, setNoPerson] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
   const router = useRouter();
   const t = useTranslations("TripsPage.bookingModal");
@@ -34,29 +43,35 @@ export function AvailabilityModal({
   const primaryImage =
     trip.images.find((img) => img.isPrimary) ?? trip.images[0];
 
-  // Reset state when modal opens
-  useEffect(() => {
-    if (isOpen) {
-      setSelectedDate(null);
-      setAdultCount(1);
-      setChildCount(0);
-      setIsAdded(false);
-    }
-  }, [isOpen]);
+  const selectedTime: TripTime | null =
+    tripTimes.find((slot) => slot.id === selectedTimeId) ??
+    tripTimes[0] ??
+    null;
 
-  // Lock body scroll when modal is open
+  const startingPrice = getTripStartingPrice(trip);
+  const canBook = Boolean(selectedDate && selectedTime);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverscroll = document.body.style.overscrollBehavior;
+    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overscrollBehavior = "none";
+    document.documentElement.style.overscrollBehavior = "none";
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overscrollBehavior = prevBodyOverscroll;
+      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
     };
   }, [isOpen]);
 
-  // Handle escape key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -67,61 +82,72 @@ export function AvailabilityModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
+  const buildDateStr = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
+  const handleClose = () => {
+    setSelectedDate(null);
+    setSelectedTimeId(tripTimes[0]?.id ?? null);
+    setNoPerson(1);
+    setIsAdded(false);
+    onClose();
+  };
+
   const handleAddToCart = () => {
-    if (!selectedDate) return;
-    const year = selectedDate.getFullYear();
-    const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
-    const day = String(selectedDate.getDate()).padStart(2, "0");
-    const dateStr = `${year}-${month}-${day}`;
+    if (!selectedDate || !selectedTime) return;
+    const dateStr = buildDateStr(selectedDate);
 
     addItem({
-      id: `${trip.id}-${dateStr}`,
+      id: `${trip.id}-${dateStr}-${selectedTime.id}`,
       trip,
       date: dateStr,
-      adultCount,
-      childCount,
+      tripTime: selectedTime,
+      noPerson,
     });
 
     setIsAdded(true);
     setTimeout(() => {
-      onClose();
+      handleClose();
     }, 900);
   };
 
   const handleProceedToCheckout = () => {
-    if (!selectedDate) return;
-    const year = selectedDate.getFullYear();
-    const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
-    const day = String(selectedDate.getDate()).padStart(2, "0");
-    const dateStr = `${year}-${month}-${day}`;
+    if (!selectedDate || !selectedTime) return;
+    const dateStr = buildDateStr(selectedDate);
 
     addItem({
-      id: `${trip.id}-${dateStr}`,
+      id: `${trip.id}-${dateStr}-${selectedTime.id}`,
       trip,
       date: dateStr,
-      adultCount,
-      childCount,
+      tripTime: selectedTime,
+      noPerson,
     });
 
-    onClose();
+    handleClose();
     router.push("/checkout");
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-[#20303b]/60 backdrop-blur-[4px] sm:items-center sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden overscroll-none bg-[#20303b]/60 backdrop-blur-[4px] animate-in fade-in duration-200 sm:items-center sm:p-4"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
+      }}
+      onTouchMove={(e) => {
+        if (e.target === e.currentTarget) e.preventDefault();
       }}
     >
       {/* Modal Card */}
-      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-[#e3e6e8] bg-white text-[#27323b] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:max-h-[88vh] sm:max-w-[940px] sm:rounded-[28px]">
-        
+      <div className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden overscroll-contain rounded-t-[28px] border border-[#e3e6e8] bg-white text-[#27323b] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:max-h-[88vh] sm:max-w-[940px] sm:rounded-[28px]">
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-[#eceff1] bg-white px-6 py-4">
-          <div className="flex items-center gap-3.5 min-w-0 pr-4">
+          <div className="flex min-w-0 items-center gap-3.5 pr-4">
             <div className="relative hidden h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#f5f6f7] sm:block">
               <AppImage
                 src={primaryImage?.imageUrl}
@@ -131,7 +157,7 @@ export function AvailabilityModal({
                 sizes="48px"
               />
             </div>
-            <div className="flex flex-col min-w-0">
+            <div className="flex min-w-0 flex-col">
               <h2
                 style={{ fontSize: "18px", lineHeight: 1.25, letterSpacing: "-0.02em" }}
                 className="truncate font-extrabold text-[#27323b]"
@@ -145,9 +171,9 @@ export function AvailabilityModal({
                 </span>
                 <span>•</span>
                 <span className="font-semibold text-[#27323b]">
-                  {trip.adultPrice > 0
+                  {startingPrice > 0
                     ? t("fromPerPerson", {
-                        price: formatPrice(trip.adultPrice, trip.currencyName),
+                        price: formatPrice(startingPrice, trip.currencyName),
                       })
                     : t("contactUs")}
                 </span>
@@ -157,7 +183,7 @@ export function AvailabilityModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f3f4] text-[#27323b] transition-colors hover:bg-[#e3e6e8]"
             aria-label={t("close")}
           >
@@ -166,11 +192,9 @@ export function AvailabilityModal({
         </div>
 
         {/* Inner Content Grid */}
-        <div className="flex flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
-          
-          {/* Left Column: Step 1 (Date) & Step 2 (Travelers) */}
-          <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-7 lg:pr-6">
-            
+        <div className="flex flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-hidden">
+          {/* Left Column: Step 1 (Date), Step 2 (Time Slot), Step 3 (Riders) */}
+          <div className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-5 sm:p-7 lg:pr-6">
             {/* Step 1: Calendar */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
@@ -187,19 +211,73 @@ export function AvailabilityModal({
 
               <div className="rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-4 sm:p-5">
                 <AvailabilityDatePicker
-                  availableDays={trip.availableDays}
                   selectedDate={selectedDate}
                   onDateSelect={(date) => setSelectedDate(date)}
                 />
               </div>
             </div>
 
-            {/* Step 2: Quantity Selector */}
+            {/* Step 2: Time Slot */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3898b8] text-xs font-bold text-white shadow-xs">
+                  2
+                </span>
+                <h3
+                  style={{ fontSize: "16px", lineHeight: 1.3 }}
+                  className="font-bold text-[#27323b]"
+                >
+                  Choose a time slot
+                </h3>
+              </div>
+
+              {tripTimes.length === 0 ? (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-800">
+                  No time slots are configured for this ride yet. Please contact
+                  us on WhatsApp to arrange your booking.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {tripTimes.map((slot) => {
+                    const isSelected = selectedTime?.id === slot.id;
+                    return (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        onClick={() => setSelectedTimeId(slot.id)}
+                        className={`flex cursor-pointer items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${
+                          isSelected
+                            ? "border-[#3898b8] bg-[#eef8fc] ring-2 ring-[#3898b8]/20"
+                            : "border-[#e3e6e8] bg-[#fafbfc] hover:border-[#bde3f2] hover:bg-white"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Clock
+                            size={16}
+                            className={
+                              isSelected ? "text-[#3898b8]" : "text-[#68737b]"
+                            }
+                          />
+                          <span className="text-sm font-bold text-[#27323b]">
+                            {formatTripTimeRange(slot.startTime, slot.endTime)}
+                          </span>
+                        </div>
+                        <span className="text-sm font-extrabold text-[#3898b8]">
+                          {formatPrice(slot.price, trip.currencyName)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Step 3: Number of Riders */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3898b8] text-xs font-bold text-white shadow-xs">
-                    2
+                    3
                   </span>
                   <h3
                     style={{ fontSize: "16px", lineHeight: 1.3 }}
@@ -213,33 +291,17 @@ export function AvailabilityModal({
                 </span>
               </div>
 
-              <div className="flex flex-col gap-3">
-                <QuantitySelector
-                  label={t("adults")}
-                  sublabel={t("adultAge")}
-                  unitPrice={trip.adultPrice}
-                  currency={trip.currencyName}
-                  count={adultCount}
-                  min={1}
-                  max={50}
-                  onIncrement={() => setAdultCount((prev) => Math.min(50, prev + 1))}
-                  onDecrement={() => setAdultCount((prev) => Math.max(1, prev - 1))}
-                />
-
-                {trip.childPrice > 0 && (
-                  <QuantitySelector
-                    label={t("children")}
-                    sublabel={t("childAge")}
-                    unitPrice={trip.childPrice}
-                    currency={trip.currencyName}
-                    count={childCount}
-                    min={0}
-                    max={50}
-                    onIncrement={() => setChildCount((prev) => Math.min(50, prev + 1))}
-                    onDecrement={() => setChildCount((prev) => Math.max(0, prev - 1))}
-                  />
-                )}
-              </div>
+              <QuantitySelector
+                label="Riders / Persons"
+                sublabel="Price per person for selected time slot"
+                unitPrice={selectedTime?.price ?? startingPrice}
+                currency={trip.currencyName}
+                count={noPerson}
+                min={1}
+                max={50}
+                onIncrement={() => setNoPerson((prev) => Math.min(50, prev + 1))}
+                onDecrement={() => setNoPerson((prev) => Math.max(1, prev - 1))}
+              />
             </div>
 
             {/* Mobile Summary & Action Bar */}
@@ -247,14 +309,14 @@ export function AvailabilityModal({
               <BookingSummary
                 trip={trip}
                 selectedDate={selectedDate}
-                adultCount={adultCount}
-                childCount={childCount}
+                selectedTime={selectedTime}
+                noPerson={noPerson}
               />
 
               <div className="flex flex-col gap-2.5">
                 <button
                   type="button"
-                  disabled={!selectedDate}
+                  disabled={!canBook}
                   onClick={handleProceedToCheckout}
                   style={{ color: "#ffffff" }}
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(56,152,184,0.22)] transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
@@ -265,7 +327,7 @@ export function AvailabilityModal({
 
                 <button
                   type="button"
-                  disabled={!selectedDate || isAdded}
+                  disabled={!canBook || isAdded}
                   onClick={handleAddToCart}
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-[#27323b] bg-white py-3 text-center text-sm font-bold text-[#27323b] transition-all hover:bg-[#fafbfc] disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -290,14 +352,14 @@ export function AvailabilityModal({
             <BookingSummary
               trip={trip}
               selectedDate={selectedDate}
-              adultCount={adultCount}
-              childCount={childCount}
+              selectedTime={selectedTime}
+              noPerson={noPerson}
             />
 
-            <div className="flex flex-col gap-3 mt-auto">
+            <div className="mt-auto flex flex-col gap-3">
               <button
                 type="button"
-                disabled={!selectedDate}
+                disabled={!canBook}
                 onClick={handleProceedToCheckout}
                 style={{ color: "#ffffff" }}
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#3898b8] py-3.5 text-center text-sm font-bold shadow-[0_6px_18px_rgba(56,152,184,0.22)] transition-all hover:bg-[#247a9a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
@@ -308,7 +370,7 @@ export function AvailabilityModal({
 
               <button
                 type="button"
-                disabled={!selectedDate || isAdded}
+                disabled={!canBook || isAdded}
                 onClick={handleAddToCart}
                 className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-[#27323b] bg-white py-3 text-center text-sm font-bold text-[#27323b] transition-all hover:bg-[#fafbfc] disabled:cursor-not-allowed disabled:opacity-40"
               >
@@ -328,6 +390,7 @@ export function AvailabilityModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -4,40 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, CalendarCheck } from "lucide-react";
 
-// Map API day name strings to JS day-of-week index (0=Sun, 1=Mon…)
-const DAY_NAME_TO_INDEX: Record<string, number> = {
-  sunday: 0,
-  dimanche: 0,
-  sonntag: 0,
-  воскресенье: 0,
-  monday: 1,
-  lundi: 1,
-  montag: 1,
-  понедельник: 1,
-  tuesday: 2,
-  mardi: 2,
-  dienstag: 2,
-  вторник: 2,
-  wednesday: 3,
-  mercredi: 3,
-  mittwoch: 3,
-  среда: 3,
-  thursday: 4,
-  jeudi: 4,
-  donnerstag: 4,
-  четверг: 4,
-  friday: 5,
-  vendredi: 5,
-  freitag: 5,
-  пятница: 5,
-  saturday: 6,
-  samedi: 6,
-  samstag: 6,
-  суббота: 6,
-};
-
 interface AvailabilityDatePickerProps {
-  availableDays: string[]; // e.g. ["Saturday", "Friday", "Sunday"]
   selectedDate: Date | null;
   onDateSelect: (date: Date) => void;
 }
@@ -51,7 +18,6 @@ function isSameDay(a: Date, b: Date) {
 }
 
 export function AvailabilityDatePicker({
-  availableDays,
   selectedDate,
   onDateSelect,
 }: AvailabilityDatePickerProps) {
@@ -66,16 +32,10 @@ export function AvailabilityDatePicker({
     return d;
   });
 
-  const availableDayIndexes = new Set(
-    availableDays
-      .map((day) => DAY_NAME_TO_INDEX[day.trim().toLocaleLowerCase()])
-      .filter((dayIndex) => dayIndex !== undefined),
-  );
-
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
 
-  const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0-6
+  const firstDayOfMonth = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
   const monthLabel = viewDate.toLocaleDateString(locale, {
@@ -88,14 +48,9 @@ export function AvailabilityDatePicker({
     ),
   );
 
-  const prevMonth = () => {
-    setViewDate(new Date(year, month - 1, 1));
-  };
-  const nextMonth = () => {
-    setViewDate(new Date(year, month + 1, 1));
-  };
+  const prevMonth = () => setViewDate(new Date(year, month - 1, 1));
+  const nextMonth = () => setViewDate(new Date(year, month + 1, 1));
 
-  // Disable prev button if current view is current month
   const isPrevDisabled =
     year === today.getFullYear() && month === today.getMonth();
 
@@ -104,43 +59,21 @@ export function AvailabilityDatePicker({
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ];
 
-  // Pad to complete the last row
   while (cells.length % 7 !== 0) cells.push(null);
 
   const isDisabled = (day: number): boolean => {
     const date = new Date(year, month, day);
     date.setHours(0, 0, 0, 0);
-    if (date < today) return true;
-    if (!availableDayIndexes.has(date.getDay())) return true;
-    return false;
+    return date < today;
   };
 
   const isSelected = (day: number): boolean => {
     if (!selectedDate) return false;
-    const date = new Date(year, month, day);
-    return isSameDay(date, selectedDate);
+    return isSameDay(new Date(year, month, day), selectedDate);
   };
 
-  const isToday = (day: number): boolean => {
-    const date = new Date(year, month, day);
-    return isSameDay(date, today);
-  };
-
-  const availabilityText =
-    availableDays.length === 7
-      ? t("dailyDepartures")
-      : t("departsOn", {
-          days: availableDays
-            .map((day) => {
-              const dayIndex = DAY_NAME_TO_INDEX[day];
-              return dayIndex === undefined
-                ? day
-                : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
-                    new Date(Date.UTC(2024, 0, 7 + dayIndex)),
-                  );
-            })
-            .join(", "),
-        });
+  const isToday = (day: number): boolean =>
+    isSameDay(new Date(year, month, day), today);
 
   return (
     <div className="w-full select-none">
@@ -155,7 +88,9 @@ export function AvailabilityDatePicker({
         >
           <ChevronLeft size={18} />
         </button>
-        <span className="text-sm font-bold text-[var(--color-deep-ocean)]">{monthLabel}</span>
+        <span className="text-sm font-bold text-[var(--color-deep-ocean)]">
+          {monthLabel}
+        </span>
         <button
           type="button"
           onClick={nextMonth}
@@ -169,7 +104,10 @@ export function AvailabilityDatePicker({
       {/* Day headers */}
       <div className="mb-2 grid grid-cols-7 text-center">
         {dayLabels.map((d) => (
-          <span key={d} className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]">
+          <span
+            key={d}
+            className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted)]"
+          >
             {d}
           </span>
         ))}
@@ -192,7 +130,7 @@ export function AvailabilityDatePicker({
               type="button"
               disabled={disabled}
               onClick={() => onDateSelect(new Date(year, month, day))}
-              className={`mx-auto flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-sm font-bold transition-all cursor-pointer
+              className={`mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-sm font-bold transition-all sm:h-10 sm:w-10
                 ${selected ? "scale-105 bg-[var(--color-ocean)] text-white shadow-md shadow-[#3898b8]/30" : ""}
                 ${!selected && todayCell ? "border-2 border-[var(--color-ocean)] text-[var(--color-ocean)]" : ""}
                 ${!selected && !todayCell && !disabled ? "text-[var(--color-deep-ocean)] hover:scale-105 hover:bg-[#eef8fc] hover:text-[var(--color-ocean)]" : ""}
@@ -205,11 +143,11 @@ export function AvailabilityDatePicker({
         })}
       </div>
 
-      {/* Legend & Availability note */}
+      {/* Legend */}
       <div className="mt-4 flex flex-col gap-2 border-t border-[#e3e6e8] pt-3 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-1.5 font-medium text-[var(--color-ocean)]">
           <CalendarCheck size={14} className="shrink-0 text-[var(--color-ocean)]" />
-          <span className="truncate">{availabilityText}</span>
+          <span className="truncate">{t("dailyDepartures")}</span>
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">

@@ -144,8 +144,8 @@ export function AdminHeroImagesPage() {
           value={`${images.length} / ${MAX_HERO_IMAGES}`}
         />
         <SummaryCard
-          label="Available language variants"
-          value={adminContentLanguages.length}
+          label="Active language"
+          value="English (EN)"
         />
       </section>
 

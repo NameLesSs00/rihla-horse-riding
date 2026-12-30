@@ -9,6 +9,7 @@ import {
   CircleHelp,
   Images,
   ImageIcon,
+  Layers,
   Menu,
   Newspaper,
   MessageSquareText,
@@ -61,6 +62,11 @@ const navItems = [
     href: "/admin/trip-types",
     label: "Trip Types",
     icon: Tags,
+  },
+  {
+    href: "/admin/sub-trip-types",
+    label: "Sub-Trip Types",
+    icon: Layers,
   },
   {
     href: "/admin/trips",

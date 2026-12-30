@@ -115,7 +115,7 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
     <div className="min-h-screen bg-[#ffffff]">
       <TripHeader tripName={trip.name} destinationName={destinationName} />
 
-      <main className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-20">
         {/* Top: Interactive Photo Showcase */}
         <ScrollReveal>
           <TripGallery images={trip.images} />

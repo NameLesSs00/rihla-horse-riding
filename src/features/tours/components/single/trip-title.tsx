@@ -38,10 +38,17 @@ export function TripTitle({ trip, averageRating, totalReviews }: TripTitleProps)
           </div>
 
           {/* Tour Type Pill */}
-          {trip.tripTypeName && (
+          {(trip.subTripType?.name || trip.subTripType?.tripTypeName) && (
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f1d8b7] bg-[#fff4e4] px-3.5 py-1.5 text-xs font-semibold text-[#a86300]">
               <Compass size={13} className="text-[#a86300]" />
-              <span>{trip.tripTypeName}</span>
+              <span>
+                {trip.subTripType.tripTypeName &&
+                trip.subTripType.name &&
+                trip.subTripType.tripTypeName.toLowerCase() !==
+                  trip.subTripType.name.toLowerCase()
+                  ? `${trip.subTripType.tripTypeName} · ${trip.subTripType.name}`
+                  : trip.subTripType.name || trip.subTripType.tripTypeName}
+              </span>
             </div>
           )}
 

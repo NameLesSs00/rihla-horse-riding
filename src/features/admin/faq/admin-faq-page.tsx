@@ -407,7 +407,7 @@ function FaqFormFields({
     >
       <form className="space-y-5 p-5" onSubmit={handleSubmit}>
         <p className="text-[11px] font-medium text-[#607476]">
-          Empty FR/DE fields fall back to EN.
+          English (EN)
         </p>
 
         {adminLanguageOptions.map((lang) => (

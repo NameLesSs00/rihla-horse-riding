@@ -8,7 +8,10 @@ import { Link } from "@/src/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
 
-import type { Trip } from "@/src/features/tours/types/trip";
+import {
+  getTripStartingPrice,
+  type Trip,
+} from "@/src/features/tours/types/trip";
 import { generateTripSlug } from "@/src/features/tours/utils/slugify";
 import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
 import { useCartStore } from "@/src/store/use-cart-store";
@@ -72,8 +75,12 @@ export function TourCard({ trip }: TourCardProps) {
     queryClient.setQueryData(["trip", locale, trip.id], trip);
   };
 
-  const formattedPrice =
-    trip.adultPrice > 0 ? `€${trip.adultPrice}` : null;
+  const startingPrice = getTripStartingPrice(trip);
+  const formattedPrice = startingPrice > 0 ? `€${startingPrice}` : null;
+  const categoryLabel =
+    trip.subTripType?.name?.trim() ||
+    trip.subTripType?.tripTypeName?.trim() ||
+    t("featuredTrip");
 
   return (
     <>
@@ -99,7 +106,7 @@ export function TourCard({ trip }: TourCardProps) {
           {/* Top-left Pill Tag (.tag) */}
           <div className="absolute top-[17px] left-[17px] z-10 pointer-events-none">
             <span className="inline-flex items-center rounded-full bg-white px-3 py-[7px] text-[11px] font-bold text-[#27323b] shadow-xs">
-              {trip.tripTypeName?.trim() || t("featuredTrip")}
+              {categoryLabel}
             </span>
           </div>
 
@@ -163,7 +170,7 @@ export function TourCard({ trip }: TourCardProps) {
                       {formattedPrice}
                     </strong>
                     <span className="text-[11px] text-[#68737b]">
-                      {t("perPerson")}
+                      per rider
                     </span>
                   </>
                 ) : (
@@ -175,23 +182,25 @@ export function TourCard({ trip }: TourCardProps) {
             </div>
 
             <div className="relative z-20 flex items-center gap-2">
-              {/* Add to Cart Icon Button */}
-              <button
-                type="button"
-                onClick={handleCartClick}
-                aria-label={t("checkAvailability")}
-                title={t("checkAvailability")}
-                className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
-                  isInCart
-                    ? "border-[#3898b8] bg-[#eef8fc] text-[#3898b8]"
-                    : "border-[#e3e6e8] bg-white text-[#27323b] hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8]"
-                }`}
-              >
-                <ShoppingCart size={17} />
-                {isInCart && (
-                  <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#3898b8] ring-2 ring-white" />
-                )}
-              </button>
+              {/* Add to Cart Icon Button — only when bookable online */}
+              {startingPrice > 0 && trip.tripTimes && trip.tripTimes.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleCartClick}
+                  aria-label={t("checkAvailability")}
+                  title={t("checkAvailability")}
+                  className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
+                    isInCart
+                      ? "border-[#3898b8] bg-[#eef8fc] text-[#3898b8]"
+                      : "border-[#e3e6e8] bg-white text-[#27323b] hover:border-[#3898b8] hover:bg-[#eef8fc] hover:text-[#3898b8]"
+                  }`}
+                >
+                  <ShoppingCart size={17} />
+                  {isInCart && (
+                    <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#3898b8] ring-2 ring-white" />
+                  )}
+                </button>
+              ) : null}
 
               {/* Book Now Link */}
               <Link

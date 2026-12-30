@@ -67,11 +67,12 @@ export function TripsPage() {
   // Seed initial filter from URL query param (e.g. from Destinations page or Footer)
   const destParam = searchParams.get("destinationId");
   const typeParam = searchParams.get("typeId") || searchParams.get("tripTypeId");
+  const subTypeParam = searchParams.get("subTripTypeId");
   const minPriceParam = searchParams.get("minPrice");
-  const selectedWeekday = getAvailableWeekday(searchParams.get("date"));
 
   const initialDestinationId = destParam ? Number(destParam) : undefined;
   const initialTypeId = typeParam ? Number(typeParam) : undefined;
+  const initialSubTripTypeId = subTypeParam ? Number(subTypeParam) : undefined;
   const initialMinPrice = getMinPrice(minPriceParam);
 
   // Filter state
@@ -80,11 +81,13 @@ export function TripsPage() {
     minPrice?: number;
     maxPrice?: number;
     typeId?: number;
+    subTripTypeId?: number;
     searchItem?: string;
   }>({
     destinationId: initialDestinationId,
     minPrice: initialMinPrice,
     typeId: initialTypeId,
+    subTripTypeId: initialSubTripTypeId,
   });
 
   // Debounce the search input to avoid spamming the API
@@ -97,16 +100,18 @@ export function TripsPage() {
     return () => clearTimeout(handler);
   }, [searchInput]);
 
-  // Sync destinationId and typeId from URL whenever they change
+  // Sync destinationId, typeId and subTripTypeId from URL whenever they change
   useEffect(() => {
     const destId = searchParams.get("destinationId");
     const typeId = searchParams.get("typeId") || searchParams.get("tripTypeId");
+    const subTripTypeId = searchParams.get("subTripTypeId");
     const minPrice = getMinPrice(searchParams.get("minPrice"));
     setFilters((prev) => ({
       ...prev,
       destinationId: destId ? Number(destId) : undefined,
       minPrice,
       typeId: typeId ? Number(typeId) : undefined,
+      subTripTypeId: subTripTypeId ? Number(subTripTypeId) : undefined,
     }));
   }, [searchParams]);
 
@@ -124,17 +129,12 @@ export function TripsPage() {
     minPrice: filters.minPrice,
     maxPrice: filters.maxPrice,
     typeId: filters.typeId,
+    subTripTypeId: filters.subTripTypeId,
     searchItem: filters.searchItem,
     pageSize: 50,
   });
 
-  const trips = (data || []).filter((trip) =>
-    selectedWeekday
-      ? trip.availableDays.some(
-          (day) => day.trim().toLowerCase() === selectedWeekday.toLowerCase(),
-        )
-      : true,
-  );
+  const trips = data || [];
   const totalPages = Math.ceil(trips.length / 9);
   const paginatedTrips = trips.slice((currentPage - 1) * 9, currentPage * 9);
 

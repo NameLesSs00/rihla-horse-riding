@@ -111,7 +111,15 @@ export function ExperiencesSection() {
                 getImageUrl(tripType.imageUrl) || meta.fallbackImage;
 
               return (
-                <article className="ride-card" key={tripType.id}>
+                <article
+                  className="ride-card relative cursor-pointer"
+                  key={tripType.id}
+                >
+                  <Link
+                    href={`/trips?typeId=${tripType.id}`}
+                    aria-label={`Explore ${meta.headline}`}
+                    className="absolute inset-0 z-10"
+                  />
                   <div className="ride-img">
                     <Image
                       src={imageSrc}
@@ -135,12 +143,9 @@ export function ExperiencesSection() {
                       <span className="text-[13px] font-medium text-[#66737c]">
                         Browse available rides
                       </span>
-                      <Link
-                        href={`/trips?typeId=${tripType.id}`}
-                        className="button"
-                      >
+                      <span className="button relative z-20 pointer-events-none">
                         Explore trips →
-                      </Link>
+                      </span>
                     </div>
                   </div>
                 </article>

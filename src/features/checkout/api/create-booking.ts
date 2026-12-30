@@ -6,8 +6,8 @@ import type { AppLocale } from "@/src/i18n/locales";
 
 export interface TripBookingInput {
   tripId: number;
-  noAdult: number;
-  noChild: number;
+  tripTimeId: number;
+  noPerson: number;
   leaveDate: string; // YYYY-MM-DD
 }
 
@@ -16,7 +16,7 @@ export interface CreateBookingPayload {
   lastName: string;
   email: string;
   phone: string;
-  code: string | null;
+  code: number | null;
   nationality: string;
   hotelName?: string;
   roomNo?: string;
@@ -40,10 +40,11 @@ export interface BookingResponseData {
     id: number;
     tripId: number;
     title: string;
-    priceForChild: number;
-    priceForAdult: number;
-    noAdult: number;
-    noChild: number;
+    tripTimeId?: number | null;
+    startTime?: string | null;
+    endTime?: string | null;
+    price?: number | null;
+    noPerson: number;
     leaveDate: string;
     subTotal: number;
   }[];
@@ -65,7 +66,7 @@ async function createBooking(
   const response = await fetch(getApiUrl("/api/Bookings"), {
     method: "POST",
     headers: {
-      "Accept": "text/plain",
+      Accept: "text/plain",
       "Content-Type": "application/json",
       ...getLanguageHeaders(locale),
     },

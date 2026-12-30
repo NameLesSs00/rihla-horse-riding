@@ -2,39 +2,11 @@
 
 import { MapPin, Clock, Calendar, Compass, ShieldCheck } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import type { Trip } from "@/src/features/tours/types/trip";
+import {
+  formatTripTimeRange,
+  type Trip,
+} from "@/src/features/tours/types/trip";
 import { formatTripDuration } from "@/src/features/tours/utils/format-trip-duration";
-
-const WEEKDAY_INDEX: Record<string, number> = {
-  sunday: 0,
-  dimanche: 0,
-  sonntag: 0,
-  воскресенье: 0,
-  monday: 1,
-  lundi: 1,
-  montag: 1,
-  понедельник: 1,
-  tuesday: 2,
-  mardi: 2,
-  dienstag: 2,
-  вторник: 2,
-  wednesday: 3,
-  mercredi: 3,
-  mittwoch: 3,
-  среда: 3,
-  thursday: 4,
-  jeudi: 4,
-  donnerstag: 4,
-  четверг: 4,
-  friday: 5,
-  vendredi: 5,
-  freitag: 5,
-  пятница: 5,
-  saturday: 6,
-  samedi: 6,
-  samstag: 6,
-  суббота: 6,
-};
 
 interface TripQuickInfoProps {
   trip: Trip;
@@ -44,19 +16,20 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
   const locale = useLocale();
   const t = useTranslations("TripsPage.single.quickInfo");
   const destinationName = trip.destinationInfo?.name || t("defaultDestination");
-  const daysString =
-    trip.availableDays.length === 7
-      ? t("daily")
-      : trip.availableDays
-          .map((day) => {
-            const dayIndex = WEEKDAY_INDEX[day.trim().toLocaleLowerCase()];
-            return dayIndex === undefined
-              ? day
-              : new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
-                  new Date(Date.UTC(2024, 0, 7 + dayIndex)),
-                );
-          })
-          .join(", ");
+
+  const categoryLabel =
+    trip.subTripType?.name ||
+    trip.subTripType?.tripTypeName ||
+    t("defaultTourType");
+
+  const timeSlotsLabel =
+    trip.tripTimes && trip.tripTimes.length > 0
+      ? trip.tripTimes
+          .slice(0, 2)
+          .map((slot) => formatTripTimeRange(slot.startTime, slot.endTime))
+          .join(", ") +
+        (trip.tripTimes.length > 2 ? ` (+${trip.tripTimes.length - 2})` : "")
+      : "On request";
 
   const items = [
     {
@@ -75,14 +48,14 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
     },
     {
       label: t("tourType"),
-      value: trip.tripTypeName || t("defaultTourType"),
+      value: categoryLabel,
       icon: Compass,
       bgColor: "bg-[#eef8fc]",
       textColor: "text-[var(--color-ocean)]",
     },
     {
-      label: t("availability"),
-      value: daysString,
+      label: "Time Slots",
+      value: timeSlotsLabel,
       icon: Calendar,
       bgColor: "bg-emerald-50",
       textColor: "text-emerald-600",
@@ -100,7 +73,7 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {items.map((item, index) => {
           const Icon = item.icon;
           return (
@@ -113,11 +86,11 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
               >
                 <Icon size={19} />
               </div>
-              <div className="flex flex-col min-w-0">
+              <div className="flex min-w-0 flex-1 flex-col">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                   {item.label}
                 </span>
-                <span className="mt-0.5 break-words text-sm font-bold text-[var(--color-deep-ocean)]">
+                <span className="mt-1 text-sm font-bold leading-snug text-[var(--color-deep-ocean)]">
                   {item.value}
                 </span>
               </div>

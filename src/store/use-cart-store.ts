@@ -1,14 +1,14 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import type { Trip } from '@/src/features/tours/types/trip';
-import type { BookingResponseData } from '@/src/features/checkout/api/create-booking';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { Trip, TripTime } from "@/src/features/tours/types/trip";
+import type { BookingResponseData } from "@/src/features/checkout/api/create-booking";
 
 export interface CartItem {
-  id: string; // unique string e.g. `${trip.id}-${date}`
+  id: string; // e.g. `${trip.id}-${date}-${tripTime.id}`
   trip: Trip;
   date: string;
-  adultCount: number;
-  childCount: number;
+  tripTime: TripTime;
+  noPerson: number;
 }
 
 interface CartStore {
@@ -26,52 +26,60 @@ export const useCartStore = create<CartStore>()(
     (set, get) => ({
       items: [],
       lastBooking: null,
-      
+
       setLastBooking: (booking) => {
         set({ lastBooking: booking });
       },
 
       addItem: (newItem) => {
         set((state) => {
-          // If the exact same trip+date exists, we could just update the quantities.
-          // Or just add it as a new line item if we make the IDs truly unique (e.g. uuid).
-          // For now, if the same item ID exists, replace it, otherwise append.
-          const existingItemIndex = state.items.findIndex(item => item.id === newItem.id);
-          
+          const existingItemIndex = state.items.findIndex(
+            (item) => item.id === newItem.id,
+          );
+
           if (existingItemIndex !== -1) {
             const updatedItems = [...state.items];
             updatedItems[existingItemIndex] = {
               ...updatedItems[existingItemIndex],
-              adultCount: updatedItems[existingItemIndex].adultCount + newItem.adultCount,
-              childCount: updatedItems[existingItemIndex].childCount + newItem.childCount,
+              noPerson:
+                updatedItems[existingItemIndex].noPerson + newItem.noPerson,
             };
             return { items: updatedItems };
           }
-          
+
           return { items: [...state.items, newItem] };
         });
       },
-      
+
       removeItem: (id) => {
         set((state) => ({
           items: state.items.filter((item) => item.id !== id),
         }));
       },
-      
+
       clearCart: () => {
         set({ items: [] });
       },
 
       getCartTotal: () => {
         return get().items.reduce((total, item) => {
-          const adultTotal = item.adultCount * item.trip.adultPrice;
-          const childTotal = item.childCount * item.trip.childPrice;
-          return total + adultTotal + childTotal;
+          const unitPrice = item.tripTime?.price ?? item.trip.adultPrice ?? 0;
+          return total + item.noPerson * unitPrice;
         }, 0);
-      }
+      },
     }),
     {
-      name: 'cart-storage',
-    }
-  )
+      name: "cart-storage",
+      version: 2,
+      migrate: (persistedState: unknown, version: number) => {
+        if (version < 2) {
+          return {
+            items: [],
+            lastBooking: null,
+          };
+        }
+        return persistedState as CartStore;
+      },
+    },
+  ),
 );

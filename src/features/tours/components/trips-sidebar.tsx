@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { useDestinationsQuery } from "@/src/features/categories/api/get-destinations";
 import { useTripTypesQuery } from "@/src/features/tours/api/get-trip-types";
+import { useSubTripTypesQuery } from "@/src/features/tours/api/get-sub-trip-types";
 
 interface TripsSidebarProps {
   filters: {
@@ -14,6 +15,7 @@ interface TripsSidebarProps {
     minPrice?: number;
     maxPrice?: number;
     typeId?: number;
+    subTripTypeId?: number;
   };
   setFilters: React.Dispatch<
     React.SetStateAction<{
@@ -21,6 +23,7 @@ interface TripsSidebarProps {
       minPrice?: number;
       maxPrice?: number;
       typeId?: number;
+      subTripTypeId?: number;
       searchItem?: string;
     }>
   >;
@@ -47,13 +50,15 @@ export function TripsSidebar({
   // Fetch all destinations (not just featured)
   const { data: destinations } = useDestinationsQuery(false);
   const { data: tripTypes } = useTripTypesQuery();
+  const { data: subTripTypes } = useSubTripTypesQuery(filters.typeId);
   const t = useTranslations("TripsPage.sidebar");
 
   const hasActiveFilters = Boolean(
     filters.destinationId ||
     filters.minPrice ||
     filters.maxPrice ||
-    filters.typeId
+    filters.typeId ||
+    filters.subTripTypeId
   );
 
   return (
@@ -167,14 +172,20 @@ export function TripsSidebar({
       </div>
 
       {/* Trips Types */}
-      <div className="flex flex-col gap-2.5 pt-4">
+      <div className="flex flex-col gap-2.5 border-b border-[#eceff1] py-4">
         <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
           {t("tripsTypes")}
         </span>
-        <div className="flex max-h-[260px] flex-col gap-1 overflow-y-auto pr-1">
+        <div className="flex max-h-[200px] flex-col gap-1 overflow-y-auto pr-1">
           <button
             type="button"
-            onClick={() => setFilters((prev) => ({ ...prev, typeId: undefined }))}
+            onClick={() =>
+              setFilters((prev) => ({
+                ...prev,
+                typeId: undefined,
+                subTripTypeId: undefined,
+              }))
+            }
             style={!filters.typeId ? { color: "#3898b8" } : undefined}
             className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
               !filters.typeId
@@ -195,7 +206,13 @@ export function TripsSidebar({
                 <button
                   key={type.id}
                   type="button"
-                  onClick={() => setFilters((prev) => ({ ...prev, typeId: type.id }))}
+                  onClick={() =>
+                    setFilters((prev) => ({
+                      ...prev,
+                      typeId: type.id,
+                      subTripTypeId: undefined,
+                    }))
+                  }
                   style={isSelected ? { color: "#3898b8" } : undefined}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
                     isSelected
@@ -212,6 +229,58 @@ export function TripsSidebar({
             })}
         </div>
       </div>
+
+      {/* Sub-Trip Types */}
+      {mounted && subTripTypes && subTripTypes.length > 0 ? (
+        <div className="flex flex-col gap-2.5 pt-4">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Sub-categories
+          </span>
+          <div className="flex max-h-[200px] flex-col gap-1 overflow-y-auto pr-1">
+            <button
+              type="button"
+              onClick={() =>
+                setFilters((prev) => ({ ...prev, subTripTypeId: undefined }))
+              }
+              style={!filters.subTripTypeId ? { color: "#3898b8" } : undefined}
+              className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
+                !filters.subTripTypeId
+                  ? "bg-[#eef8fc] text-[#3898b8] border border-[#e3e6e8]"
+                  : "text-[#68737b] hover:bg-[#eef8fc] hover:text-[#27323b]"
+              }`}
+            >
+              <span>All sub-categories</span>
+              {!filters.subTripTypeId && (
+                <span className="size-2 rounded-full bg-[#3898b8]" />
+              )}
+            </button>
+
+            {subTripTypes.map((sub) => {
+              const isSelected = filters.subTripTypeId === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() =>
+                    setFilters((prev) => ({ ...prev, subTripTypeId: sub.id }))
+                  }
+                  style={isSelected ? { color: "#3898b8" } : undefined}
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-semibold leading-snug transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-[#eef8fc] text-[#3898b8] border border-[#e3e6e8]"
+                      : "text-[#68737b] hover:bg-[#eef8fc] hover:text-[#27323b]"
+                  }`}
+                >
+                  <span className="truncate pr-2">{sub.name.trim()}</span>
+                  {isSelected && (
+                    <span className="size-2 shrink-0 rounded-full bg-[#3898b8]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </motion.div>
   );
 }

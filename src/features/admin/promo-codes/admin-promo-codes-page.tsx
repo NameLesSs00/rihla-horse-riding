@@ -539,9 +539,9 @@ function PromoCodeFormModal({ onClose }: { onClose: () => void }) {
                       <span className="font-semibold text-[var(--color-deep-ocean)]">
                         {trip.name}
                       </span>
-                      {trip.tripTypeName ? (
+                      {trip.subTripType?.name || trip.subTripType?.tripTypeName ? (
                         <span className="text-xs text-[var(--color-muted)]">
-                          {trip.tripTypeName}
+                          {trip.subTripType.name || trip.subTripType.tripTypeName}
                         </span>
                       ) : null}
                     </button>

@@ -16,6 +16,10 @@ export function AdminLanguageTabs({
   onChange,
   hasContent,
 }: AdminLanguageTabsProps) {
+  if (adminLanguageOptions.length <= 1) {
+    return null;
+  }
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dfe9e6] bg-[#fdfcf9] p-2">
       <div className="flex flex-wrap items-center gap-1.5">

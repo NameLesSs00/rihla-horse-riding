@@ -33,6 +33,28 @@ export type UploadedTripImage = {
   imageUrl: string;
 };
 
+export type TripSubType = {
+  id: number;
+  name: string;
+  imageUrl?: string | null;
+  tripTypeId: number;
+  tripTypeName?: string | null;
+};
+
+export type TripTime = {
+  id: number;
+  startTime: string;
+  endTime: string;
+  price: number;
+};
+
+export type TripTimeInput = {
+  id?: number | null;
+  startTime: string;
+  endTime: string;
+  price: number;
+};
+
 export type Trip = {
   id: number;
   markerID: string;
@@ -40,21 +62,21 @@ export type Trip = {
   destination: string | null;
   name: string;
   description: string;
-  timeFrom: string;
   durationValue: number;
   durationTypeName: string;
   adultPrice: number;
   childPrice: number;
   currencyName: string;
   isActive: boolean;
-  tripTypeName: string;
+  subTripTypeId: number;
+  subTripType: TripSubType | null;
   createdBy: string;
   createdAt: string;
   highlights: string[];
   includes: string[];
   excludes: string[];
   whatToBring: string[];
-  availableDays: string[];
+  tripTimes: TripTime[];
   images: TripImage[];
 };
 
@@ -70,13 +92,12 @@ export type TripTranslations = {
 export type TripFormValues = TripTranslations & {
   id?: number;
   destinationId: number;
-  timeFrom: string;
   durationValue: number;
   durationType: number;
   adultPrice: number;
   childPrice: number;
-  tripTypeId: number;
-  availabilityDayNo: number[];
+  subTripTypeId: number;
+  tripTimes: TripTimeInput[];
 };
 
 export type TripListParams = {
@@ -86,6 +107,7 @@ export type TripListParams = {
   minPrice?: string;
   maxPrice?: string;
   typeId?: string;
+  subTripTypeId?: string;
   destinationId?: string;
   destination?: string;
   searchItem?: string;

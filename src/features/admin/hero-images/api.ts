@@ -29,16 +29,19 @@ function getHeroImageFormData(
     formData.append("Id", values.id);
   }
 
+  const enTitle = (values.title.en || "").trim();
+  const enDesc = (values.description.en || "").trim();
+
   for (const language of adminContentLanguages) {
     const suffix = `${language[0].toUpperCase()}${language.slice(1)}`;
-    formData.append(`Title.${suffix}`, values.title[language]);
+    formData.append(`Title.${suffix}`, (values.title[language] || enTitle).trim());
     formData.append(
       `Description.${suffix}`,
-      values.description[language],
+      (values.description[language] || enDesc).trim(),
     );
   }
-  formData.append("Title.Ro", values.title.en);
-  formData.append("Description.Ro", values.description.en);
+  formData.append("Title.Ro", enTitle);
+  formData.append("Description.Ro", enDesc);
 
   formData.append("DisplayOrder", String(values.displayOrder));
 

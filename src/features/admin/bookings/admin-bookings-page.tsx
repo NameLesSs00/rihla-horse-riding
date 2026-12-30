@@ -649,37 +649,45 @@ function BookingDetailModal({
                     <tr>
                       <th className="px-3 py-2.5">Trip</th>
                       <th className="px-3 py-2.5">Leave Date</th>
-                      <th className="px-3 py-2.5">Adults</th>
-                      <th className="px-3 py-2.5">Children</th>
+                      <th className="px-3 py-2.5">Time Slot</th>
+                      <th className="px-3 py-2.5">Persons</th>
                       <th className="px-3 py-2.5 text-right">Subtotal</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/5">
-                    {booking.tripsBookings.map((item) => (
-                      <tr key={item.id}>
-                        <td className="px-3 py-3">
-                          <p className="text-sm font-semibold text-[var(--color-deep-ocean)]">
-                            {item.title}
-                          </p>
-                          <p className="text-xs text-[var(--color-muted)]">
-                            €{item.priceForAdult}/adult · €{item.priceForChild}
-                            /child
-                          </p>
-                        </td>
-                        <td className="px-3 py-3 text-sm text-[var(--color-muted)]">
-                          {item.leaveDate}
-                        </td>
-                        <td className="px-3 py-3 text-sm text-[var(--color-deep-ocean)]">
-                          {item.noAdult}
-                        </td>
-                        <td className="px-3 py-3 text-sm text-[var(--color-deep-ocean)]">
-                          {item.noChild}
-                        </td>
-                        <td className="px-3 py-3 text-right text-sm font-bold text-[var(--color-deep-ocean)]">
-                          €{item.subTotal.toFixed(2)}
-                        </td>
-                      </tr>
-                    ))}
+                    {booking.tripsBookings.map((item) => {
+                      const timeLabel =
+                        item.startTime && item.endTime
+                          ? `${item.startTime.slice(0, 5)} – ${item.endTime.slice(0, 5)}`
+                          : "—";
+
+                      return (
+                        <tr key={item.id}>
+                          <td className="px-3 py-3">
+                            <p className="text-sm font-semibold text-[var(--color-deep-ocean)]">
+                              {item.title}
+                            </p>
+                            {typeof item.price === "number" ? (
+                              <p className="text-xs text-[var(--color-muted)]">
+                                €{item.price.toFixed(2)} / person
+                              </p>
+                            ) : null}
+                          </td>
+                          <td className="px-3 py-3 text-sm text-[var(--color-muted)]">
+                            {item.leaveDate}
+                          </td>
+                          <td className="px-3 py-3 text-sm font-medium text-[var(--color-deep-ocean)]">
+                            {timeLabel}
+                          </td>
+                          <td className="px-3 py-3 text-sm text-[var(--color-deep-ocean)]">
+                            {item.noPerson}
+                          </td>
+                          <td className="px-3 py-3 text-right text-sm font-bold text-[var(--color-deep-ocean)]">
+                            €{item.subTotal.toFixed(2)}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

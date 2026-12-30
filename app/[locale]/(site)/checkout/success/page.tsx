@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   CheckCircle2,
   CalendarDays,
+  Clock,
   Users,
   Compass,
   MapPin,
@@ -18,6 +19,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
+import { useSiteSetting } from "@/src/shared/components/site-settings-provider";
+import { getWhatsAppUrl } from "@/src/shared/config/site-settings";
 import { useCartStore } from "@/src/store/use-cart-store";
 import type { AppLocale } from "@/src/i18n/locales";
 import { Reveal } from "@/src/shared/motion/reveal";
@@ -26,12 +29,52 @@ export default function CheckoutSuccessPage() {
   const locale = useLocale() as AppLocale;
   const t = useTranslations("CheckoutSuccessPage");
   const { lastBooking } = useCartStore();
-  const brandName = "Soul Horses Hurghada";
-  const whatsappNumber = "";
+  const brandName =
+    useSiteSetting("site.brand.name") || "Soul Horses Hurghada";
+  const whatsappNumber =
+    useSiteSetting("site.contact.whatsappNumber") || "201000000000";
 
-  const handleWhatsAppClick = () => {
-    return undefined;
-  };
+  const whatsappMessage = (() => {
+    if (!lastBooking) {
+      return `Hello ${brandName}! I just submitted a booking and would like to confirm my pickup details.`;
+    }
+
+    const lines: string[] = [
+      `Hello ${brandName}!`,
+      `I would like to confirm my booking${lastBooking.id ? ` (#${lastBooking.id})` : ""}:`,
+      "",
+      `Guest Name: ${`${lastBooking.firstName} ${lastBooking.lastName}`.trim()}`,
+      `Email: ${lastBooking.email}`,
+      `Phone / WhatsApp: ${lastBooking.phone}`,
+      `Nationality: ${lastBooking.nationality}`,
+    ];
+
+    if (lastBooking.hotelName) {
+      lines.push(`Hotel: ${lastBooking.hotelName}`);
+    }
+    if (lastBooking.roomNo) {
+      lines.push(`Room Number: ${lastBooking.roomNo}`);
+    }
+
+    lines.push("", "Booked Trips:");
+    for (const trip of lastBooking.tripsBookings) {
+      const slotText =
+        trip.startTime && trip.endTime
+          ? ` | ${trip.startTime.slice(0, 5)}–${trip.endTime.slice(0, 5)}`
+          : "";
+      const ridersText = `${trip.noPerson} ${trip.noPerson === 1 ? "rider" : "riders"}`;
+      lines.push(
+        `- ${trip.title} | ${trip.leaveDate}${slotText} | ${ridersText} | €${trip.subTotal.toFixed(2)}`,
+      );
+    }
+
+    lines.push("", `Total Due on Pickup: €${lastBooking.totalPrice.toFixed(2)}`);
+    return lines.join("\n");
+  })();
+
+  const whatsappHref =
+    getWhatsAppUrl(whatsappNumber, whatsappMessage) ||
+    `https://wa.me/201000000000?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="min-h-screen bg-[#fafbfc] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -170,17 +213,29 @@ export default function CheckoutSuccessPage() {
                         <h4 className="text-sm font-bold text-[#27323b] sm:text-base">
                           {trip.title}
                         </h4>
-                        <div className="flex items-center gap-3 text-xs text-[#68737b]">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#68737b]">
                           <span className="flex items-center gap-1 font-medium">
                             <CalendarDays size={13} className="text-[#3898b8]" />
                             <span>{trip.leaveDate}</span>
                           </span>
+                          {trip.startTime && trip.endTime ? (
+                            <>
+                              <span>•</span>
+                              <span className="flex items-center gap-1 font-medium">
+                                <Clock size={13} className="text-[#3898b8]" />
+                                <span>
+                                  {trip.startTime.slice(0, 5)} –{" "}
+                                  {trip.endTime.slice(0, 5)}
+                                </span>
+                              </span>
+                            </>
+                          ) : null}
                           <span>•</span>
                           <span className="flex items-center gap-1 font-medium">
                             <Users size={13} className="text-[#3898b8]" />
                             <span>
-                              {trip.noAdult} Adult{trip.noAdult !== 1 ? "s" : ""}
-                              {trip.noChild > 0 ? `, ${trip.noChild} Child${trip.noChild !== 1 ? "ren" : ""}` : ""}
+                              {trip.noPerson}{" "}
+                              {trip.noPerson === 1 ? "Rider" : "Riders"}
                             </span>
                           </span>
                         </div>
@@ -218,19 +273,19 @@ export default function CheckoutSuccessPage() {
           )}
         </Reveal>
 
-        {/* Action Buttons: WhatsApp & Home Only (No Print, No IDs) */}
-        <Reveal className="flex flex-col sm:flex-row items-center gap-3.5 w-full justify-center pt-2" delay={0.14}>
+        {/* Action Buttons: WhatsApp & Home */}
+        <Reveal className="flex w-full flex-col items-center justify-center gap-3.5 pt-2 sm:flex-row" delay={0.14}>
           {/* Main WhatsApp Confirmation CTA */}
-          {whatsappNumber ? (
-            <button
-              type="button"
-              onClick={handleWhatsAppClick}
-              className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#20bd5a] active:scale-[0.98] sm:w-auto"
-            >
-              <WhatsAppIcon className="size-5 text-white" />
-              <span>Connect on WhatsApp for Pickup Time</span>
-            </button>
-          ) : null}
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#ffffff" }}
+            className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-8 py-4 font-bold text-white shadow-lg shadow-[#25D366]/20 transition-all hover:bg-[#20bd5a] active:scale-[0.98] sm:w-auto"
+          >
+            <WhatsAppIcon className="size-5 text-white" />
+            <span>Send Booking Info on WhatsApp</span>
+          </a>
 
           {/* Back Home */}
           <Link

@@ -8,6 +8,7 @@ import type { AppLocale } from "@/src/i18n/locales";
 
 export interface UseTripsQueryOptions {
   typeId?: number;
+  subTripTypeId?: number;
   pageSize?: number;
   pageNumber?: number;
   minPrice?: number;
@@ -25,6 +26,7 @@ export async function fetchTrips({
 }): Promise<Trip[]> {
   const {
     typeId,
+    subTripTypeId,
     pageSize = 6,
     pageNumber = 1,
     minPrice,
@@ -38,6 +40,7 @@ export async function fetchTrips({
   });
 
   if (typeId) params.append("TypeId", typeId.toString());
+  if (subTripTypeId) params.append("SubTripTypeId", subTripTypeId.toString());
   if (minPrice !== undefined) params.append("MinPrice", minPrice.toString());
   if (maxPrice !== undefined) params.append("MaxPrice", maxPrice.toString());
   if (destinationId) params.append("DestinationId", destinationId.toString());
@@ -70,6 +73,7 @@ export function useTripsInfiniteQuery(options: UseTripsQueryOptions = {}) {
       "infinite",
       locale,
       options.typeId,
+      options.subTripTypeId,
       options.minPrice,
       options.maxPrice,
       options.destinationId,
@@ -91,6 +95,7 @@ export function useTripsQuery(options: UseTripsQueryOptions = {}) {
       "trips",
       locale,
       options.typeId,
+      options.subTripTypeId,
       options.pageSize,
       options.pageNumber,
       options.minPrice,
