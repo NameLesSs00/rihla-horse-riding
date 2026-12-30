@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useGetBlogQuery } from "@/src/features/blogs/api/get-blog";
 import { useGetBlogsQuery } from "@/src/features/blogs/api/get-blogs";
+import {
+  GalleryLightbox,
+  type LightboxImageItem,
+} from "@/src/features/gallery/components/gallery-lightbox";
 import { BlogDetailHero } from "./blog-detail/blog-detail-hero";
 import { BlogDetailContent } from "./blog-detail/blog-detail-content";
 import { BlogDetailSidebar } from "./blog-detail/blog-detail-sidebar";
 import { ReadingProgressBar } from "./blog-detail/reading-progress-bar";
 import { BlogCard } from "./blog-card";
 import { extractIdFromSlug, generateSlug } from "@/src/features/tours/utils/slugify";
-import type { AppLocale } from "@/src/i18n/locales";
 import type { Blog } from "@/src/features/admin/blogs/types";
 
 interface BlogDetailPageProps {
@@ -42,7 +45,7 @@ export function BlogDetailPage({
   initialBlog,
   initialRecentBlogs,
 }: BlogDetailPageProps) {
-  const locale = useLocale() as AppLocale;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const id = extractIdFromSlug(slug) ?? 0;
   const t = useTranslations("BlogDetail");
 
@@ -54,6 +57,26 @@ export function BlogDetailPage({
   const currentRecent = (recentBlogs || initialRecentBlogs || []).filter(
     (b) => b.id !== currentBlog?.id,
   );
+
+  const lightboxImages = useMemo<LightboxImageItem[]>(() => {
+    if (!currentBlog) return [];
+    const items: LightboxImageItem[] = [];
+    if (currentBlog.imageUrl) {
+      items.push({ id: `hero-${currentBlog.id}`, imageUrl: currentBlog.imageUrl });
+    }
+    for (const sec of currentBlog.blogSections ?? []) {
+      if (sec.imageUrl) {
+        items.push({ id: `sec-${sec.id}`, imageUrl: sec.imageUrl });
+      }
+    }
+    return items;
+  }, [currentBlog]);
+
+  const openImageByUrl = (url: string | null | undefined) => {
+    if (!url) return;
+    const idx = lightboxImages.findIndex((item) => item.imageUrl === url);
+    if (idx !== -1) setLightboxIndex(idx);
+  };
 
   // Compute real reading time from word count (average reading speed: 200 wpm)
   const readingTimeMinutes = (() => {
@@ -120,6 +143,7 @@ export function BlogDetailPage({
           title={currentBlog.title}
           imageUrl={currentBlog.imageUrl}
           readingTimeMinutes={readingTimeMinutes}
+          onImageClick={() => openImageByUrl(currentBlog.imageUrl)}
         />
       </ScrollReveal>
 
@@ -127,11 +151,34 @@ export function BlogDetailPage({
       <main className="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 xl:gap-16">
           <ScrollReveal>
-            <BlogDetailContent blog={currentBlog} />
+            <BlogDetailContent
+              blog={currentBlog}
+              onSelectImage={(url) => openImageByUrl(url)}
+            />
           </ScrollReveal>
           <BlogDetailSidebar blog={currentBlog} />
         </div>
       </main>
+
+      <GalleryLightbox
+        image={
+          lightboxIndex === null ? null : (lightboxImages[lightboxIndex] ?? null)
+        }
+        images={lightboxImages}
+        onClose={() => setLightboxIndex(null)}
+        onNext={() =>
+          setLightboxIndex((current) =>
+            current === null
+              ? null
+              : Math.min(lightboxImages.length - 1, current + 1),
+          )
+        }
+        onPrev={() =>
+          setLightboxIndex((current) =>
+            current === null ? null : Math.max(0, current - 1),
+          )
+        }
+      />
 
       {/* Bottom Related Stories (Up to 3 cards) */}
       {currentRecent.length > 0 && (

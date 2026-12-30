@@ -3,15 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Copy, ArrowLeft } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { Check, Copy, ArrowLeft, ZoomIn } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { Blog } from "@/src/features/admin/blogs/types";
 import { MobileTableOfContents } from "./mobile-table-of-contents";
 import { WhatsAppIcon } from "@/src/shared/components/icons";
-import type { AppLocale } from "@/src/i18n/locales";
 
 interface BlogDetailContentProps {
   blog: Blog;
+  onSelectImage?: (imageUrl: string) => void;
 }
 
 /** Parses **text** markdown and returns React nodes with bold text */
@@ -28,9 +28,11 @@ function renderContent(text: string) {
   );
 }
 
-export function BlogDetailContent({ blog }: BlogDetailContentProps) {
+export function BlogDetailContent({
+  blog,
+  onSelectImage,
+}: BlogDetailContentProps) {
   const [copied, setCopied] = useState(false);
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("BlogDetail");
 
   function handleCopy() {
@@ -88,15 +90,25 @@ export function BlogDetailContent({ blog }: BlogDetailContentProps) {
             </h2>
 
             {section.imageUrl && (
-              <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#eef8fc] shadow-sm">
+              <button
+                type="button"
+                onClick={() => onSelectImage?.(section.imageUrl!)}
+                aria-label={`View full image: ${section.title}`}
+                className="group relative mb-5 flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-2 shadow-sm transition-colors hover:border-[#bde3f2] sm:p-3"
+              >
                 <Image
                   src={section.imageUrl}
                   alt={section.title}
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 820px, 100vw"
+                  width={1200}
+                  height={900}
+                  unoptimized
+                  className="max-h-[520px] w-auto max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                 />
-              </div>
+                <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-[#27323b]/80 px-3 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-xs transition-colors group-hover:bg-[#3898b8]">
+                  <ZoomIn size={14} />
+                  <span>Zoom</span>
+                </span>
+              </button>
             )}
 
             <div className="space-y-4 text-base sm:text-[17px] leading-[1.85] text-[var(--color-muted)]">

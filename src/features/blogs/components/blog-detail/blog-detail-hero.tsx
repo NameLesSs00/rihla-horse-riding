@@ -1,24 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { AppImage } from "@/src/shared/components/app-image";
-import { Clock, ChevronRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import type { AppLocale } from "@/src/i18n/locales";
+import Image from "next/image";
+import { Clock, ChevronRight, ZoomIn } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface BlogDetailHeroProps {
   title: string;
   imageUrl?: string | null;
   readingTimeMinutes?: number;
+  onImageClick?: () => void;
 }
 
 export function BlogDetailHero({
   title,
   imageUrl,
   readingTimeMinutes = 5,
+  onImageClick,
 }: BlogDetailHeroProps) {
-  const locale = useLocale() as AppLocale;
   const t = useTranslations("BlogDetail");
 
   const heroImageSrc = imageUrl || "/rihla/hero-v3-desert.webp";
@@ -63,17 +62,27 @@ export function BlogDetailHero({
           </span>
         </div>
 
-        {/* Centerpiece Hero Photography Card */}
-        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e3e6e8] bg-[#eef8fc] shadow-sm">
-          <AppImage
+        {/* Centerpiece Hero Photography Card — full image + click to zoom */}
+        <button
+          type="button"
+          onClick={onImageClick}
+          aria-label={`View full image: ${title}`}
+          className="group relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[#e3e6e8] bg-[#fafbfc] p-2 shadow-sm transition-colors hover:border-[#bde3f2] sm:rounded-3xl sm:p-3"
+        >
+          <Image
             src={heroImageSrc}
             alt={title}
-            fill
+            width={1400}
+            height={900}
             priority
-            sizes="(min-width: 1320px) 1280px, 100vw"
-            className="object-cover object-center"
+            unoptimized
+            className="max-h-[540px] w-auto max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.01] sm:rounded-2xl"
           />
-        </div>
+          <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-[#27323b]/80 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-xs transition-opacity group-hover:bg-[#3898b8]">
+            <ZoomIn size={14} />
+            <span>Zoom</span>
+          </span>
+        </button>
       </div>
     </header>
   );
