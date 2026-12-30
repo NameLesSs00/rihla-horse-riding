@@ -6,6 +6,14 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Heart, ShoppingCart } from "lucide-react";
 
 import { Link, usePathname } from "@/src/i18n/navigation";
+import { useSiteSettings } from "@/src/shared/components/site-settings-provider";
+import {
+  getHttpUrl,
+  getMailtoHref,
+  getSiteSetting,
+  getSiteSocialLinks,
+  getTelHref,
+} from "@/src/shared/config/site-settings";
 import { useCartStore } from "@/src/store/use-cart-store";
 import { useSavedTripsStore } from "@/src/store/use-saved-trips-store";
 
@@ -34,6 +42,12 @@ export function RihlaHeader() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const hydrated = useHydrated();
+  const settings = useSiteSettings();
+  const brandName =
+    getSiteSetting(settings, "site.brand.name") || "Soul Horses Hurghada";
+  const topbarLocation =
+    getSiteSetting(settings, "site.contact.address.full") ||
+    "Hurghada, Red Sea, Egypt";
   const cartItemsCount = useCartStore((state) => state.items.length);
   const savedItemsCount = useSavedTripsStore(
     (state) => state.savedTripIds.length,
@@ -83,7 +97,7 @@ export function RihlaHeader() {
         <div className="wrap topbar-inner">
           <span>
             <i className="location-mark" aria-hidden="true" />
-            Hurghada, Red Sea, Egypt
+            {topbarLocation}
           </span>
           <Link href="/faq">Need help planning your ride?</Link>
         </div>
@@ -94,10 +108,10 @@ export function RihlaHeader() {
         transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: "easeOut" }}
       >
         <nav className="wrap nav" aria-label="Main navigation">
-          <Link className="logo" href="/" aria-label="Soul Horses Hurghada home">
+          <Link className="logo" href="/" aria-label={`${brandName} home`}>
             <Image
               src="/brand/soul-horses-mark.png"
-              alt="Soul Horses Hurghada"
+              alt={brandName}
               width={64}
               height={64}
               className="h-14 w-14 shrink-0 object-contain"
@@ -279,6 +293,25 @@ export function RihlaHeader() {
 
 export function RihlaFooter() {
   const shouldReduceMotion = useReducedMotion();
+  const settings = useSiteSettings();
+  const brandName =
+    getSiteSetting(settings, "site.brand.name") || "Soul Horses Hurghada";
+  const brandTagline =
+    getSiteSetting(settings, "site.brand.tagline") ||
+    "Horseback experiences in Hurghada";
+  const addressFull =
+    getSiteSetting(settings, "site.contact.address.full") ||
+    "Hurghada, Red Sea, Egypt";
+  const mapsUrl = getHttpUrl(getSiteSetting(settings, "site.contact.mapsUrl"));
+  const primaryPhoneDisplay =
+    getSiteSetting(settings, "site.contact.phones.primaryDisplay") ||
+    getSiteSetting(settings, "site.contact.phones.primary");
+  const primaryPhoneHref = getTelHref(
+    getSiteSetting(settings, "site.contact.phones.primary"),
+  );
+  const primaryEmail = getSiteSetting(settings, "site.contact.emails.primary");
+  const primaryEmailHref = getMailtoHref(primaryEmail);
+  const socialLinks = getSiteSocialLinks(settings);
 
   return (
     <motion.footer
@@ -294,10 +327,10 @@ export function RihlaFooter() {
           transition={{ duration: shouldReduceMotion ? 0 : 0.45, delay: 0.08 }}
         >
           <div className="footer-brand">
-            <Link className="logo" href="/" aria-label="Soul Horses Hurghada home">
+            <Link className="logo" href="/" aria-label={`${brandName} home`}>
               <Image
                 src="/brand/soul-horses-mark.png"
-                alt="Soul Horses Hurghada"
+                alt={brandName}
                 width={72}
                 height={72}
                 className="h-16 w-16 shrink-0 object-contain"
@@ -311,6 +344,26 @@ export function RihlaFooter() {
               Your gateway to horseback adventures between Hurghada&apos;s Red
               Sea and the Egyptian desert.
             </p>
+            {socialLinks.length > 0 ? (
+              <div className="footer-socials" aria-label="Social media links">
+                {socialLinks.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.name}
+                      title={link.name}
+                      className="footer-social-link"
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
 
           <div>
@@ -319,6 +372,7 @@ export function RihlaFooter() {
             <Link href="/about">About us</Link>
             <Link href="/trips">Featured trips</Link>
             <Link href="/gallery">Gallery</Link>
+            <Link href="/blogs">Blogs</Link>
             <Link href="/faq">FAQs</Link>
           </div>
 
@@ -330,18 +384,31 @@ export function RihlaFooter() {
           </div>
 
           <div>
-            <h4>Destination</h4>
-            <p className="foot-location">
-              Hurghada, Red Sea
-              <br />
-              Egypt
-            </p>
+            <h4>Contact &amp; Location</h4>
+            {mapsUrl ? (
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="foot-location"
+              >
+                {addressFull}
+              </a>
+            ) : (
+              <p className="foot-location">{addressFull}</p>
+            )}
+            {primaryPhoneDisplay && primaryPhoneHref ? (
+              <a href={primaryPhoneHref}>{primaryPhoneDisplay}</a>
+            ) : null}
+            {primaryEmail && primaryEmailHref ? (
+              <a href={primaryEmailHref}>{primaryEmail}</a>
+            ) : null}
           </div>
         </motion.div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Soul Horses Hurghada.</span>
-          <span>Horseback experiences in Hurghada</span>
+          <span>© {new Date().getFullYear()} {brandName}.</span>
+          <span>{brandTagline}</span>
         </div>
       </div>
     </motion.footer>

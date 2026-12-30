@@ -43,8 +43,19 @@ export function ContactInfo() {
   const phoneHref = getTelHref(
     getSiteSetting(settings, "site.contact.phones.primary"),
   );
+  const secondaryPhoneDisplay =
+    getSiteSetting(settings, "site.contact.phones.secondaryDisplay") ||
+    getSiteSetting(settings, "site.contact.phones.secondary");
+  const secondaryPhoneHref = getTelHref(
+    getSiteSetting(settings, "site.contact.phones.secondary"),
+  );
   const email = getSiteSetting(settings, "site.contact.emails.primary");
   const emailHref = getMailtoHref(email);
+  const secondaryEmail = getSiteSetting(
+    settings,
+    "site.contact.emails.secondary",
+  );
+  const secondaryEmailHref = getMailtoHref(secondaryEmail);
   const address =
     getSiteSetting(settings, "site.contact.address.full") ||
     "Hurghada, Red Sea, Egypt";
@@ -72,6 +83,19 @@ export function ContactInfo() {
           },
         ]
       : []),
+    ...(secondaryPhoneDisplay &&
+    secondaryPhoneHref &&
+    secondaryPhoneHref !== phoneHref
+      ? [
+          {
+            id: "phone-secondary",
+            icon: Phone,
+            label: "Bookings Phone",
+            value: secondaryPhoneDisplay,
+            href: secondaryPhoneHref,
+          },
+        ]
+      : []),
     ...(email && emailHref
       ? [
           {
@@ -80,6 +104,17 @@ export function ContactInfo() {
             label: "Email",
             value: email,
             href: emailHref,
+          },
+        ]
+      : []),
+    ...(secondaryEmail && secondaryEmailHref && secondaryEmailHref !== emailHref
+      ? [
+          {
+            id: "email-secondary",
+            icon: Mail,
+            label: "Bookings Email",
+            value: secondaryEmail,
+            href: secondaryEmailHref,
           },
         ]
       : []),

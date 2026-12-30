@@ -8,6 +8,7 @@ import { routing } from "@/src/i18n/routing";
 import { LocalBusinessJsonLd } from "@/src/components/json-ld";
 import { SiteSettingsProvider } from "@/src/shared/components/site-settings-provider";
 import { loadPublicSiteSettings } from "@/src/shared/api/get-public-site-settings";
+import { getSiteSetting } from "@/src/shared/config/site-settings";
 import { DEFAULT_BRAND_NAME } from "@/src/shared/seo/metadata";
 
 export const dynamic = "force-dynamic";
@@ -17,15 +18,24 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
+  const settingsResult = await loadPublicSiteSettings();
+  const settings =
+    settingsResult.status === "available" ? settingsResult.settings : null;
+  const brandName =
+    getSiteSetting(settings, "site.brand.name") ?? DEFAULT_BRAND_NAME;
+  const tagline =
+    getSiteSetting(settings, "site.brand.tagline") ??
+    "Horseback Experiences in Hurghada";
+
   return {
     title: {
-      default: `${DEFAULT_BRAND_NAME} | Horseback Experiences in Hurghada`,
-      template: `%s | ${DEFAULT_BRAND_NAME}`,
+      default: `${brandName} | ${tagline}`,
+      template: `%s | ${brandName}`,
     },
-    authors: [{ name: DEFAULT_BRAND_NAME }],
-    creator: DEFAULT_BRAND_NAME,
-    publisher: DEFAULT_BRAND_NAME,
-    openGraph: { siteName: DEFAULT_BRAND_NAME },
+    authors: [{ name: brandName }],
+    creator: brandName,
+    publisher: brandName,
+    openGraph: { siteName: brandName },
   };
 }
 

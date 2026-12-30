@@ -43,14 +43,9 @@ async function fetchSettingsEndpoint(path: string) {
 }
 
 async function requestPublicSiteSettings() {
-  let { response, body } = await fetchSettingsEndpoint("/api/Settings/GetPublic");
-
-  // Fallback to GetAll when GetPublic is not yet deployed (404)
-  if (response.status === 404) {
-    ({ response, body } = await fetchSettingsEndpoint(
-      "/api/Settings/GetAll?PageNumber=1&PageSize=100",
-    ));
-  }
+  const { response, body } = await fetchSettingsEndpoint(
+    "/api/Settings/GetAll?PageNumber=1&PageSize=100",
+  );
 
   if (!response.ok) {
     throw new Error(

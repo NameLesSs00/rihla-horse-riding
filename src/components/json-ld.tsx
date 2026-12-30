@@ -30,7 +30,8 @@ export function LocalBusinessJsonLd({
 }: {
   settings: SiteSettings | null;
 }) {
-  const name = DEFAULT_BRAND_NAME;
+  const name =
+    getSiteSetting(settings, "site.brand.name") ?? DEFAULT_BRAND_NAME;
   const tagline = getSiteSetting(settings, "site.brand.tagline");
   const streetAddress = getSiteSetting(
     settings,
