@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 
 import { Link } from "@/src/i18n/navigation";
@@ -15,7 +15,44 @@ import { stripHtml } from "@/src/features/rihla/utils/homepage-utils";
 
 export function FeaturedTripsSection() {
   const [selectedTypeId, setSelectedTypeId] = useState<number | "all">("all");
+  const filterRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false });
   const { data: tripTypes = [] } = useTripTypesQuery();
+
+  function handleFilterPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch") return;
+    const el = filterRef.current;
+    if (!el) return;
+    dragState.current = {
+      active: true,
+      startX: event.clientX,
+      startScroll: el.scrollLeft,
+      moved: false,
+    };
+  }
+
+  function handleFilterPointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!dragState.current.active || event.pointerType === "touch") return;
+    const el = filterRef.current;
+    if (!el) return;
+    const delta = event.clientX - dragState.current.startX;
+    if (Math.abs(delta) > 4) {
+      dragState.current.moved = true;
+    }
+    el.scrollLeft = dragState.current.startScroll - delta;
+  }
+
+  function handleFilterPointerEnd() {
+    dragState.current.active = false;
+  }
+
+  function selectFilter(id: number | "all") {
+    if (dragState.current.moved) {
+      dragState.current.moved = false;
+      return;
+    }
+    setSelectedTypeId(id);
+  }
   const {
     data: backendTrips = [],
     isLoading: isTripsLoading,
@@ -49,15 +86,20 @@ export function FeaturedTripsSection() {
 
           <div className="featured-controls">
             <div
+              ref={filterRef}
               className="featured-filter"
               role="group"
               aria-label="Filter featured trips"
+              onPointerDown={handleFilterPointerDown}
+              onPointerMove={handleFilterPointerMove}
+              onPointerUp={handleFilterPointerEnd}
+              onPointerLeave={handleFilterPointerEnd}
             >
               <button
                 type="button"
                 className={selectedTypeId === "all" ? "active" : ""}
                 aria-pressed={selectedTypeId === "all"}
-                onClick={() => setSelectedTypeId("all")}
+                onClick={() => selectFilter("all")}
               >
                 All trips
               </button>
@@ -67,7 +109,7 @@ export function FeaturedTripsSection() {
                   className={selectedTypeId === tripType.id ? "active" : ""}
                   aria-pressed={selectedTypeId === tripType.id}
                   key={tripType.id}
-                  onClick={() => setSelectedTypeId(tripType.id)}
+                  onClick={() => selectFilter(tripType.id)}
                 >
                   {tripType.name}
                 </button>
