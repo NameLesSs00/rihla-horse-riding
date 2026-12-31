@@ -356,6 +356,7 @@ export function RihlaFooter() {
                       rel="noopener noreferrer"
                       aria-label={link.name}
                       title={link.name}
+                      data-social={link.name.toLowerCase()}
                       className="footer-social-link"
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />

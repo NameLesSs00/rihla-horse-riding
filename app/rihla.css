@@ -237,8 +237,14 @@ dialog{margin:auto;background:white;border:0;border-radius:21px;box-shadow:0 24p
 .mobile-drawer-head .logo img{width:48px;height:48px;object-fit:contain;flex:none}
 .footer-brand .logo img{width:64px;height:64px;object-fit:contain;flex:none}
 .footer-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.footer-content a.footer-social-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:0;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0d;color:#d8e1e8;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
-.footer-content a.footer-social-link:hover{background:var(--coral);border-color:var(--coral);color:#fff;transform:translateY(-2px)}
+.footer-content a.footer-social-link{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:0;border-radius:11px;border:1px solid #ffffff1a;background:#ffffff0d;color:#fff;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.footer-content a.footer-social-link:hover{transform:translateY(-2px) scale(1.06);filter:brightness(1.08);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.footer-content a.footer-social-link[data-social="facebook"]{background:#1877F2;border-color:#1877F2;color:#fff}
+.footer-content a.footer-social-link[data-social="instagram"]{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);border-color:transparent;color:#fff}
+.footer-content a.footer-social-link[data-social="tiktok"]{background:#010101;border-color:#ffffff33;color:#fff;box-shadow:inset 1.5px 1.5px 0 rgba(37,244,238,.55),inset -1.5px -1.5px 0 rgba(254,44,85,.55)}
+.footer-content a.footer-social-link[data-social="snapchat"]{background:#FFFC00;border-color:#FFFC00;color:#111111}
+.footer-content a.footer-social-link[data-social="tripadvisor"]{background:#34E0A1;border-color:#34E0A1;color:#002B11}
+.footer-content a.footer-social-link[data-social="whatsapp"]{background:#25D366;border-color:#25D366;color:#fff}
 @media(max-width:760px){.nav .logo img{width:44px;height:44px}}
 @media(max-width:380px){.nav .logo img{width:38px;height:38px}}
 @media(max-width:1023px){.rihla-site:has(.mobile-booking-bar) .floating-whatsapp{bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:45}}
