@@ -34,16 +34,19 @@ export function useTripTypeTranslationsQuery(id: number | null) {
       );
 
       return tripTypeLanguages.reduce(
-        (names, language, index) => ({
-          ...names,
-          [language]: responses[index].data.name,
+        (acc, language, index) => ({
+          name: {
+            ...acc.name,
+            [language]: responses[index].data.name ?? "",
+          },
+          description: {
+            ...acc.description,
+            [language]: responses[index].data.description ?? "",
+          },
         }),
         {
-          en: "",
-          fr: "",
-          ru: "",
-          pl: "",
-          ro: "",
+          name: { en: "", fr: "", ru: "", pl: "", ro: "" },
+          description: { en: "", fr: "", ru: "", pl: "", ro: "" },
         },
       );
     },

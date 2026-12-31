@@ -3,12 +3,15 @@
 import {
   ArrowDown,
   ArrowUp,
+  Film,
   ImagePlus,
   Images,
+  Link2,
   Loader2,
   Pencil,
   Plus,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { AppImage } from "@/src/shared/components/app-image";
@@ -20,22 +23,31 @@ import {
   type AdminContentLanguage,
 } from "@/src/features/admin/shared/languages";
 import { AdminDeletePopup } from "@/src/features/admin/shared/admin-delete-popup";
-import { getHeroImageUrl } from "@/src/features/admin/hero-images/api";
+import {
+  getHeroImageUrl,
+  getHeroVideoUrl,
+} from "@/src/features/admin/hero-images/api";
 import {
   useCreateHeroImageMutation,
   useDeleteHeroImageMutation,
+  useDeleteHeroVideoMutation,
   useHeroImageTranslationsQuery,
   useHeroImagesQuery,
   useReorderHeroImagesMutation,
+  useUpdateHeroDisplayModeMutation,
   useUpdateHeroImageMutation,
+  useUploadHeroVideoMutation,
 } from "@/src/features/admin/hero-images/hooks";
 import type {
   HeroImage,
   HeroImageFormValues,
   HeroImageTranslations,
+  HeroVideo,
 } from "@/src/features/admin/hero-images/types";
 
 const MAX_HERO_IMAGES = 3;
+const MAX_VIDEO_SIZE_BYTES = 100 * 1024 * 1024; // 100MB
+const ALLOWED_VIDEO_EXTENSIONS = [".mp4", ".webm", ".mov", ".m4v", ".ogg", ".ogv"];
 
 function getErrorText(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
@@ -52,11 +64,18 @@ export function AdminHeroImagesPage() {
   const heroImagesQuery = useHeroImagesQuery();
   const deleteMutation = useDeleteHeroImageMutation();
   const reorderMutation = useReorderHeroImagesMutation();
+  const displayModeMutation = useUpdateHeroDisplayModeMutation();
+  const uploadVideoMutation = useUploadHeroVideoMutation();
+  const deleteVideoMutation = useDeleteHeroVideoMutation();
   const [isAddingImage, setIsAddingImage] = useState(false);
   const [imageToEdit, setImageToEdit] = useState<HeroImage | null>(null);
   const [imageToDelete, setImageToDelete] = useState<HeroImage | null>(null);
+  const [isDeletingVideo, setIsDeletingVideo] = useState(false);
 
-  const images = [...(heroImagesQuery.data?.data ?? [])].sort(
+  const heroMedia = heroImagesQuery.data?.data;
+  const isDisplayImage = heroMedia?.isDisplayImage ?? true;
+  const heroVideo = heroMedia?.video ?? null;
+  const images = [...(heroMedia?.images ?? [])].sort(
     (first, second) =>
       first.displayOrder - second.displayOrder ||
       first.createdAt.localeCompare(second.createdAt),
@@ -104,11 +123,11 @@ export function AdminHeroImagesPage() {
             Media manager
           </p>
           <h1 className="mt-2 text-3xl font-bold text-[var(--color-deep-ocean)] sm:text-4xl">
-            Hero Images
+            Hero Media
           </h1>
           <p className="mt-3 max-w-[720px] text-base leading-[1.7] text-[var(--color-muted)]">
-            Manage the images, localized copy, and display order used for hero
-            content.
+            Manage the homepage hero images, hero video, and choose whether
+            visitors see the image slider or background video.
           </p>
         </div>
 
@@ -138,16 +157,93 @@ export function AdminHeroImagesPage() {
         </div>
       ) : null}
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid gap-4 sm:grid-cols-3">
+        <SummaryCard
+          label="Homepage display mode"
+          value={isDisplayImage ? "Hero Images" : "Hero Video"}
+        />
         <SummaryCard
           label="Total hero images"
           value={`${images.length} / ${MAX_HERO_IMAGES}`}
         />
         <SummaryCard
-          label="Active language"
-          value="English (EN)"
+          label="Hero video"
+          value={heroVideo ? "Uploaded" : "Not set"}
         />
       </section>
+
+      {!queryError && !heroImagesQuery.isLoading ? (
+        <section className="rounded-xl border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
+                Display setting
+              </p>
+              <h2 className="mt-1 text-lg font-bold text-[var(--color-deep-ocean)]">
+                Homepage Hero Mode
+              </h2>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">
+                Switch between showing your hero image slides or your background
+                hero video on the homepage.
+              </p>
+            </div>
+
+            <div className="inline-flex rounded-xl border border-[#dce1e4] bg-[#f4f7f9] p-1">
+              <button
+                className={`flex h-10 cursor-pointer items-center gap-2 rounded-lg px-4 text-sm font-bold transition ${
+                  isDisplayImage
+                    ? "bg-[var(--color-ocean)] text-white shadow-xs"
+                    : "text-[var(--color-deep-ocean)] hover:bg-white/70"
+                }`}
+                disabled={displayModeMutation.isPending || isDisplayImage}
+                onClick={() => displayModeMutation.mutate(true)}
+                type="button"
+              >
+                <Images size={16} />
+                <span>Hero Images</span>
+              </button>
+              <button
+                className={`flex h-10 cursor-pointer items-center gap-2 rounded-lg px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                  !isDisplayImage
+                    ? "bg-[var(--color-ocean)] text-white shadow-xs"
+                    : "text-[var(--color-deep-ocean)] hover:bg-white/70"
+                }`}
+                disabled={
+                  displayModeMutation.isPending || !isDisplayImage || !heroVideo
+                }
+                onClick={() => displayModeMutation.mutate(false)}
+                title={
+                  !heroVideo
+                    ? "Upload or link a hero video first"
+                    : "Display hero video on homepage"
+                }
+                type="button"
+              >
+                <Film size={16} />
+                <span>Hero Video</span>
+              </button>
+            </div>
+          </div>
+          {!heroVideo ? (
+            <p className="mt-3 text-xs font-medium text-[var(--color-muted)]">
+              Upload a video file or provide a video URL below to enable Hero
+              Video mode.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
+      {!queryError && !heroImagesQuery.isLoading ? (
+        <HeroVideoSection
+          isSaving={uploadVideoMutation.isPending}
+          onDeleteRequest={() => setIsDeletingVideo(true)}
+          onSave={(values, onDone) =>
+            uploadVideoMutation.mutate(values, { onSuccess: onDone })
+          }
+          saveError={getErrorText(uploadVideoMutation.error, "")}
+          video={heroVideo}
+        />
+      ) : null}
 
       {queryError ? (
         <div
@@ -233,7 +329,263 @@ export function AdminHeroImagesPage() {
           onConfirm={handleDeleteImage}
         />
       ) : null}
+
+      {isDeletingVideo ? (
+        <AdminDeletePopup
+          error={getErrorText(deleteVideoMutation.error, "")}
+          isPending={deleteVideoMutation.isPending}
+          message="Remove the current hero video? If Hero Video mode is active, the homepage will automatically fall back to your hero images."
+          onCancel={() => setIsDeletingVideo(false)}
+          onConfirm={() =>
+            deleteVideoMutation.mutate(undefined, {
+              onSuccess: () => setIsDeletingVideo(false),
+            })
+          }
+          title="Delete hero video"
+        />
+      ) : null}
     </div>
+  );
+}
+
+function HeroVideoSection({
+  isSaving,
+  onDeleteRequest,
+  onSave,
+  saveError,
+  video,
+}: {
+  isSaving: boolean;
+  onDeleteRequest: () => void;
+  onSave: (
+    values: { videoFile?: File | null; videoUrl?: string },
+    onDone: () => void,
+  ) => void;
+  saveError: string;
+  video: HeroVideo | null;
+}) {
+  const [sourceMode, setSourceMode] = useState<"file" | "url">("file");
+  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [validationError, setValidationError] = useState("");
+
+  const previewUrl = getHeroVideoUrl(video);
+
+  function handleFileChange(file: File | null) {
+    setValidationError("");
+    if (!file) {
+      setVideoFile(null);
+      return;
+    }
+
+    const lowerName = file.name.toLowerCase();
+    const hasAllowedExt = ALLOWED_VIDEO_EXTENSIONS.some((ext) =>
+      lowerName.endsWith(ext),
+    );
+    if (!hasAllowedExt) {
+      setVideoFile(null);
+      setValidationError(
+        `Unsupported video format. Allowed formats: ${ALLOWED_VIDEO_EXTENSIONS.join(", ")}.`,
+      );
+      return;
+    }
+
+    if (file.size > MAX_VIDEO_SIZE_BYTES) {
+      setVideoFile(null);
+      setValidationError(
+        `Video file is too large (${(file.size / (1024 * 1024)).toFixed(1)} MB). Maximum allowed size is 100 MB.`,
+      );
+      return;
+    }
+
+    setVideoFile(file);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setValidationError("");
+
+    if (sourceMode === "file") {
+      if (!videoFile) {
+        setValidationError("Please choose a video file to upload.");
+        return;
+      }
+      onSave({ videoFile }, () => {
+        setVideoFile(null);
+      });
+      return;
+    }
+
+    const trimmedUrl = videoUrl.trim();
+    if (!/^https?:\/\//i.test(trimmedUrl)) {
+      setValidationError("Please enter a valid http:// or https:// video URL.");
+      return;
+    }
+
+    onSave({ videoUrl: trimmedUrl }, () => {
+      setVideoUrl("");
+    });
+  }
+
+  return (
+    <section className="rounded-xl border border-black/5 bg-white p-5 shadow-[0_12px_30px_rgba(0,69,96,0.08)]">
+      <div className="flex flex-col gap-3 border-b border-black/5 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-ocean)]">
+            Hero video
+          </p>
+          <h2 className="mt-1 text-lg font-bold text-[var(--color-deep-ocean)]">
+            Background Video
+          </h2>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
+            Upload a looping MP4/WebM video (up to 100 MB) or provide an
+            external direct video URL.
+          </p>
+        </div>
+
+        {video ? (
+          <button
+            className="flex h-10 w-fit cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 text-sm font-bold text-red-600 transition hover:bg-red-100"
+            onClick={onDeleteRequest}
+            type="button"
+          >
+            <Trash2 size={16} />
+            <span>Delete video</span>
+          </button>
+        ) : null}
+      </div>
+
+      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="overflow-hidden rounded-xl border border-[#e3e6e8] bg-[#101c24]">
+          {previewUrl ? (
+            <video
+              className="aspect-video w-full object-cover"
+              controls
+              key={previewUrl}
+              muted
+              playsInline
+              preload="metadata"
+              src={previewUrl}
+            />
+          ) : (
+            <div className="grid aspect-video place-items-center p-6 text-center text-slate-300">
+              <div>
+                <Film className="mx-auto mb-2 text-[#6ec2df]" size={32} />
+                <p className="text-sm font-semibold text-white">
+                  No hero video uploaded yet
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Upload a video file or paste a direct video URL to preview it
+                  here.
+                </p>
+              </div>
+            </div>
+          )}
+          {video ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#182832] px-4 py-2.5 text-xs text-slate-300">
+              <span className="font-semibold text-white">
+                {video.isExternalUrl ? "External Video URL" : "Uploaded File"}
+              </span>
+              <span className="truncate max-w-[320px] text-slate-400">
+                {video.videoUrl}
+              </span>
+            </div>
+          ) : null}
+        </div>
+
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+          <div className="inline-flex w-fit rounded-lg border border-[#dce1e4] bg-[#f4f7f9] p-1">
+            <button
+              className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-bold transition ${
+                sourceMode === "file"
+                  ? "bg-white text-[var(--color-deep-ocean)] shadow-xs"
+                  : "text-[var(--color-muted)] hover:text-[var(--color-deep-ocean)]"
+              }`}
+              onClick={() => {
+                setSourceMode("file");
+                setValidationError("");
+              }}
+              type="button"
+            >
+              <Upload size={14} />
+              <span>Upload file</span>
+            </button>
+            <button
+              className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-bold transition ${
+                sourceMode === "url"
+                  ? "bg-white text-[var(--color-deep-ocean)] shadow-xs"
+                  : "text-[var(--color-muted)] hover:text-[var(--color-deep-ocean)]"
+              }`}
+              onClick={() => {
+                setSourceMode("url");
+                setValidationError("");
+              }}
+              type="button"
+            >
+              <Link2 size={14} />
+              <span>External URL</span>
+            </button>
+          </div>
+
+          {sourceMode === "file" ? (
+            <label className="block rounded-xl border border-dashed border-[#c7d6df] bg-[#fafbfc] p-4">
+              <span className="block text-sm font-semibold text-[var(--color-deep-ocean)]">
+                Choose video file
+              </span>
+              <span className="mt-1 block text-xs text-[var(--color-muted)]">
+                Allowed: {ALLOWED_VIDEO_EXTENSIONS.join(", ")} · Max 100 MB
+              </span>
+              <input
+                accept={ALLOWED_VIDEO_EXTENSIONS.join(",")}
+                className="mt-3 block w-full text-sm text-[var(--color-muted)] file:mr-4 file:rounded-full file:border-0 file:bg-[#eef8fc] file:px-4 file:py-2 file:text-xs file:font-bold file:text-[#3898b8] hover:file:bg-[#dceff8]"
+                onChange={(event) =>
+                  handleFileChange(event.target.files?.[0] ?? null)
+                }
+                type="file"
+              />
+              {videoFile ? (
+                <p className="mt-2 text-xs font-semibold text-[#247a9a]">
+                  Selected: {videoFile.name} (
+                  {(videoFile.size / (1024 * 1024)).toFixed(1)} MB)
+                </p>
+              ) : null}
+            </label>
+          ) : (
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+                Direct Video URL
+              </span>
+              <input
+                className="h-11 w-full rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+                onChange={(event) => setVideoUrl(event.target.value)}
+                placeholder="https://example.com/hero-video.mp4"
+                type="url"
+                value={videoUrl}
+              />
+            </label>
+          )}
+
+          {validationError || saveError ? (
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+              {validationError || saveError}
+            </p>
+          ) : null}
+
+          <button
+            className="flex h-11 w-fit cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--color-ocean)] px-5 text-sm font-bold text-white transition hover:bg-[var(--color-deep-ocean)] disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isSaving}
+            type="submit"
+          >
+            {isSaving ? (
+              <Loader2 className="animate-spin" size={17} />
+            ) : (
+              <Upload size={17} />
+            )}
+            <span>{video ? "Replace hero video" : "Upload hero video"}</span>
+          </button>
+        </form>
+      </div>
+    </section>
   );
 }
 

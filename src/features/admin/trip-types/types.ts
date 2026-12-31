@@ -10,6 +10,7 @@ export type TripTypeLanguage = AdminContentLanguage;
 export type TripType = {
   id: number;
   name: string;
+  description?: string | null;
   imageUrl?: string;
 };
 
@@ -24,6 +25,7 @@ export type TripTypeNames = {
 export type TripTypeFormValues = {
   id?: number;
   name: TripTypeNames | string;
+  description?: TripTypeNames | string;
   image: File | null;
 };
 

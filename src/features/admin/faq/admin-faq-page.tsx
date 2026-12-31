@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ArrowDown,
+  ArrowUp,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -20,6 +22,7 @@ import {
   useDeleteFaqQuestionMutation,
   useFaqQuestionTranslationsQuery,
   useFaqQuestionsQuery,
+  useReorderFaqQuestionMutation,
   useUpdateFaqQuestionMutation,
 } from "@/src/features/admin/faq/hooks";
 import type {
@@ -53,8 +56,16 @@ export function AdminFaqPage() {
     pageSize,
   });
   const deleteMutation = useDeleteFaqQuestionMutation();
+  const reorderMutation = useReorderFaqQuestionMutation();
 
-  const questions = faqQuery.data?.data ?? [];
+  const questions = useMemo(() => {
+    const raw = faqQuery.data?.data ?? [];
+    return [...raw].sort(
+      (a, b) =>
+        (a.displayOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.displayOrder ?? Number.MAX_SAFE_INTEGER) || a.id - b.id,
+    );
+  }, [faqQuery.data]);
   const hasNextPage = questions.length >= pageSize;
 
   const queryError = useMemo(
@@ -174,6 +185,7 @@ export function AdminFaqPage() {
             <table className="w-full min-w-[780px] border-collapse text-left">
               <thead className="bg-slate-50 border-b border-black/5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
                 <tr>
+                  <th className="px-4 py-3">Order</th>
                   <th className="px-4 py-3">Question</th>
                   <th className="px-4 py-3">Answer</th>
                   <th className="px-4 py-3">ID</th>
@@ -181,8 +193,52 @@ export function AdminFaqPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/5">
-                {questions.map((question) => (
+                {questions.map((question, index) => {
+                  const currentPos = question.displayOrder || index + 1;
+                  const canMoveUp = currentPos > 1 && !reorderMutation.isPending;
+                  const canMoveDown =
+                    (index < questions.length - 1 || hasNextPage) &&
+                    !reorderMutation.isPending;
+
+                  return (
                   <tr key={question.id}>
+                    <td className="px-4 py-4">
+                      <div className="flex items-center gap-1.5">
+                        <span className="inline-flex min-w-7 items-center justify-center rounded-md bg-[#eef8fc] px-2 py-1 text-xs font-extrabold text-[var(--color-ocean)]">
+                          #{currentPos}
+                        </span>
+                        <button
+                          aria-label={`Move FAQ ${question.id} up`}
+                          className="grid size-7 place-items-center rounded-md border border-black/10 text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-35"
+                          disabled={!canMoveUp}
+                          onClick={() =>
+                            reorderMutation.mutate({
+                              id: question.id,
+                              newPosition: Math.max(1, currentPos - 1),
+                            })
+                          }
+                          title="Move up"
+                          type="button"
+                        >
+                          <ArrowUp size={14} />
+                        </button>
+                        <button
+                          aria-label={`Move FAQ ${question.id} down`}
+                          className="grid size-7 place-items-center rounded-md border border-black/10 text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-35"
+                          disabled={!canMoveDown}
+                          onClick={() =>
+                            reorderMutation.mutate({
+                              id: question.id,
+                              newPosition: currentPos + 1,
+                            })
+                          }
+                          title="Move down"
+                          type="button"
+                        >
+                          <ArrowDown size={14} />
+                        </button>
+                      </div>
+                    </td>
                     <td className="max-w-[320px] px-4 py-4">
                       <p className="line-clamp-2 text-sm font-bold leading-[1.6] text-[var(--color-deep-ocean)]">
                         {question.text}
@@ -217,7 +273,8 @@ export function AdminFaqPage() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -345,6 +402,9 @@ function FaqFormFields({
     ru: "",
     pl: "",
   });
+  const [displayOrder, setDisplayOrder] = useState<string>(
+    question?.displayOrder ? String(question.displayOrder) : "",
+  );
   const [fieldError, setFieldError] = useState("");
 
   useEffect(() => {
@@ -378,6 +438,7 @@ function FaqFormFields({
       return;
     }
 
+    const parsedOrder = Number(displayOrder);
     const values: FaqFormValues = {
       id: question?.id,
       text: {
@@ -390,6 +451,9 @@ function FaqFormFields({
         fr: answers.fr.trim() || enAnswer,
         ru: answers.ru.trim() || enAnswer,
       },
+      ...(displayOrder.trim() && Number.isInteger(parsedOrder) && parsedOrder > 0
+        ? { displayOrder: parsedOrder }
+        : {}),
     };
 
     submitMutation.mutate(values, {
@@ -466,6 +530,21 @@ function FaqFormFields({
             </label>
           </div>
         ))}
+
+        <label className="block rounded-xl border border-[#dfe9e6] bg-[#fdfcf9] p-4">
+          <span className="mb-1.5 block text-xs font-semibold text-[var(--color-deep-ocean)]">
+            Display Order (optional, 1 = first)
+          </span>
+          <input
+            className="h-11 w-full max-w-[180px] rounded-lg border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+            min={1}
+            onChange={(event) => setDisplayOrder(event.target.value)}
+            placeholder="Auto"
+            step={1}
+            type="number"
+            value={displayOrder}
+          />
+        </label>
 
         {fieldError || submitError ? (
           <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

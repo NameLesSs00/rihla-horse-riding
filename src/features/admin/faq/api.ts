@@ -6,6 +6,7 @@ import type {
   FaqLanguage,
   FaqListParams,
   FaqQuestion,
+  FaqReorderPayload,
   FaqTranslations,
 } from "./types";
 
@@ -67,6 +68,9 @@ export async function createFaqQuestion(values: FaqFormValues) {
     body: JSON.stringify({
       text: mirrorTranslations(values.text),
       answer: mirrorTranslations(values.answer),
+      ...(typeof values.displayOrder === "number" && values.displayOrder > 0
+        ? { displayOrder: values.displayOrder }
+        : {}),
     }),
   });
 
@@ -87,12 +91,34 @@ export async function updateFaqQuestion(values: FaqFormValues) {
       id: values.id,
       text: mirrorTranslations(values.text),
       answer: mirrorTranslations(values.answer),
+      ...(typeof values.displayOrder === "number" && values.displayOrder > 0
+        ? { displayOrder: values.displayOrder }
+        : {}),
     }),
   });
 
   return parseApiResponse<ApiResponse<FaqQuestion>>(
     response,
     "Unable to update FAQ item.",
+  );
+}
+
+export async function reorderFaqQuestion(payload: FaqReorderPayload) {
+  const response = await adminFetch("/api/Questions/reorder", {
+    method: "PUT",
+    headers: {
+      ...getJsonHeaders(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      id: payload.id,
+      newPosition: payload.newPosition,
+    }),
+  });
+
+  return parseApiResponse<ApiResponse<string>>(
+    response,
+    "Unable to reorder FAQ item.",
   );
 }
 

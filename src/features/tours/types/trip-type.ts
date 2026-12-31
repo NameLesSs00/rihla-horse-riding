@@ -1,6 +1,7 @@
 export interface TripType {
   id: number;
   name: string;
+  description?: string | null;
   imageUrl?: string | null;
 }
 

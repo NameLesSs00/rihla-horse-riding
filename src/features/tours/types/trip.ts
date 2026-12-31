@@ -39,6 +39,7 @@ export interface Trip {
   childPrice: number;
   currencyName: string;
   isActive: boolean;
+  displayOrder?: number;
   subTripTypeId: number;
   subTripType: TripSubType | null;
   createdBy: string;

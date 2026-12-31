@@ -6,15 +6,19 @@ import { useAdminMutation } from "@/src/features/admin/use-admin-mutation";
 import {
   createHeroImage,
   deleteHeroImage,
+  deleteHeroVideo,
   getHeroImageTranslations,
   getHeroImages,
   reorderHeroImages,
+  updateHeroDisplayMode,
   updateHeroImage,
+  uploadHeroVideo,
 } from "./api";
 import type {
   CreateHeroImageValues,
   HeroImageOrder,
   UpdateHeroImageValues,
+  UploadHeroVideoValues,
 } from "./types";
 
 const heroImagesQueryKey = ["admin", "hero-images"] as const;
@@ -73,4 +77,34 @@ export function useReorderHeroImagesMutation() {
       errorMessage: "Unable to reorder hero images.",
     },
   );
+}
+
+export function useUpdateHeroDisplayModeMutation() {
+  return useAdminMutation(
+    (isDisplayImage: boolean) => updateHeroDisplayMode(isDisplayImage),
+    {
+      queryKey: heroImagesQueryKey,
+      successMessage: "Hero display mode updated.",
+      errorMessage: "Unable to update hero display mode.",
+    },
+  );
+}
+
+export function useUploadHeroVideoMutation() {
+  return useAdminMutation(
+    (values: UploadHeroVideoValues) => uploadHeroVideo(values),
+    {
+      queryKey: heroImagesQueryKey,
+      successMessage: "Hero video saved.",
+      errorMessage: "Unable to save hero video.",
+    },
+  );
+}
+
+export function useDeleteHeroVideoMutation() {
+  return useAdminMutation(() => deleteHeroVideo(), {
+    queryKey: heroImagesQueryKey,
+    successMessage: "Hero video deleted.",
+    errorMessage: "Unable to delete hero video.",
+  });
 }

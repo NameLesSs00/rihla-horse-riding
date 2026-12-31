@@ -11,6 +11,7 @@ export type FaqQuestion = {
   id: number;
   text: string;
   answer: string;
+  displayOrder: number;
 };
 
 export type FaqTranslations = {
@@ -25,6 +26,12 @@ export type FaqFormValues = {
   id?: number;
   text: FaqTranslations | string;
   answer: FaqTranslations | string;
+  displayOrder?: number;
+};
+
+export type FaqReorderPayload = {
+  id: number;
+  newPosition: number;
 };
 
 export type FaqListParams = {

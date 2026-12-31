@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { WebSiteJsonLd } from "@/src/components/json-ld";
 import { RihlaHomepage } from "@/src/features/rihla/components/rihla-homepage";
+import { getServerHeroMedia } from "@/src/features/rihla/api/get-server-hero-media";
 import { createPageMetadata } from "@/src/shared/seo/metadata";
 
 export async function generateMetadata({
@@ -37,11 +38,12 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const initialHeroMedia = await getServerHeroMedia(locale);
 
   return (
     <>
       <WebSiteJsonLd locale={locale} />
-      <RihlaHomepage />
+      <RihlaHomepage initialHeroMedia={initialHeroMedia} />
     </>
   );
 }

@@ -68,6 +68,7 @@ export type Trip = {
   childPrice: number;
   currencyName: string;
   isActive: boolean;
+  displayOrder: number;
   subTripTypeId: number;
   subTripType: TripSubType | null;
   createdBy: string;
@@ -97,7 +98,13 @@ export type TripFormValues = TripTranslations & {
   adultPrice: number;
   childPrice: number;
   subTripTypeId: number;
+  displayOrder?: number;
   tripTimes: TripTimeInput[];
+};
+
+export type TripReorderPayload = {
+  id: number;
+  newPosition: number;
 };
 
 export type TripListParams = {

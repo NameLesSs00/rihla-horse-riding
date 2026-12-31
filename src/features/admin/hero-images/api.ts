@@ -8,7 +8,10 @@ import type {
   HeroImage,
   HeroImageOrder,
   HeroImageTranslations,
+  HeroMediaData,
+  HeroVideo,
   UpdateHeroImageValues,
+  UploadHeroVideoValues,
 } from "./types";
 
 const HERO_IMAGE_PAGE_SIZE = 100;
@@ -64,49 +67,104 @@ export function getHeroImageUrl(imageUrl: string) {
   return getApiUrl(imageUrl);
 }
 
-async function getHeroImagePage(pageNumber: number, language: string) {
+export function getHeroVideoUrl(video: HeroVideo | null | undefined) {
+  if (!video?.videoUrl) {
+    return "";
+  }
+
+  if (video.isExternalUrl || /^https?:\/\//i.test(video.videoUrl)) {
+    return video.videoUrl;
+  }
+
+  return getApiUrl(video.videoUrl);
+}
+
+export async function getHeroImages(): Promise<ApiResponse<HeroMediaData>> {
   const searchParams = new URLSearchParams({
-    PageNumber: String(pageNumber),
+    PageNumber: "1",
     PageSize: String(HERO_IMAGE_PAGE_SIZE),
   });
   const response = await adminFetch(
     `/api/HeroImage/GetAll?${searchParams.toString()}`,
-    { headers: getJsonHeaders(language) },
+    { headers: getJsonHeaders("en") },
   );
 
-  return parseApiResponse<ApiResponse<HeroImage[]>>(
+  const parsed = await parseApiResponse<
+    ApiResponse<HeroMediaData | HeroImage[]>
+  >(response, "Unable to load hero media.");
+
+  if (Array.isArray(parsed.data)) {
+    return {
+      ...parsed,
+      data: {
+        isDisplayImage: true,
+        images: parsed.data,
+        video: null,
+      },
+    };
+  }
+
+  return {
+    ...parsed,
+    data: {
+      isDisplayImage: parsed.data?.isDisplayImage ?? true,
+      images: Array.isArray(parsed.data?.images) ? parsed.data.images : [],
+      video: parsed.data?.video ?? null,
+    },
+  };
+}
+
+export async function updateHeroDisplayMode(isDisplayImage: boolean) {
+  const response = await adminFetch("/api/HeroImage/Display", {
+    method: "PUT",
+    headers: {
+      ...getJsonHeaders("en"),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ isDisplayImage }),
+  });
+
+  return parseApiResponse<ApiResponse<HeroMediaData>>(
     response,
-    "Unable to load hero images.",
+    "Unable to update hero display mode.",
   );
 }
 
-export async function getHeroImages() {
-  const images: HeroImage[] = [];
-  const seenIds = new Set<string>();
+export async function uploadHeroVideo(values: UploadHeroVideoValues) {
+  const formData = new FormData();
 
-  for (let pageNumber = 1; pageNumber <= 100; pageNumber += 1) {
-    const response = await getHeroImagePage(pageNumber, "en");
-    const page = response.data;
-
-    if (!Array.isArray(page)) {
-      throw new Error("Hero image list response did not contain an image array.");
-    }
-
-    if (page.some((image) => seenIds.has(image.id))) {
-      throw new Error("Hero image pagination returned a duplicate page.");
-    }
-
-    page.forEach((image) => {
-      seenIds.add(image.id);
-      images.push(image);
-    });
-
-    if (page.length === 0) {
-      return { ...response, data: images };
-    }
+  if (values.videoFile) {
+    formData.append("VideoFile", values.videoFile);
   }
 
-  throw new Error("Unable to load all hero images: page limit exceeded.");
+  if (values.videoUrl?.trim()) {
+    formData.append("VideoUrl", values.videoUrl.trim());
+  }
+
+  const response = await adminFetch("/api/HeroImage/Video", {
+    method: "POST",
+    headers: {
+      Accept: "application/json, text/plain, */*",
+    },
+    body: formData,
+  });
+
+  return parseApiResponse<ApiResponse<HeroVideo>>(
+    response,
+    "Unable to save hero video.",
+  );
+}
+
+export async function deleteHeroVideo() {
+  const response = await adminFetch("/api/HeroImage/Video", {
+    method: "DELETE",
+    headers: getJsonHeaders("en"),
+  });
+
+  return parseApiResponse<ApiResponse<string>>(
+    response,
+    "Unable to delete hero video.",
+  );
 }
 
 export async function getHeroImageById(id: string, language: string) {

@@ -25,7 +25,7 @@ const getServerTrip = cache(async (id: number, locale: string): Promise<Trip | n
   try {
     const response = await fetch(getApiUrl(`/api/Trips/${id}`), {
       headers: getLanguageHeaders(locale),
-      next: { revalidate: 3600 },
+      cache: "no-store",
     });
 
     if (!response.ok) return null;

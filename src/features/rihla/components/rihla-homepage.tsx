@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 
+import type { HeroMediaData } from "@/src/features/admin/hero-images/types";
 import { useSiteSetting } from "@/src/shared/components/site-settings-provider";
 import { getWhatsAppUrl } from "@/src/shared/config/site-settings";
 import { HeroSection } from "@/src/features/rihla/components/sections/hero-section";
@@ -17,7 +18,11 @@ import { BlogsSection } from "@/src/features/rihla/components/sections/blogs-sec
 import { FaqSection } from "@/src/features/rihla/components/sections/faq-section";
 import { CtaSection } from "@/src/features/rihla/components/sections/cta-section";
 
-export function RihlaHomepage() {
+export function RihlaHomepage({
+  initialHeroMedia,
+}: {
+  initialHeroMedia?: HeroMediaData | null;
+}) {
   const [slideIndex, setSlideIndex] = useState(0);
 
   const whatsappNumber = useSiteSetting("site.contact.whatsappNumber");
@@ -34,6 +39,7 @@ export function RihlaHomepage() {
       <HeroSection
         slideIndex={slideIndex}
         onSelectSlide={handleSelectSlide}
+        initialHeroMedia={initialHeroMedia}
       />
 
       <BookingBar />

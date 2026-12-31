@@ -196,6 +196,11 @@ export function AdminTripTypesPage() {
                       <p className="text-base font-bold text-[var(--color-deep-ocean)]">
                         {tripType.name}
                       </p>
+                      {tripType.description ? (
+                        <p className="mt-1 line-clamp-2 max-w-[460px] text-xs leading-relaxed text-[var(--color-muted)]">
+                          {tripType.description}
+                        </p>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3.5 align-middle text-sm font-semibold text-[var(--foreground)]">
                       {tripType.id}
@@ -296,9 +301,12 @@ function TripTypeFormPanel({
   tripType?: TripType;
 }) {
   const initialName = mode === "edit" ? (tripType?.name ?? "") : "";
+  const initialDescription =
+    mode === "edit" ? (tripType?.description ?? "") : "";
 
   return (
     <TripTypeFormFields
+      initialDescription={initialDescription}
       initialName={initialName}
       key={`${mode}-${tripType?.id ?? "new"}`}
       mode={mode}
@@ -309,11 +317,13 @@ function TripTypeFormPanel({
 }
 
 function TripTypeFormFields({
+  initialDescription,
   initialName,
   mode,
   onClose,
   tripType,
 }: {
+  initialDescription: string;
   initialName: string;
   mode: "create" | "edit";
   onClose: () => void;
@@ -336,19 +346,36 @@ function TripTypeFormFields({
     ru: "",
     pl: "",
   });
+  const [descriptions, setDescriptions] = useState<{
+    en: string;
+    fr: string;
+    ru: string;
+    pl: string;
+  }>({
+    en: initialDescription,
+    fr: "",
+    ru: "",
+    pl: "",
+  });
   const [image, setImage] = useState<File | null>(null);
   const [fieldError, setFieldError] = useState("");
 
   useEffect(() => {
     if (translationsQuery.data) {
       setNames({
-        en: translationsQuery.data.en || initialName,
-        fr: translationsQuery.data.fr || "",
-        ru: translationsQuery.data.ru || "",
-        pl: translationsQuery.data.pl || "",
+        en: translationsQuery.data.name.en || initialName,
+        fr: translationsQuery.data.name.fr || "",
+        ru: translationsQuery.data.name.ru || "",
+        pl: translationsQuery.data.name.pl || "",
+      });
+      setDescriptions({
+        en: translationsQuery.data.description.en || initialDescription,
+        fr: translationsQuery.data.description.fr || "",
+        ru: translationsQuery.data.description.ru || "",
+        pl: translationsQuery.data.description.pl || "",
       });
     }
-  }, [translationsQuery.data, initialName]);
+  }, [translationsQuery.data, initialName, initialDescription]);
 
   const submitMutation = isEdit ? updateMutation : createMutation;
   const submitError = getErrorText(submitMutation.error, "");
@@ -363,12 +390,19 @@ function TripTypeFormFields({
       return;
     }
 
+    const enDesc = descriptions.en.trim();
+
     const values: TripTypeFormValues = {
       id: tripType?.id,
       name: {
         en,
         fr: names.fr.trim() || en,
         ru: names.ru.trim() || en,
+      },
+      description: {
+        en: enDesc,
+        fr: descriptions.fr.trim() || enDesc,
+        ru: descriptions.ru.trim() || enDesc,
       },
       image,
     };
@@ -423,6 +457,33 @@ function TripTypeFormFields({
                 placeholder={`e.g. Desert Safari (${lang.displayCode})`}
                 required={lang.value === "en"}
                 value={names[lang.value]}
+              />
+            </label>
+          ))}
+        </div>
+
+        <div className="space-y-3 rounded-xl border border-[#dfe9e6] bg-[#fdfcf9] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-bold text-[#123739]">
+              Description
+            </span>
+            <span className="text-[11px] font-medium text-[#607476]">
+              English (EN)
+            </span>
+          </div>
+
+          {adminLanguageOptions.map((lang) => (
+            <label key={lang.value} className="block">
+              <textarea
+                className="min-h-24 w-full resize-y rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm leading-[1.6] outline-none transition focus:border-[var(--color-ocean)] focus:ring-4 focus:ring-orange-500/15"
+                onChange={(event) =>
+                  setDescriptions((prev) => ({
+                    ...prev,
+                    [lang.value]: event.target.value,
+                  }))
+                }
+                placeholder="Short description shown on the homepage experience cards..."
+                value={descriptions[lang.value]}
               />
             </label>
           ))}

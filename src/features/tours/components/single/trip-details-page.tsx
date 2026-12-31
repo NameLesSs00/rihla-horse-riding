@@ -15,7 +15,7 @@ import { TripDescription } from "./trip-description";
 import { TripInclusions } from "./trip-inclusions";
 import { TripQuickInfo } from "./trip-quick-info";
 import { TripHighlights } from "./trip-highlights";
-import { TripBookingCard } from "./trip-booking-card";
+import { MobileTripBookingBar, TripBookingCard } from "./trip-booking-card";
 import { TripReviews } from "./trip-reviews";
 
 interface TripDetailsPageProps {
@@ -171,6 +171,9 @@ export function TripDetailsPage({ slug, initialTrip }: TripDetailsPageProps) {
           </aside>
         </div>
       </main>
+
+      {/* Instant Sticky Mobile Booking Bar (outside ScrollReveal so it shows immediately) */}
+      <MobileTripBookingBar trip={trip} />
     </div>
   );
 }

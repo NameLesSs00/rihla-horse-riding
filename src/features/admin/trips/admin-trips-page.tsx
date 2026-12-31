@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ArrowDown,
+  ArrowUp,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -42,6 +44,7 @@ import {
   useDeactivateTripMutation,
   useDeleteTripImageMutation,
   useReactivateTripMutation,
+  useReorderTripMutation,
   useSetPrimaryTripImageMutation,
   useTripQuery,
   useTripTranslationsQuery,
@@ -148,6 +151,7 @@ function getInitialValues({
     id: trip?.id,
     destinationId,
     subTripTypeId,
+    displayOrder: trip?.displayOrder,
     durationValue: trip?.durationValue ?? 1,
     durationType: getDurationTypeValue(trip?.durationTypeName),
     adultPrice: trip?.adultPrice ?? 0,
@@ -232,8 +236,25 @@ export function AdminTripsPage() {
   });
   const deactivateMutation = useDeactivateTripMutation();
   const reactivateMutation = useReactivateTripMutation();
+  const reorderMutation = useReorderTripMutation();
 
-  const trips = tripsQuery.data?.data ?? [];
+  const trips = useMemo(() => {
+    const raw = tripsQuery.data?.data ?? [];
+    return [...raw].sort(
+      (a, b) =>
+        (a.displayOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.displayOrder ?? Number.MAX_SAFE_INTEGER) || a.id - b.id,
+    );
+  }, [tripsQuery.data]);
+  const hasFiltersActive = Boolean(
+    searchItem ||
+      destinationId ||
+      typeId ||
+      subTripTypeId ||
+      destinationText.trim() ||
+      minPrice ||
+      maxPrice,
+  );
   const destinations = destinationsQuery.data?.data ?? [];
   const tripTypes = tripTypesQuery.data?.data ?? [];
   const subTripTypes = subTripTypesQuery.data?.data ?? [];
@@ -474,7 +495,8 @@ export function AdminTripsPage() {
 
         {!queryError && trips.length > 0 ? (
           <div>
-            <div className="hidden grid-cols-[minmax(220px,1.35fr)_minmax(120px,0.7fr)_minmax(100px,0.55fr)_minmax(140px,0.75fr)_minmax(125px,0.7fr)_minmax(100px,0.55fr)_88px] gap-3 bg-slate-50 border-b border-black/5 px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:grid">
+            <div className="hidden grid-cols-[110px_minmax(200px,1.25fr)_minmax(110px,0.65fr)_minmax(100px,0.55fr)_minmax(130px,0.7fr)_minmax(115px,0.65fr)_minmax(90px,0.5fr)_88px] gap-3 bg-slate-50 border-b border-black/5 px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] xl:grid">
+              <span>Order</span>
               <span>Trip</span>
               <span>Destination</span>
               <span>Type</span>
@@ -484,14 +506,41 @@ export function AdminTripsPage() {
               <span className="text-right">Actions</span>
             </div>
             <div className="divide-y divide-black/5">
-              {trips.map((trip) => (
-                <TripListRow
-                  key={trip.id}
-                  onEdit={() => setEditingTripId(trip.id)}
-                  onToggle={() => setTripToToggle(trip)}
-                  trip={trip}
-                />
-              ))}
+              {trips.map((trip, index) => {
+                const currentPos = trip.displayOrder || index + 1;
+                const canMoveUp =
+                  !hasFiltersActive &&
+                  currentPos > 1 &&
+                  !reorderMutation.isPending;
+                const canMoveDown =
+                  !hasFiltersActive &&
+                  (index < trips.length - 1 || hasNextPage) &&
+                  !reorderMutation.isPending;
+
+                return (
+                  <TripListRow
+                    canMoveDown={canMoveDown}
+                    canMoveUp={canMoveUp}
+                    displayPos={currentPos}
+                    key={trip.id}
+                    onEdit={() => setEditingTripId(trip.id)}
+                    onMoveDown={() =>
+                      reorderMutation.mutate({
+                        id: trip.id,
+                        newPosition: currentPos + 1,
+                      })
+                    }
+                    onMoveUp={() =>
+                      reorderMutation.mutate({
+                        id: trip.id,
+                        newPosition: Math.max(1, currentPos - 1),
+                      })
+                    }
+                    onToggle={() => setTripToToggle(trip)}
+                    trip={trip}
+                  />
+                );
+              })}
             </div>
           </div>
         ) : null}
@@ -589,16 +638,52 @@ function TripThumb({ trip }: { trip: Trip }) {
 }
 
 function TripListRow({
+  canMoveDown,
+  canMoveUp,
+  displayPos,
   onEdit,
+  onMoveDown,
+  onMoveUp,
   onToggle,
   trip,
 }: {
+  canMoveDown: boolean;
+  canMoveUp: boolean;
+  displayPos: number;
   onEdit: () => void;
+  onMoveDown: () => void;
+  onMoveUp: () => void;
   onToggle: () => void;
   trip: Trip;
 }) {
   return (
-    <div className="grid gap-4 px-4 py-4 xl:grid-cols-[minmax(220px,1.35fr)_minmax(120px,0.7fr)_minmax(100px,0.55fr)_minmax(140px,0.75fr)_minmax(125px,0.7fr)_minmax(100px,0.55fr)_88px] xl:items-center">
+    <div className="grid gap-4 px-4 py-4 xl:grid-cols-[110px_minmax(200px,1.25fr)_minmax(110px,0.65fr)_minmax(100px,0.55fr)_minmax(130px,0.7fr)_minmax(115px,0.65fr)_minmax(90px,0.5fr)_88px] xl:items-center">
+      <div className="flex items-center gap-1.5">
+        <span className="inline-flex min-w-7 items-center justify-center rounded-md bg-[#eef8fc] px-2 py-1 text-xs font-extrabold text-[var(--color-ocean)]">
+          #{displayPos}
+        </span>
+        <button
+          aria-label={`Move ${trip.name} up`}
+          className="grid size-7 place-items-center rounded-md border border-black/10 text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-35"
+          disabled={!canMoveUp}
+          onClick={onMoveUp}
+          title="Move up"
+          type="button"
+        >
+          <ArrowUp size={14} />
+        </button>
+        <button
+          aria-label={`Move ${trip.name} down`}
+          className="grid size-7 place-items-center rounded-md border border-black/10 text-[var(--color-deep-ocean)] transition hover:border-[var(--color-ocean)] hover:text-[var(--color-ocean)] disabled:cursor-not-allowed disabled:opacity-35"
+          disabled={!canMoveDown}
+          onClick={onMoveDown}
+          title="Move down"
+          type="button"
+        >
+          <ArrowDown size={14} />
+        </button>
+      </div>
+
       <div className="flex min-w-0 items-center gap-3">
         <TripThumb trip={trip} />
         <div className="min-w-0">
@@ -1481,6 +1566,27 @@ function BasicsStep({
               );
             })}
           </select>
+        </label>
+
+        <label className="block sm:col-span-2">
+          <span className="mb-1.5 block text-sm font-semibold text-[var(--color-deep-ocean)]">
+            Display Order <span className="text-xs font-normal text-[var(--color-muted)]">(optional, 1 = first)</span>
+          </span>
+          <input
+            className="h-11 w-full max-w-[180px] rounded-xl border border-[#dce1e4] bg-white px-3.5 text-sm font-semibold text-[var(--color-deep-ocean)] outline-none transition focus:border-[#3898b8] focus:ring-4 focus:ring-[#3898b8]/12"
+            min="1"
+            onChange={(event) => {
+              const raw = event.target.value;
+              onUpdate(
+                "displayOrder",
+                raw === "" ? undefined : Math.max(1, Number(raw)),
+              );
+            }}
+            placeholder="Auto"
+            step="1"
+            type="number"
+            value={values.displayOrder ?? ""}
+          />
         </label>
       </div>
     </div>

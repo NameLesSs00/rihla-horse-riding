@@ -8,9 +8,10 @@ import {
   deleteFaqQuestion,
   getFaqQuestionById,
   getFaqQuestions,
+  reorderFaqQuestion,
   updateFaqQuestion,
 } from "./api";
-import type { FaqFormValues, FaqListParams } from "./types";
+import type { FaqFormValues, FaqListParams, FaqReorderPayload } from "./types";
 import { faqLanguages } from "./types";
 
 const faqQueryKey = ["admin", "faq"] as const;
@@ -81,6 +82,17 @@ export function useUpdateFaqQuestionMutation() {
       queryKey: faqQueryKey,
       successMessage: "FAQ question updated.",
       errorMessage: "Unable to update FAQ question.",
+    },
+  );
+}
+
+export function useReorderFaqQuestionMutation() {
+  return useAdminMutation(
+    (payload: FaqReorderPayload) => reorderFaqQuestion(payload),
+    {
+      queryKey: faqQueryKey,
+      successMessage: "FAQ order updated.",
+      errorMessage: "Unable to reorder FAQ question.",
     },
   );
 }

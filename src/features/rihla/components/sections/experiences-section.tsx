@@ -76,16 +76,18 @@ export function ExperiencesSection() {
           <div>
             <div className="label">Find your experience</div>
             <h2>
-              Two adventures, <span>one amazing journey.</span>
+              Choose your adventure, <span>ride your way.</span>
             </h2>
           </div>
           <p>
-            Whether you dream of riding through turquoise water or exploring
-            wide-open desert landscapes, there&apos;s a ride for you.
+            Explore our curated horseback experiences across the turquoise Red
+            Sea shoreline, golden desert trails, and beyond.
           </p>
         </div>
 
-        <div className="cards">
+        <div
+          className={`cards ${tripTypes.length === 2 ? "cards--compact-pair" : ""}`}
+        >
           {isLoading ? (
             <p className="demo-note">Loading experiences...</p>
           ) : error ? (
@@ -109,6 +111,8 @@ export function ExperiencesSection() {
               const meta = getTripTypePresentation(tripType);
               const imageSrc =
                 getImageUrl(tripType.imageUrl) || meta.fallbackImage;
+              const description =
+                tripType.description?.trim() || meta.description;
 
               return (
                 <article
@@ -133,18 +137,18 @@ export function ExperiencesSection() {
                   <div className="ride-card-content">
                     <div className="label">{meta.eyebrow}</div>
                     <h3>{meta.headline}</h3>
-                    <p>{meta.description}</p>
+                    <p>{description}</p>
                     <div className="ride-meta">
                       {meta.tags.map((tag) => (
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
                     <div className="ride-bottom">
-                      <span className="text-[13px] font-medium text-[#66737c]">
+                      <span className="text-[12px] font-medium text-[#66737c]">
                         Browse available rides
                       </span>
                       <span className="button relative z-20 pointer-events-none">
-                        Explore trips →
+                        Explore →
                       </span>
                     </div>
                   </div>

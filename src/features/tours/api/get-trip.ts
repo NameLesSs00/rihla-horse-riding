@@ -34,7 +34,8 @@ export function useTripQuery(id: number, initialData?: Trip) {
     queryKey: ["trip", locale, id],
     queryFn: () => fetchTripById(id, locale),
     initialData,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 30, // 30 seconds
+    refetchOnMount: true,
     enabled: !!id,
   });
 }

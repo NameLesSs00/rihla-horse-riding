@@ -18,9 +18,14 @@ export function TripQuickInfo({ trip }: TripQuickInfoProps) {
   const destinationName = trip.destinationInfo?.name || t("defaultDestination");
 
   const categoryLabel =
-    trip.subTripType?.name ||
-    trip.subTripType?.tripTypeName ||
-    t("defaultTourType");
+    trip.subTripType?.tripTypeName &&
+    trip.subTripType?.name &&
+    trip.subTripType.tripTypeName.toLowerCase() !==
+      trip.subTripType.name.toLowerCase()
+      ? `${trip.subTripType.tripTypeName} · ${trip.subTripType.name}`
+      : trip.subTripType?.name ||
+        trip.subTripType?.tripTypeName ||
+        t("defaultTourType");
 
   const timeSlotsLabel =
     trip.tripTimes && trip.tripTimes.length > 0

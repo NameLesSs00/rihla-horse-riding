@@ -81,6 +81,9 @@ function buildTripPayload(values: TripFormValues) {
     adultPrice: startingPrice,
     childPrice: startingPrice,
     subTripTypeId: values.subTripTypeId,
+    ...(typeof values.displayOrder === "number" && values.displayOrder > 0
+      ? { displayOrder: values.displayOrder }
+      : {}),
     highlights: cleanLocalizedList(values.highlights),
     includes: cleanLocalizedList(values.includes),
     excludes: cleanLocalizedList(values.excludes),
@@ -119,6 +122,28 @@ export function getTripImageUrl(imageUrl: string) {
   }
 
   return getApiUrl(imageUrl);
+}
+
+export async function reorderTrip(payload: {
+  id: number;
+  newPosition: number;
+}) {
+  const response = await adminFetch("/api/Trips/reorder", {
+    method: "PUT",
+    headers: {
+      ...getJsonHeaders(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      id: payload.id,
+      newPosition: payload.newPosition,
+    }),
+  });
+
+  return parseApiResponse<ApiResponse<string>>(
+    response,
+    "Unable to reorder trip.",
+  );
 }
 
 export async function getTrips(params: TripListParams) {

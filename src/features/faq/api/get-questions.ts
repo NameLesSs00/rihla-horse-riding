@@ -8,6 +8,7 @@ export interface Question {
   id: number;
   text: string;
   answer: string;
+  displayOrder?: number;
 }
 
 interface QuestionsResponse {
@@ -44,7 +45,11 @@ async function fetchQuestions({
   const json: QuestionsResponse = await response.json();
   if (!json.success) throw new Error(json.message || "Failed to load questions");
 
-  return json.data;
+  return [...json.data].sort(
+    (a, b) =>
+      (a.displayOrder ?? Number.MAX_SAFE_INTEGER) -
+        (b.displayOrder ?? Number.MAX_SAFE_INTEGER) || a.id - b.id,
+  );
 }
 
 export function useQuestionsQuery(options: UseQuestionsQueryOptions = {}) {

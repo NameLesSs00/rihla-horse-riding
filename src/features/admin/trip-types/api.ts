@@ -44,21 +44,30 @@ export async function getTripTypeById(
   );
 }
 
+function appendLocalizedField(
+  formData: FormData,
+  prefix: "Name" | "Description",
+  value: TripTypeFormValues["name"] | TripTypeFormValues["description"],
+) {
+  const localized =
+    typeof value === "string"
+      ? { en: value, fr: value, ru: value, pl: value }
+      : (value ?? { en: "", fr: "", ru: "", pl: "" });
+  const en = (localized.en || "").trim();
+  const fr = (localized.fr || en).trim();
+  const ru = (localized.ru || en).trim();
+  const pl = (localized.pl || en).trim();
+  formData.append(`${prefix}.En`, en);
+  formData.append(`${prefix}.Fr`, fr);
+  formData.append(`${prefix}.Ru`, ru);
+  formData.append(`${prefix}.Pl`, pl);
+  formData.append(`${prefix}.Ro`, en);
+}
+
 export async function createTripType(values: TripTypeFormValues) {
   const formData = new FormData();
-  const names =
-    typeof values.name === "string"
-      ? { en: values.name, fr: values.name, ru: values.name, pl: values.name }
-      : values.name;
-  const englishName = (names.en || "").trim();
-  const frenchName = (names.fr || englishName).trim();
-  const germanName = (names.ru || englishName).trim();
-  const polishName = (names.pl || englishName).trim();
-  formData.append("Name.En", englishName);
-  formData.append("Name.Fr", frenchName);
-  formData.append("Name.Ru", germanName);
-  formData.append("Name.Pl", polishName);
-  formData.append("Name.Ro", englishName);
+  appendLocalizedField(formData, "Name", values.name);
+  appendLocalizedField(formData, "Description", values.description);
   if (values.image) {
     formData.append("Image", values.image);
   }
@@ -78,19 +87,8 @@ export async function createTripType(values: TripTypeFormValues) {
 export async function updateTripType(values: TripTypeFormValues) {
   const formData = new FormData();
   if (values.id) formData.append("Id", String(values.id));
-  const names =
-    typeof values.name === "string"
-      ? { en: values.name, fr: values.name, ru: values.name, pl: values.name }
-      : values.name;
-  const englishName = (names.en || "").trim();
-  const frenchName = (names.fr || englishName).trim();
-  const germanName = (names.ru || englishName).trim();
-  const polishName = (names.pl || englishName).trim();
-  formData.append("Name.En", englishName);
-  formData.append("Name.Fr", frenchName);
-  formData.append("Name.Ru", germanName);
-  formData.append("Name.Pl", polishName);
-  formData.append("Name.Ro", englishName);
+  appendLocalizedField(formData, "Name", values.name);
+  appendLocalizedField(formData, "Description", values.description);
   if (values.image) {
     formData.append("Image", values.image);
   }

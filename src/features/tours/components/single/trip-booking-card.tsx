@@ -31,16 +31,19 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
   const whatsappNumber =
     getSiteSetting(settings, "site.contact.whatsappNumber") || "201000000000";
 
-  const whatsappMessage = t("whatsappMessage", {
-    brand: brandName ?? "Soul Horses Hurghada",
-    trip: trip.name,
-  });
-  const whatsappHref =
-    getWhatsAppUrl(whatsappNumber, whatsappMessage) ||
-    `https://wa.me/201000000000?text=${encodeURIComponent(whatsappMessage)}`;
   const startingPrice = getTripStartingPrice(trip);
   const hasTimeSlots = trip.tripTimes && trip.tripTimes.length > 0;
   const canBookOnline = hasTimeSlots && startingPrice > 0;
+
+  const whatsappMessage = canBookOnline
+    ? t("whatsappMessage", {
+        brand: brandName ?? "Soul Horses Hurghada",
+        trip: trip.name,
+      })
+    : `Hello ${brandName ?? "Soul Horses Hurghada"}! I'd like to ask about available times and the price per person for "${trip.name}".`;
+  const whatsappHref =
+    getWhatsAppUrl(whatsappNumber, whatsappMessage) ||
+    `https://wa.me/201000000000?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <>
@@ -112,8 +115,8 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
             </div>
           ) : (
             <div className="rounded-xl border border-[#eceff1] bg-[#fafbfc] px-3.5 py-3 text-xs text-[#68737b]">
-              Flexible departure times — contact us on WhatsApp to arrange your
-              preferred ride time.
+              No fixed time slots listed yet — inquire on WhatsApp for available
+              times and price per person.
             </div>
           )}
         </div>
@@ -167,25 +170,59 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
         </div>
       </div>
 
-      {/* Sticky Mobile Bottom Booking Bar */}
+      <AvailabilityModal
+        trip={trip}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
+    </>
+  );
+}
+
+export function MobileTripBookingBar({ trip }: TripBookingCardProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const t = useTranslations("TripsPage.single.bookingCard");
+  const settings = useSiteSettings();
+  const brandName = getSiteSetting(settings, "site.brand.name");
+  const whatsappNumber =
+    getSiteSetting(settings, "site.contact.whatsappNumber") || "201000000000";
+
+  const startingPrice = getTripStartingPrice(trip);
+  const hasTimeSlots = Boolean(trip.tripTimes && trip.tripTimes.length > 0);
+  const canBookOnline = hasTimeSlots && startingPrice > 0;
+
+  const whatsappMessage = canBookOnline
+    ? t("whatsappMessage", {
+        brand: brandName ?? "Soul Horses Hurghada",
+        trip: trip.name,
+      })
+    : `Hello ${brandName ?? "Soul Horses Hurghada"}! I'd like to ask about available times and the price per person for "${trip.name}".`;
+  const whatsappHref =
+    getWhatsAppUrl(whatsappNumber, whatsappMessage) ||
+    `https://wa.me/201000000000?text=${encodeURIComponent(whatsappMessage)}`;
+
+  return (
+    <>
       <div className="mobile-booking-bar fixed inset-x-0 bottom-0 z-40 border-t border-[#e3e6e8] bg-white/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] shadow-[0_-8px_28px_rgba(38,50,59,0.09)] backdrop-blur-md lg:hidden">
-        <div className="mx-auto flex max-w-[640px] items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-[640px] items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#68737b]">
-              {t("startingFrom")}
+              {canBookOnline ? t("startingFrom") : "Time & Price"}
             </span>
-            <div className="flex items-baseline gap-1">
-              <span className="font-heading truncate text-xl font-extrabold leading-tight text-[#27323b]">
-                {startingPrice <= 0
-                  ? "Contact us for price"
-                  : formatPrice(startingPrice, trip.currencyName)}
-              </span>
-              {startingPrice > 0 ? (
+            {canBookOnline ? (
+              <div className="flex items-baseline gap-1">
+                <span className="font-heading truncate text-xl font-extrabold leading-tight text-[#27323b]">
+                  {formatPrice(startingPrice, trip.currencyName)}
+                </span>
                 <span className="shrink-0 text-xs font-medium text-[#68737b]">
                   per rider
                 </span>
-              ) : null}
-            </div>
+              </div>
+            ) : (
+              <span className="font-heading truncate text-sm font-extrabold leading-tight text-[#27323b]">
+                Query on WhatsApp
+              </span>
+            )}
           </div>
 
           {canBookOnline ? (
@@ -204,20 +241,22 @@ export function TripBookingCard({ trip }: TripBookingCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "#ffffff" }}
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#25d366] px-6 text-sm font-bold text-white shadow-[0_6px_18px_rgba(37,211,102,0.28)] transition-all hover:bg-[#1ebe5d]"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(37,211,102,0.28)] transition-all hover:bg-[#1ebe5d]"
             >
               <WhatsAppIcon className="size-4 text-white" />
-              <span>WhatsApp</span>
+              <span>Ask on WhatsApp</span>
             </a>
           )}
         </div>
       </div>
 
-      <AvailabilityModal
-        trip={trip}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {canBookOnline ? (
+        <AvailabilityModal
+          trip={trip}
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
+      ) : null}
     </>
   );
 }

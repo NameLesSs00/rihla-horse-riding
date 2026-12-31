@@ -9,6 +9,24 @@ export type HeroImage = {
   createdAt: string;
 };
 
+export type HeroVideo = {
+  id: number;
+  videoUrl: string;
+  isExternalUrl: boolean;
+  createdAt: string;
+};
+
+export type HeroMediaData = {
+  isDisplayImage: boolean;
+  images: HeroImage[];
+  video: HeroVideo | null;
+};
+
+export type UploadHeroVideoValues = {
+  videoFile?: File | null;
+  videoUrl?: string;
+};
+
 export type LocalizedHeroText = Record<AdminContentLanguage, string>;
 
 export type HeroImageTranslations = {

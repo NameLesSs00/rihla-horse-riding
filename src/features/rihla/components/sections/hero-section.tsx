@@ -2,10 +2,14 @@
 
 import { useEffect, useMemo } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { Link } from "@/src/i18n/navigation";
-import { usePublicHeroImagesQuery } from "@/src/features/rihla/api/get-hero-images";
+import type { HeroMediaData } from "@/src/features/admin/hero-images/types";
+import {
+  resolvePublicHeroVideoUrl,
+  usePublicHeroMediaQuery,
+} from "@/src/features/rihla/api/get-hero-images";
 import { heroSlides as fallbackSlides } from "@/src/features/rihla/data/homepage-data";
 import { getImageUrl } from "@/src/shared/config/api";
 import { MOTION_DURATION, MOTION_EASE } from "@/src/shared/motion/motion-config";
@@ -15,6 +19,7 @@ const AUTO_SWITCH_MS = 6000;
 interface HeroSectionProps {
   slideIndex: number;
   onSelectSlide: (index: number) => void;
+  initialHeroMedia?: HeroMediaData | null;
 }
 
 interface NormalizedHeroSlide {
@@ -48,8 +53,19 @@ function splitHeadline(text: string): { prefix: string; accent: string } {
 export function HeroSection({
   slideIndex,
   onSelectSlide,
+  initialHeroMedia,
 }: HeroSectionProps) {
-  const { data: backendImages = [] } = usePublicHeroImagesQuery();
+  const shouldReduceMotion = useReducedMotion();
+  const { data: heroMedia, isLoading } = usePublicHeroMediaQuery(initialHeroMedia);
+  const backendImages = useMemo(
+    () => heroMedia?.images ?? [],
+    [heroMedia?.images],
+  );
+  const videoSrc = resolvePublicHeroVideoUrl(heroMedia?.video);
+  const showHeroVideo = Boolean(
+    heroMedia && !heroMedia.isDisplayImage && videoSrc,
+  );
+  const showFallbackBackground = !isLoading && !heroMedia?.images?.length && !showHeroVideo;
 
   const slides: NormalizedHeroSlide[] = useMemo(
     () =>
@@ -87,11 +103,9 @@ export function HeroSection({
   const safeIndex = slideIndex >= slides.length ? 0 : slideIndex;
   const slide = slides[safeIndex];
 
-  // Auto-advance only when there are multiple slides.
-  // Because `safeIndex` is in the dependency array, any manual slide selection
-  // clears the previous timeout and starts a fresh full interval.
+  // Auto-advance only when displaying multiple image slides (paused in video mode).
   useEffect(() => {
-    if (slides.length <= 1) {
+    if (showHeroVideo || slides.length <= 1) {
       return;
     }
 
@@ -101,23 +115,41 @@ export function HeroSection({
     }, AUTO_SWITCH_MS);
 
     return () => window.clearTimeout(timer);
-  }, [safeIndex, slides, onSelectSlide]);
+  }, [showHeroVideo, safeIndex, slides, onSelectSlide]);
 
   return (
     <section className="hero" aria-label="Featured horseback experiences">
-      <AnimatePresence mode="sync" initial={false}>
-        <motion.div
-          key={slide.id}
-          className="hero-bg"
-          style={{
-            backgroundImage: `url('${slide.imageUrl}')`,
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: MOTION_DURATION.hero, ease: MOTION_EASE }}
-        />
-      </AnimatePresence>
+      {showHeroVideo ? (
+        <div className="hero-bg">
+          <video
+            className="hero-video"
+            src={videoSrc}
+            poster={backendImages[0]?.imageUrl ? getImageUrl(backendImages[0].imageUrl) : undefined}
+            autoPlay={!shouldReduceMotion}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        </div>
+      ) : backendImages.length > 0 || showFallbackBackground ? (
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            key={slide.id}
+            className="hero-bg"
+            style={{
+              backgroundImage: `url('${slide.imageUrl}')`,
+            }}
+            initial={false}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: MOTION_DURATION.hero, ease: MOTION_EASE }}
+          />
+        </AnimatePresence>
+      ) : (
+        <div className="hero-bg" aria-hidden="true" />
+      )}
 
       <div className="hero-content wrap">
         <div className="hero-text">
@@ -143,7 +175,7 @@ export function HeroSection({
         </div>
       </div>
 
-      {slides.length > 1 ? (
+      {!showHeroVideo && slides.length > 1 ? (
         <div className="hero-switcher" aria-label="Choose featured experience">
           {slides.map((item, index) => (
             <button

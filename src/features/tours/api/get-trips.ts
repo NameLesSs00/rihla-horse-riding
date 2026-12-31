@@ -60,8 +60,14 @@ export async function fetchTrips({
     throw new Error(json.message || "Failed to load trips");
   }
 
-  // Prepend base URL to all image URLs and fill in destination name fallback if backend returns null
-  return json.data.map(normalizeTrip);
+  // Prepend base URL to all image URLs, fill in destination name fallback, and respect backend displayOrder
+  return json.data
+    .map(normalizeTrip)
+    .sort(
+      (a, b) =>
+        (a.displayOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.displayOrder ?? Number.MAX_SAFE_INTEGER) || a.id - b.id,
+    );
 }
 
 export function useTripsInfiniteQuery(options: UseTripsQueryOptions = {}) {

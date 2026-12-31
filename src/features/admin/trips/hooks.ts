@@ -13,11 +13,17 @@ import {
   getTripsByType,
   getTripTranslations,
   reactivateTrip,
+  reorderTrip,
   setPrimaryTripImage,
   updateTrip,
   uploadTripImages,
 } from "./api";
-import type { TripFormValues, TripLanguage, TripListParams } from "./types";
+import type {
+  TripFormValues,
+  TripLanguage,
+  TripListParams,
+  TripReorderPayload,
+} from "./types";
 
 const tripsQueryKey = ["admin", "trips"] as const;
 
@@ -94,6 +100,17 @@ export function useUpdateTripMutation() {
       queryKey: tripsQueryKey,
       successMessage: "Trip updated.",
       errorMessage: "Unable to update trip.",
+    },
+  );
+}
+
+export function useReorderTripMutation() {
+  return useAdminMutation(
+    (payload: TripReorderPayload) => reorderTrip(payload),
+    {
+      queryKey: tripsQueryKey,
+      successMessage: "Trip order updated.",
+      errorMessage: "Unable to reorder trip.",
     },
   );
 }
