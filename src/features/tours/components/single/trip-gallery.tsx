@@ -49,14 +49,14 @@ export function TripGallery({ images }: TripGalleryProps) {
       <>
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] shadow-sm sm:h-[450px] lg:h-[520px]"
+          className="group relative mb-8 h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] bg-[#f4f7f9] shadow-sm sm:h-[450px] lg:h-[520px]"
         >
           <AppImage
             src={activeImage.imageUrl}
             alt={t("tripPhotoAlt")}
             fill
             priority
-            className="object-cover object-[center_60%] transition-transform duration-700 group-hover:scale-105"
+            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
             sizes="(max-width: 1440px) 100vw, 1440px"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
@@ -79,17 +79,16 @@ export function TripGallery({ images }: TripGalleryProps) {
     );
   }
 
-  // Up to 4 thumbnails to show alongside the main view
-  const thumbnails = images.slice(0, 4);
-  const remainingCount = images.length - 4;
+  // Show all trip images in the thumbnail grid
+  const thumbnails = images;
 
   return (
     <>
-      <div className="mb-8 flex flex-col gap-3 sm:gap-4 lg:h-[500px] lg:flex-row">
+      <div className="mb-8 flex flex-col gap-3 sm:gap-4 lg:h-[520px] lg:flex-row">
         {/* Main Active Image Showcase (Click to zoom/view lightbox) */}
         <div
           onClick={() => handleOpenLightbox(activeImage)}
-          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
+          className="group relative h-[320px] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[#e3e6e8] bg-[#f4f7f9] shadow-sm sm:h-[420px] lg:h-full lg:flex-[2.2]"
           title={t("clickToView")}
         >
           <AppImage
@@ -97,10 +96,10 @@ export function TripGallery({ images }: TripGalleryProps) {
             alt={t("featuredPhotoAlt")}
             fill
             priority
-            className="object-cover object-[center_60%] transition-all duration-500 group-hover:scale-105"
+            className="object-contain transition-all duration-500 group-hover:scale-[1.02]"
             sizes="(max-width: 1024px) 100vw, 68vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
 
           {/* Top Feature Pill */}
           <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[var(--color-deep-ocean)] shadow-md backdrop-blur-md">
@@ -121,26 +120,20 @@ export function TripGallery({ images }: TripGalleryProps) {
           </div>
         </div>
 
-        {/* Thumbnails Grid (click to switch active view; double click or "+N more" to open lightbox) */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 lg:w-[320px] lg:grid-cols-2 lg:grid-rows-2 lg:gap-3 shrink-0">
+        {/* All Thumbnails Grid */}
+        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3 lg:w-[340px] lg:grid-cols-2 lg:auto-rows-[1fr] lg:overflow-y-auto lg:pr-1 shrink-0">
           {thumbnails.map((img, index) => {
             const isSelected = activeImage.id === img.id;
-            const isLastThumbnail = index === 3 && remainingCount > 0;
 
             return (
               <div
                 key={img.id}
-                className={`group relative h-20 sm:h-24 lg:h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl border transition-all cursor-pointer focus:outline-none ${
+                className={`group relative h-20 sm:h-24 lg:h-full lg:min-h-[150px] w-full overflow-hidden rounded-2xl border bg-[#f4f7f9] transition-all cursor-pointer focus:outline-none ${
                   isSelected
                     ? "ring-2 ring-[var(--color-ocean)] ring-offset-2 border-transparent shadow-md"
-                    : "border-[#e3e6e8] opacity-85 hover:opacity-100 hover:shadow-sm"
+                    : "border-[#e3e6e8] opacity-90 hover:opacity-100 hover:shadow-sm"
                 }`}
-                onClick={() => {
-                  setActiveImage(img);
-                  if (isLastThumbnail) {
-                    handleOpenLightbox(img);
-                  }
-                }}
+                onClick={() => setActiveImage(img)}
                 onDoubleClick={() => handleOpenLightbox(img)}
                 aria-label={t("viewPhoto", { number: index + 1 })}
               >
@@ -148,22 +141,9 @@ export function TripGallery({ images }: TripGalleryProps) {
                   src={img.imageUrl}
                   alt={t("thumbnailAlt", { number: index + 1 })}
                   fill
-                  className="object-cover object-[center_60%] transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 1024px) 25vw, 15vw"
+                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                  sizes="(max-width: 640px) 33vw, (max-width: 1024px) 16vw, 15vw"
                 />
-                <div
-                  className={`absolute inset-0 transition-opacity ${
-                    isSelected ? "bg-transparent" : "bg-black/10 group-hover:bg-transparent"
-                  }`}
-                />
-
-                {/* Show +N more overlay on the 4th thumbnail if there are more than 4 images */}
-                {isLastThumbnail && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 text-white font-bold backdrop-blur-[1px] transition-all group-hover:bg-black/70">
-                    <span className="text-base sm:text-lg">+{remainingCount}</span>
-                    <span className="text-[10px] sm:text-xs font-medium tracking-wide">{t("more")}</span>
-                  </div>
-                )}
               </div>
             );
           })}
